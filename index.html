@@ -7190,7 +7190,6 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#fahrzeug-krise" class="chapter-nav-link" onclick="event.preventDefault();document.getElementById('fz-packliste').scrollIntoView({behavior:'smooth',block:'start'})">Packliste Kofferraum</a>
     <a href="#fahrzeug-krise" class="chapter-nav-link" onclick="event.preventDefault();document.getElementById('shelter-evakuieren').scrollIntoView({behavior:'smooth',block:'start'})">Fahrzeugwahl</a>
     <a href="#fahrzeug-krise" class="chapter-nav-link" onclick="event.preventDefault();document.getElementById('fz-elektro').scrollIntoView({behavior:'smooth',block:'start'})">Elektrofahrzeuge</a>
-    <a href="#fahrzeug-krise" class="chapter-nav-link" onclick="event.preventDefault();document.getElementById('fz-panne').scrollIntoView({behavior:'smooth',block:'start'})">Pannen & Notfall</a>
   </div>
   <p class="body-text">Das Fahrzeug ist im Ernstfall oft die wichtigste Ressource, es transportiert Person, Ausrüstung und Familie gleichzeitig. Es muss jederzeit einsatzbereit sein.</p>
   <div id="fz-grundregeln" class="subsection">Grundregeln</div>
@@ -7200,6 +7199,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Wartungsstand:</strong> Ölstand, Reifendruck, Batterie, Kühlwasser regelmäßig prüfen. Kein Krisenstart mit abgelaufenen Reifen.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Dokumente im Fahrzeug:</strong> Fahrzeugschein, Versicherungsnachweis, Pannenhilfe-Nummer, immer dabei.</span></div>
   </div>
+
   <div id="fz-packliste" class="subsection">Fahrzeug-Packliste (permanent im Kofferraum)</div>
   <div class="table-wrap"><table>
     <thead><tr><th>Gegenstand</th><th>Funktion</th><th>Priorität</th></tr></thead>
@@ -7219,32 +7219,16 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>KFZ-Inverter 12V → 230V</td><td>Geräte aus Autobatterie laden</td><td class="prio-hoch">★★☆ HOCH</td></tr>
       <tr><td>Bollerwagen (zusammengeklappt)</td><td>Transport Powerstation / Vorräte</td><td class="prio-hoch">★★☆ HOCH</td></tr>
       <tr><td>Bargeld (50–100 EUR)</td><td>Wenn Bezahlterminals ausgefallen sind: Treibstoff, Maut, Hilfe</td><td class="prio-krit">★★★ KRITISCH</td></tr>
-    </tbody>
+          <tr><td>Klappschaufel</td><td>Aus Schnee, Matsch, Sand befreien</td><td>★★☆ HOCH</td></tr>
+      <tr><td>Schneeketten (passende Größe, vorher üben)</td><td>In Bergregionen im Winter Pflicht</td><td>★★☆ HOCH</td></tr>
+      <tr><td>Feuerlöscher (1 kg)</td><td>Fahrzeugbrand im Anfang löschen</td><td>★☆☆ MITTEL</td></tr>
+      <tr><td>Papierkarte der Region</td><td>Navigation ohne Handy und GPS</td><td>★★★ KRITISCH</td></tr>
+      <tr><td>BOB oder Teile davon</td><td>Falls man das Auto zu Fuß verlassen muss</td><td>★★★ KRITISCH</td></tr>
+</tbody>
   </table></div>
-  <div id="shelter-evakuieren" class="subsection">Fahrzeugwahl für Evakuierung</div>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Fahrzeugtyp</th><th>Vorteil</th><th>Nachteil</th></tr></thead>
-    <tbody>
-      <tr><td>SUV / Geländewagen (4WD)</td><td>Geländetauglich, viel Laderaum, hohe Bodenfreiheit</td><td>Hoher Verbrauch, teuer</td></tr>
-      <tr><td>Kombi / Van</td><td>Viel Stauraum, wirtschaftlich, unauffällig</td><td>Kein Gelände</td></tr>
-      <tr><td>Pickup (4WD)</td><td>Ladefläche, Geländetauglich, Anhängerkupplung</td><td>Wenig Innenraum</td></tr>
-      <tr><td>Kleinwagen</td><td>Wendig, sparsam, überall durchkommend</td><td>Wenig Stauraum, kein Gelände</td></tr>
-    </tbody>
-  </table></div>
+  <div id="shelter-evakuieren" class="subsection">Fahrzeugwahl</div>
+  <p class="body-text">Welches Fahrzeug sich lohnt, wenn man ohnehin neu kauft, mit Anhänger, Fahrrad, Motorrad und Alternativen: <a href="#mobilitaet-krise" onclick="navTo('mobilitaet-krise',null);return false;" style="color:var(--amber);">Mobile Krisenvorsorge</a>.</p>
   <div class="warning-box">RESERVEKANISTER: Kraftstoff ist feuergefährlich. Nur zugelassene Metallkanister verwenden. Niemals im Innenraum transportieren. Regelmäßig tauschen. Kraftstoff altert.</div>
-
-  <div class="subsection">Fahrrad als Backup. Oft vergessen</div>
-  <p class="body-text">Wenn Straßen verstopft, Treibstoff vergriffen oder Fahrzeug beschädigt ist, ist ein Fahrrad oft die einzige zuverlässige Transportoption. In urbanen Krisenszenarien ist ein Fahrrad einem Auto oft überlegen.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Überlegung</th><th>Empfehlung</th></tr></thead>
-    <tbody>
-      <tr><td>Fahrradtyp</td><td>Robustes Trekking- oder Mountainbike. Keine dünnen Rennradreifen. Gepäckträger für Packtaschen.</td></tr>
-      <tr><td>Wartung</td><td>Reifendruck monatlich prüfen. Kette ölen. Bremsen funktionsfähig. Flickzeug und Pumpe immer dabei.</td></tr>
-      <tr><td>E-Bike</td><td>Bequem, aber Akku abhängig von Strom. Im Blackout kein Laden möglich. Als Backup-Fahrrad ungeeignet wenn ausschließlich E-Bike.</td></tr>
-      <tr><td>Lastentransport</td><td>Fahrradanhänger kann 50–100 kg transportieren. Kinder, Ausrüstung, Vorräte. Bei urbaner Evakuierung wertvolles Mittel.</td></tr>
-    </tbody>
-  </table></div>
-
   <div id="fz-elektro" class="subsection">Elektrofahrzeuge im Krisenfall</div>
   <p class="body-text">Elektrofahrzeuge haben spezifische Krisencharakteristiken. Der Akkustand beim Ausfall ist die entscheidende Größe. Wer über 80% hält, ist in den meisten DACH-Szenarien mobil genug. Einige neuere EVs mit V2L-Funktion sind im Krisenfall sogar im Vorteil.</p>
   <div class="table-wrap"><table>
@@ -7308,26 +7292,6 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
   <div class="inline-cl-wrap"><div id="icl-fahrzeug"></div></div>
 
-  <h3 id="fz-panne">Fahrzeug-Notausrüstung &amp; Pannenvorbereitung</h3>
-  <div class="subsection">Was ins Auto gehört. Immer. Nicht nur im Krisenfall.</div>
-  <p class="body-text">Eine Autopanne auf der Autobahn bei -10°C mit leerem Akku ist kein Krisenfall, aber ein echter Notfall. Wer 3 Stunden auf den ADAC wartet ohne Vorbereitung, riskiert Unterkühlung, Unfälle und Stress. Das Fahrzeug ist im Krisenfall dein wichtigstes Fortbewegungsmittel, es muss zuverlässig sein und du musst kleinere Probleme selbst lösen können.</p>
-  <div class="table-wrap"><table>
-  <thead><tr><th>Ausrüstung</th><th>Wozu</th><th>Priorität</th></tr></thead>
-  <tbody>
-  <tr><td>Warndreieck + Warnweste (mind. 2)</td><td>Pflicht. Für Fahrer und jeden Helfer. Im Kofferraum zuoberst.</td><td class="prio-krit">★★★ MUSS</td></tr>
-  <tr><td>Verbandskasten (aktuell)</td><td>Gesetzliche Pflicht. MHD prüfen. Ersatz alle 4 Jahre.</td><td class="prio-krit">★★★ MUSS</td></tr>
-  <tr><td>Starthilfekabel (4m, 25mm²) oder Starthilfe-Powerbank</td><td>Leere Batterie ist häufigste Panne. Kabel für Fremdhilfe. Powerbank ohne zweites Fahrzeug.</td><td class="prio-krit">★★★ MUSS</td></tr>
-  <tr><td>Mobiler Kompressor + Reifendichtmittel</td><td>Platten flicken ohne Wagenheber. Dichtmittel für schnellen Notbehelf.</td><td class="prio-hoch">★★☆ HOCH</td></tr>
-  <tr><td>Abschleppseil oder -stange</td><td>Fahrzeug bewegen wenn nicht fahrbereit. Stange besser für Ungeübte.</td><td class="prio-hoch">★★☆ HOCH</td></tr>
-  <tr><td>Taschenlampe (Stirnlampe)</td><td>Pannenbehebung nachts oder unter dem Fahrzeug.</td><td class="prio-hoch">★★☆ HOCH</td></tr>
-  <tr><td>Schaufel (faltbar)</td><td>Fahrzeug aus Schnee befreien, Matsch, Sand. Kompaktschaufel reicht.</td><td class="prio-hoch">★★☆ HOCH</td></tr>
-  <tr><td>Schneeketten (passend!)</td><td>In Gebirgsregionen Pflicht. Richtige Größe prüfen, vorher üben.</td><td class="prio-hoch">★★☆ HOCH</td></tr>
-  <tr><td>Decke + Schlafsack (Winter)</td><td>Warten bei Kälte. Unterkühlung verhindert. Im Sommer weggelassen möglich.</td><td class="prio-hoch">★★☆ HOCH</td></tr>
-  <tr><td>Wasserkanister (5L)</td><td>Kühler auffüllen, Trinken bei langer Wartezeit, Hände waschen.</td><td class="prio-hoch">★★☆ HOCH</td></tr>
-  <tr><td>Grundwerkzeug (Schraubenzieher, Zange, Tape)</td><td>Kleinere Reparaturen, Provisorium bis zur Werkstatt.</td><td class="prio-mittel">★☆☆ MITTEL</td></tr>
-  <tr><td>Feuerlöscher (1 kg)</td><td>Fahrzeugbrände sind selten, aber ohne Löscher chancenlos.</td><td class="prio-mittel">★☆☆ MITTEL</td></tr>
-  </tbody>
-  </table></div>
   <div class="subsection">Winter-Checkliste Fahrzeug (Oktober bis April)</div>
   <div class="bullet-list">
   <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Winterreifen:</strong> Ab 7°C Außentemperatur. Profil mindestens 4 mm (gesetzlich 1,6 mm, aber 4 mm sind der Sicherheitsstandard).</span></div>
@@ -7497,20 +7461,6 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td><strong>Motorroller (125ccm)</strong></td><td>Günstig. Kaum Parkprobleme. Bis 11 kW mit AM/A1-Führerschein. In Städten bei Evakuierung sehr beweglich. Nachteil: kein Gelände, wenig Zuladung.</td><td class="prio-hoch">★★☆ Unterschätzt. In urbanen Szenarien sehr praktisch.</td></tr>
     </tbody>
   </table></div>
-
-  <div class="subsection">Ergänzend: Das gehört zusätzlich immer ins Auto</div>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Item</th><th>Warum immer</th><th>Kosten</th><th>Priorität</th></tr></thead>
-    <tbody>
-      <tr><td>BOB oder Teile davon</td><td>Falls man das Auto verlassen muss: Wasser, Taschenlampe, erste Hilfe griffbereit.</td><td>0 EUR wenn schon vorhanden</td><td class="prio-krit">★★★</td></tr>
-      <tr><td>Wasser (2L Flasche im Kofferraum)</td><td>Bei Autopanne, Hitzewelle, langer Stau. Regelmäßig tauschen.</td><td>1 EUR</td><td class="prio-krit">★★★</td></tr>
-      <tr><td>Warme Decke / Schlafsack light</td><td>Pannen im Winter, liegen bleiben in der Kälte. Gerade bei alten Fahrzeugen und langer Abstellzeit.</td><td>10-30 EUR</td><td class="prio-krit">★★★</td></tr>
-      <tr><td>Bargeld (mindestens 100 EUR)</td><td>Keine EC-Karte ohne Strom. Kein Tanken ohne Bargeld bei Notstrom-Betrieb.</td><td>100 EUR (Notreserve)</td><td class="prio-krit">★★★</td></tr>
-      <tr><td>Starthilfe-Powerbank (z.B. NOCO Boost)</td><td>Starthilfe ohne zweites Fahrzeug. Lädt auch Handy. Hält Jahre ohne Nachladung.</td><td>60-100 EUR</td><td class="prio-hoch">★★☆</td></tr>
-      <tr><td>Papierkarte der Region</td><td>GPS offline bei Blackout oder leerer Handy-Akku.</td><td>10-15 EUR</td><td class="prio-krit">★★★</td></tr>
-    </tbody>
-  </table></div>
-
 
   <div class="subsection">Fahrzeuge die wirklich für Krisenvorsorge gemacht sind. Die echten Prepper-Autos.</div>
   <p class="body-text">Was ein echtes Krisenfahrzeug von einem normalen SUV unterscheidet: Leiterrahmen statt selbsttragende Karosserie, schaltbarer Allrad mit echter Untersetzung, mechanische Sperren statt elektronische Krücken, reparierbar ohne Spezialwerkzeug. Diese Fahrzeuge werden in Krisengebieten, von Hilfsorganisationen und beim Militär eingesetzt, nicht weil sie schick sind, sondern weil sie funktionieren.</p>
@@ -8661,25 +8611,9 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
 
   <h3>Weitere Bedrohungen &amp; Prinzipien</h3>
-  <div class="subsection">Tierische Bedrohungen in Mitteleuropa</div>
-  <p class="body-text">Die meisten Tiere greifen nicht an. Aber wer ihre Verhaltensweisen kennt, kann Konflikten vorbeugen und richtig reagieren.</p>
 
-  <div class="table-wrap"><table>
-    <thead><tr><th style="width:140px">Tier</th><th>Reales Risiko</th><th>Verhalten bei Begegnung</th><th>Erste Hilfe</th></tr></thead>
-    <tbody>
-      <tr><td>Wildschwein</td><td>Hoch bei Frischlingen in der Nähe oder Verletzung. Sau mit Frischlingen = gefährlichste Situation.</td><td>Ruhig bleiben, langsam rückwärts, keinen Blickkontakt. Baum als Deckung. Niemals zwischen Sau und Frischlingen stellen.</td><td>Bisswunden desinfizieren, oft tief. Arzt aufsuchen (Tetanus, Tollwut prüfen).</td></tr>
-      <tr><td>Wolf</td><td>In Deutschland niedrig. Wölfe meiden Menschen aktiv. Risikogebiete: Brandenburg, Sachsen, Niedersachsen.</td><td>Laut sein und groß wirken, langsam rückwärtsgehen ohne sich umzudrehen. Niemals laufen. Kinder und Hunde eng bei sich halten.</td><td>Bisswunden sofort spülen, Tollwut-Impfstatus prüfen, Arzt aufsuchen.</td></tr>
-      <tr><td>Zecken</td><td>Hoch in Wäldern und Wiesen. FSME und Borreliose. Risikogebiete: Bayern, BW, Hessen.</td><td>Helle Kleidung, Antibrumm Forte, nach jedem Waldgang absuchen. FSME-Impfung empfohlen.</td><td>Zecke mit Zeckenzange gerade herausziehen, nicht drehen. Einstichstelle beobachten, bei Wanderröte Arzt aufsuchen.</td></tr>
-      <tr><td>Hornissen / Wespen</td><td>Mittel. Gefährlich bei Allergie oder Massenstich (Nest gestört). Hornissenstich schmerzhafter, aber nicht giftiger als Biene.</td><td>Ruhig bleiben, langsam entfernen, nicht schlagen oder wedeln. Nest nie beunruhigen.</td><td>Stachel entfernen (bei Biene). Kühlen. Bei Allergie: Notfallset (Adrenalin-Pen) lebensrettend, sofort Notruf.</td></tr>
-      <tr><td>Kreuzotter</td><td>Niedrig. Einzige Giftschlange Deutschlands. Greift selten an, meist Trittwarnung.</td><td>Schlangen nie anfassen oder berühren. Auf Wärme suchende Schlangen in Felsen und Totholz achten. Lärm beim Gehen vertreibt sie.</td><td>Ruhig halten (verlangsamt Giftausbreitung), Glied ruhig stellen, kein Tourniquet, kein Aussaugen. Sofort Arzt, Gegengift in Kliniken vorhanden.</td></tr>
-      <tr><td>Braunbär</td><td>Sehr niedrig (Einzelvorkommen Bayerische Alpen). In bestimmten Wanderregionen Österreich, Slowenien höher.</td><td>Laut auf sich aufmerksam machen beim Wandern. Bei Begegnung: Ruhe, langsam rückwärts, Hund anleinen. Bärenspray als letztes Mittel.</td><td>Bisswunden: Druck, Desinfektion, sofort Notarzt.</td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="info-box">ALLGEMEINE REGEL: Kein Tier in Deutschland greift ohne Grund an. Jede Begegnung beginnt damit, dass das Tier Respekt verdient. Abstand halten, ruhig bleiben, nie zwischen Muttertier und Junges geraten, niemals füttern.</div>
-
-
-
+  <div class="subsection">Tierische Bedrohungen</div>
+  <p class="body-text">Wildschwein, Wolf, Zecken, Kreuzotter, Ratten und herrenlose Hunde: <a href="#tiere-fruehwarnung" onclick="navTo('tiere-fruehwarnung',null);return false;" style="color:var(--amber);">Tiere als Frühwarnsystem, Abschnitt Tierische Bedrohungen</a>.</p>
   <div class="subsection">Einbruchschutz. Was wirklich hilft</div>
   <p class="body-text">In einer Krise steigt die Kriminalität nachweislich. Wer als gut vorbereitet gilt oder dessen Haus Licht hat wenn alle anderen dunkel sind, wird zur Zielscheibe. Einbruchschutz ist die erste Linie der Sicherheit, lange bevor Konfrontation relevant wird.</p>
   <div class="table-wrap"><table>
@@ -9212,7 +9146,23 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
   <div class="tip-box">KOMBINIEREN STATT EINZELZEICHEN: Ein einzelnes Tiersignal kann zufällig sein. Mehrere Signale gleichzeitig sind zuverlässig. Schwalben fliegen tief + Hühner gehen früh rein + Hund ist unruhig = Unwetter kommt mit hoher Sicherheit. Je mehr verschiedene Arten und Zeichen gleichzeitig, desto verlässlicher die Aussage. Naturbeobachtung ist eine Fähigkeit die man üben muss: täglich 5 Minuten bewusst beobachten reicht als Einstieg. <span style="font-family:var(--mono);font-size:12px;color:var(--amber)">✓ @greif_xpedition</span></div>
 
+
   <div class="subsection">Tierische Bedrohungen in Mitteleuropa. Was wirklich gefährlich ist.</div>
+  <p class="body-text">Die meisten Tiere greifen nicht an. Aber wer ihre Verhaltensweisen kennt, kann Konflikten vorbeugen und richtig reagieren.</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th style="width:140px">Tier</th><th>Reales Risiko</th><th>Verhalten bei Begegnung</th><th>Erste Hilfe</th></tr></thead>
+    <tbody>
+      <tr><td>Wildschwein</td><td>Hoch bei Frischlingen in der Nähe oder Verletzung. Sau mit Frischlingen = gefährlichste Situation.</td><td>Ruhig bleiben, langsam rückwärts, keinen Blickkontakt. Baum als Deckung. Niemals zwischen Sau und Frischlingen stellen.</td><td>Bisswunden desinfizieren, oft tief. Arzt aufsuchen (Tetanus, Tollwut prüfen).</td></tr>
+      <tr><td>Wolf</td><td>In Deutschland niedrig. Wölfe meiden Menschen aktiv. Risikogebiete: Brandenburg, Sachsen, Niedersachsen.</td><td>Laut sein und groß wirken, langsam rückwärtsgehen ohne sich umzudrehen. Niemals laufen. Kinder und Hunde eng bei sich halten.</td><td>Bisswunden sofort spülen, Tollwut-Impfstatus prüfen, Arzt aufsuchen.</td></tr>
+      <tr><td>Zecken</td><td>Hoch in Wäldern und Wiesen. FSME und Borreliose. Risikogebiete: Bayern, BW, Hessen.</td><td>Helle Kleidung, Antibrumm Forte, nach jedem Waldgang absuchen. FSME-Impfung empfohlen.</td><td>Zecke mit Zeckenzange gerade herausziehen, nicht drehen. Einstichstelle beobachten, bei Wanderröte Arzt aufsuchen.</td></tr>
+      <tr><td>Hornissen / Wespen</td><td>Mittel. Gefährlich bei Allergie oder Massenstich (Nest gestört). Hornissenstich schmerzhafter, aber nicht giftiger als Biene.</td><td>Ruhig bleiben, langsam entfernen, nicht schlagen oder wedeln. Nest nie beunruhigen.</td><td>Stachel entfernen (bei Biene). Kühlen. Bei Allergie: Notfallset (Adrenalin-Pen) lebensrettend, sofort Notruf.</td></tr>
+      <tr><td>Kreuzotter</td><td>Niedrig. Einzige Giftschlange Deutschlands. Greift selten an, meist Trittwarnung.</td><td>Schlangen nie anfassen oder berühren. Auf Wärme suchende Schlangen in Felsen und Totholz achten. Lärm beim Gehen vertreibt sie.</td><td>Ruhig halten (verlangsamt Giftausbreitung), Glied ruhig stellen, kein Tourniquet, kein Aussaugen. Sofort Arzt, Gegengift in Kliniken vorhanden.</td></tr>
+      <tr><td>Braunbär</td><td>Sehr niedrig (Einzelvorkommen Bayerische Alpen). In bestimmten Wanderregionen Österreich, Slowenien höher.</td><td>Laut auf sich aufmerksam machen beim Wandern. Bei Begegnung: Ruhe, langsam rückwärts, Hund anleinen. Bärenspray als letztes Mittel.</td><td>Bisswunden: Druck, Desinfektion, sofort Notarzt.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="info-box">ALLGEMEINE REGEL: Kein Tier in Deutschland greift ohne Grund an. Jede Begegnung beginnt damit, dass das Tier Respekt verdient. Abstand halten, ruhig bleiben, nie zwischen Muttertier und Junges geraten, niemals füttern.</div>
   <div class="subsection">Ratten und Nagetiere.</div>
   <div class="bullet-list">
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Warum sie gefährlich werden:</strong> Ratten können Leptospirose, Hantavirus, Salmonellen und Pest übertragen. In normalen Zeiten kontrolliert durch Kanalisation und Bekämpfung. Wenn Müll sich ansammelt und Nahrung offen liegt: Rattenpopulation explodiert in Wochen.</span></div>
