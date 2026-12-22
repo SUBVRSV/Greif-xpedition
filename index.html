@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GREIF XPEDITION Krisenhandbuch V45.34 -->
+<!-- GREIF XPEDITION Krisenhandbuch V45.35 -->
 <html lang="de"><head><script>!function(){try{var t=localStorage.getItem("theme");document.body&&t==="dark"&&document.body.classList.remove("light-mode")}catch(e){}}();</script><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -578,6 +578,8 @@ body.light-mode #main .new-badge:not(.upd) { color: #fff; }
 .themen-card { margin: 12px 0 16px; }
 .start-card.themen-card .t { margin: 0; font-size: 17px; font-weight: 600; }
 .themen-card .t::after { content: ' →'; }
+#kontakt h2 { font-size: 18px; margin: 0 0 4px; color: var(--text); }
+#kontakt p { margin: 0 0 6px; }
 .start-privat { margin: 18px 0 20px; font-size: 14.5px; line-height: 1.5; color: var(--text2); }
 #cover-search { font-family: var(--sans); }
 @media (max-width: 900px) {
@@ -2365,6 +2367,7 @@ body.light-mode .update-dot { background: #4a6a30; }
 body.light-mode thead tr { background: var(--olive); }
 body.light-mode .warning-box { background: rgba(107,15,15,0.08); }
 body.light-mode .tip-box { background: rgba(138,96,0,0.08); }
+.kap-hinweis { margin: 12px 0 16px; padding: 8px 12px; border-left: 3px solid var(--border); font-size: 13.5px; line-height: 1.5; color: var(--text2); }
 body.light-mode .info-box { background: rgba(0,0,0,0.05); }
 body.light-mode .chapter-nav-box { background: var(--bg2); }
 body.light-mode .chapter-nav-link { background: var(--bg3); color: var(--amber); }
@@ -2885,7 +2888,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 <nav id="sidebar" aria-label="Hauptnavigation">
   <div id="sidebar-header">
     <a href="#cover" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" title="Zum Anfang" style="display:block;cursor:pointer;"><img src="data:image/webp;base64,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" alt="GREIF" width="732" height="188" style="width:100%;max-width:180px;height:auto;display:block;margin:4px 0 12px;"></a>
-    <div class="title" style="font-size:12px;color:#aaa;letter-spacing:1px;">Survival &amp; Krisenvorsorge V45.34</div>
+    <div class="title" style="font-size:12px;color:#aaa;letter-spacing:1px;">Survival &amp; Krisenvorsorge V45.35</div>
 
   </div>
 
@@ -3127,6 +3130,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     </div>
   </div>
   <a class="nav-link" data-id="checklist" style="color:var(--amber3);font-weight:700;" onclick="navTo(&#39;checklist&#39;,this);return false;" href="#checklist">✓ Checklisten &amp; Stand</a>
+  <a class="nav-link" id="nav-kontakt" href="#cover" onclick="kontaktAuf();return false;">Kontakt</a>
 <div style="padding:8px 12px 20px;">
     <button id="sidebar-collapse-btn" onclick="toggleSidebar()" title="Navigation schließen" style="width:100%;padding:8px;background:none;border:1px solid var(--border);color:var(--text3);font-family:var(--mono);font-size:11px;cursor:pointer;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:6px;">
       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -3208,14 +3212,15 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <div class="start-card small" id="start-neu-card"><span class="k">Neu im Handbuch</span><span class="t" id="start-neu-t">Neue Kapitel</span><div id="start-neu-chips"></div></div>
       
     </div>
-    <p class="start-privat">Kein Tracking, keine Zähler, kein finanzielles Interesse. Haken und Lesestand bleiben auf dem eigenen Gerät.<br>Fehler und Fragen bitte an <a href="mailto:greif.xpedition@gmail.com" style="color:var(--amber);">greif.xpedition@gmail.com</a>.</p>
+    <p class="start-privat">Kein Tracking, keine Zähler, kein finanzielles Interesse. Haken und Lesestand bleiben auf dem eigenen Gerät.</p>
+    <div id="kontakt" class="start-privat"><h2>Kontakt</h2><p>GREIF XPEDITION<br><a href="mailto:greif.xpedition@gmail.com" style="color:var(--amber);">greif.xpedition@gmail.com</a></p><p>Fehler, Hinweise und Beschwerden bitte an diese Adresse.</p></div>
   </div>
   <div class="cover-eyebrow"><span></span><span></span> Überlebensdokument // <a href="https://www.instagram.com/greif_xpedition" target="_blank" rel="noopener" style="color:#7aaa5a;text-decoration:none;letter-spacing:1px;">@greif_xpedition</a></div>
   <div class="cover-title">SURVIVAL &amp;</div>
   <div class="cover-title">KRISENVORSORGE</div>
   <div class="cover-divider"></div>
   <div class="cover-subtitle">GREIF XPEDITION Krisenhandbuch</div>
-  <details id="start-ueber" class="start-ueber-box"><summary>Über das Handbuch · V45.34 · Änderungen</summary>
+  <details id="start-ueber" class="start-ueber-box"><summary>Über das Handbuch · V45.35 · Änderungen</summary>
   <div class="cover-tagline" style="font-size:13px;letter-spacing:1px;color:var(--amber);font-weight:600;margin-bottom:6px;">Wahrscheinlich das umfangreichste kostenlose deutschsprachige Handbuch zu Survival &amp; Krisenvorsorge.</div>
 <div style="margin:20px 0 28px 0;padding:14px 18px;border-left:3px solid var(--amber);background:var(--bg2);font-family:var(--mono);font-size:12px;line-height:1.6;">
   <div style="color:var(--text2);">
@@ -3226,12 +3231,13 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <span style="color:var(--amber);font-weight:700;">✓ Interaktiv.</span> Vorratsplaner und Checklisten. Offline nutzbar.<br>
     <span style="color:var(--amber);font-weight:700;">✓ 98 Kapitel, 490+ Tabellen.</span> Direkt im Browser, auf jedem Gerät.
   </div>
+  <div id="hinweis-zentral" style="color:var(--text2);margin-top:12px;padding-top:12px;border-top:1px solid var(--border);"><strong style="color:var(--text);">Wichtiger Hinweis.</strong> Das Handbuch ist sorgfältig recherchiert, trotzdem können Fehler vorkommen oder Angaben veraltet sein. Es ersetzt weder Arzt noch Rechtsberatung noch Ausbildung. Riskante Techniken vorher unter Anleitung üben. Im Notfall gelten die 112 und die Anweisungen der Behörden. Gemeldete Fehler werden geprüft und korrigiert.</div>
 </div>
 
 
   <div class="cover-update-notice" id="cover-notice">
     <span class="update-dot"></span>
-    <strong>V45.34</strong> (Dezember 2026) · Waffenrecht, Medizin und Pilze gegen aktuelle Quellen geprüft. Korrigiert sind unter anderem die Regeln zur Armbrust, das österreichische Waffenrecht seit April 2026, Fieber, Tetanus, Medikamente nach dem Verfalldatum, Jodtabletten und das Pilzesammeln.</div>
+    <strong>V45.35</strong> (Dezember 2026) · Zentraler Sicherheitshinweis und kurze Hinweise in 17 Kapiteln. Waffenrecht, Medizin und Pilze gegen aktuelle Quellen geprüft. Korrigiert sind unter anderem die Regeln zur Armbrust, das österreichische Waffenrecht seit April 2026, Fieber, Tetanus, Medikamente nach dem Verfalldatum, Jodtabletten und das Pilzesammeln.</div>
 
   
   </div>
@@ -3240,7 +3246,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <div class="cover-meta-row"><span class="cover-meta-label">Klassifizierung</span><span class="cover-meta-value">Persönlich / Weitergeben</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Ziel</span><span class="cover-meta-value">28 Tage Basisziel. Langzeit-Ebene für Spezialisten.</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Zeitbedarf</span><span class="cover-meta-value">Lesen ≈ 14 h. Plan: 1 h pro Abend über 2 Wochen. Volle Umsetzung über 2-3 Monate.</span></div>
-    <div class="cover-meta-row"><span class="cover-meta-label">Ausgabe</span><span class="cover-meta-value">V45.34 // GREIF XPEDITION Krisenhandbuch</span></div>
+    <div class="cover-meta-row"><span class="cover-meta-label">Ausgabe</span><span class="cover-meta-value">V45.35 // GREIF XPEDITION Krisenhandbuch</span></div>
     <div class="cover-meta-row" style="font-size:12px;color:var(--text2);"><span class="cover-meta-label">Preise</span><span class="cover-meta-value">Stand September 2026, täglich änderbar, vor Kauf prüfen. Nächste Prüfung: Jan 2027</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Enthält</span><span class="cover-meta-value">
 <span id="enthalt-summary">98 Kapitel: BOB, Nahrung, Wasser, Energie, Medizin, Sicherheit, Recht, Bushcraft, Hitzewelle, Naturgefahren, Krieg &amp; Unruhen, Gasausfall, Solarsturm, Lieferketten, KI-Desinformation, Digitale Identität... <a href="#" onclick="document.getElementById(&#39;enthalt-full&#39;).style.display=&#39;inline&#39;;document.getElementById(&#39;enthalt-summary&#39;).style.display=&#39;none&#39;;return false;" style="color:var(--amber);text-decoration:none;">[mehr ▾]</a></span>
@@ -4987,6 +4993,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
 <section id="feldkueche" class="chapter" data-tags="nahrung">
   <div class="section-banner"><h2>Kochen &amp; Feldküche</h2><p>Feldküche ohne Infrastruktur</p><span style="font-size:11.5px;color:var(--text3);font-family:var(--mono);float:right;margin-top:2px;">Stand: September 2026</span> <span class="read-time">· ~5 Min</span></div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Brenner und Öfen nur so benutzen, wie der Hersteller es vorgibt. Löschmittel bereithalten, in Innenräumen immer lüften und einen CO-Melder aufstellen.</p>
   <p class="body-text">Kochen ohne Strom ist eine Grundfertigkeit die jeder im Haushalt beherrschen sollte. Dieses Kapitel zeigt welche Ausrüstung nötig ist, welche Methoden funktionieren und worauf man besonders achten muss.</p>
   <div class="subsection">Ausrüstung Feldküche</div>
   <div class="bullet-list">
@@ -5396,6 +5403,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#medikamente-vorrat" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('mv-notfall');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Letzter Ausweg</a>
     <a href="#medikamente-vorrat" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('mv-impfung');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Impfungen</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Medikamente nur nach Rücksprache absetzen, umstellen oder anders dosieren.</p>
 <p class="body-text">Wer täglich auf Medikamente angewiesen ist, hat ein Problem das fast kein Krisenhandbuch behandelt. Insulin, Blutdrucktabletten, Schilddrüsenhormone, Antidepressiva, Antikoagulantien, diese Medikamente können nicht einfach durch Vorräte aus dem Supermarkt ersetzt werden. Ein Vorrat muss legal, systematisch und rechtzeitig aufgebaut werden.</p>
 <h3>Vorrat aufbauen. Legal und systematisch.</h3>
 
@@ -5731,6 +5739,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#haushalts-ressourcen" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('hr-seife');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Seife herstellen</a>
     <a href="#haushalts-ressourcen" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('hr-chemikalien');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">6 Grundchemikalien</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Angaben auf Verpackung und Sicherheitsdatenblatt gehen immer vor. Handschuhe und Schutzbrille tragen, gut lüften, von Kindern fernhalten.</p>
   <p class="body-text">Viele Alltagsprodukte haben in einer Krise weit mehr Nutzen als ihren ursprünglichen Verwendungszweck. Wer versteht was die Chemie dahinter leistet, kann mit wenig Mitteln viel erreichen.</p>
 
   <div id="hr-bleiche" class="subsection">Haushaltsbleiche (Natriumhypochlorit). Das vielseitigste Produkt.</div>
@@ -6186,6 +6195,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#energie-strom" class="chapter-nav-link" onclick="event.preventDefault();document.getElementById('en-emp').scrollIntoView({behavior:'smooth',block:'start'})">EMP & Sonnensturm</a>
     <a href="#energie-strom" class="chapter-nav-link" onclick="event.preventDefault();document.getElementById('en-dimensionierung').scrollIntoView({behavior:'smooth',block:'start'})">Dimensionierung</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Arbeiten an der Hausinstallation nur durch eine Elektrofachkraft. Stromerzeuger nie über eine Steckdose ins Hausnetz einspeisen.</p>
   <p class="body-text">Strom ist modern gesehen gleichbedeutend mit Handlungsfähigkeit. Kommunikation, Licht, Medizin, Information, alles hängt direkt oder indirekt davon ab. Dieses Kapitel zeigt wie man Energie auf drei Ebenen sichert.</p>
   <div id="en-konzept" class="subsection">Konzept. Drei Ebenen</div>
   <div class="bullet-list">
@@ -6323,7 +6333,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
         <td><strong>EcoFlow Delta Pro 3,6 kWh + Extra Battery 3,6 kWh</strong><br><span style="font-size:12px;color:var(--text2)">im Einsatz: Festes Lager, Familie</span></td>
         <td>7.200 Wh<br><span style="font-size:12px;color:var(--text2)">ca. 6.500 Wh nutzbar</span></td>
         <td>ca. 4.500 EUR</td>
-        <td>Kompletter Haushalt auf Minimalniveau: Licht, Kommunikation, Laptop, 12V Kühlbox, gelegentliches Kochen per Induktion (5 bis 6 kurze Einsätze täglich). Ohne Nachladen 10 bis 14 Tage Vollbetrieb. Mit 3x 400W Festpanel oder 4x 160W faltbar: im Sommer nahezu Dauerbetrieb. Hausstrom-Integration per Smart Home Panel möglich, kein Elektriker nötig. Bei Netzausfall nahtloser Umstieg ohne Unterbrechung.</td>
+        <td>Kompletter Haushalt auf Minimalniveau: Licht, Kommunikation, Laptop, 12V Kühlbox, gelegentliches Kochen per Induktion (5 bis 6 kurze Einsätze täglich). Ohne Nachladen 10 bis 14 Tage Vollbetrieb. Mit 3x 400W Festpanel oder 4x 160W faltbar: im Sommer nahezu Dauerbetrieb. Hausstrom-Integration per Smart Home Panel möglich, der Anschluss gehört in die Hand einer Elektrofachkraft. Bei Netzausfall nahtloser Umstieg ohne Unterbrechung.</td>
         <td>Gewicht: Delta Pro ca. 30 kg, Extra Battery ca. 36 kg. Nur noch per Fahrzeug transportierbar. Hohe Anschaffungskosten. Im Winter ohne Windgenerator oder Backup-Generator bei Dauertrübe nach 5 bis 7 Tagen Defizit.</td>
       </tr>
     </tbody>
@@ -6645,6 +6655,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#finanzen-dokumente" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('fd-digital');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Digitale Sicherung</a>
     <a href="#finanzen-dokumente" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('fd-tausch');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Tauschgüter</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Keine Anlage-, Steuer- oder Rechtsberatung.</p>
   <p class="body-text">Wenn Banken und Kartenterminals ausfallen, zählt nur noch Bargeld und Tauschwert. Wer hier nicht vorbereitet ist, kann selbst bei ausreichend Vorräten handlungsunfähig werden.</p>
   <div id="fd-bargeld" class="subsection">Bargeld-Strategie</div>
   <div class="bullet-list">
@@ -6733,6 +6744,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#finanzkrise" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('fk-staat');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Staat</a>
     <a href="#finanzkrise" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('fk-ausland');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Auslandskonto</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Keine Anlage- oder Steuerberatung.</p>
 
   <p class="body-text">Ein Blackout trifft die Infrastruktur. Eine Finanzkrise trifft das System. Beides kann parallel auftreten, beides erfordert Vorbereitung. Wer nur physische Vorräte hat aber kein Geld kommt schnell in Not wenn Kartenterminals ausfallen oder Banken schließen.</p>
 
@@ -9076,6 +9088,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#feuer-bedingungen" class="chapter-nav-link" onclick="navTo('feuer-bedingungen',null);return false;">Feuer</a>
     <a href="#navigation-krise" class="chapter-nav-link" onclick="navTo('navigation-krise',null);return false;">Navigation</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Texte und Bilder in diesem Kapitel reichen nicht aus, um Pflanzen oder Pilze sicher zu bestimmen. Funde vor dem Essen von einer Pilz- oder Kräuterfachkraft prüfen lassen.</p>
 
   <div class="info-box" style="border-color:#4a9a4a">
     WILDPFLANZEN ERKENNEN: SVG-Zeichnungen reichen hier nicht, du brauchst echte Fotos. Die besten kostenlosen Quellen:<br>
@@ -9490,6 +9503,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#feuer-bedingungen" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('fb-holz');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Holz vorbereiten</a>
     <a href="#feuer-bedingungen" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('fb-aufbau');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Feueraufbau</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Offenes Feuer ist in Wäldern und bei Trockenheit meist verboten. Örtliche Regeln und Waldbrandstufe vorher prüfen, Löschwasser bereithalten.</p>
   <p class="body-text">Feuer machen wenn alles trocken ist, ist kein Kunststück. Feuer machen wenn alles klatschnass ist, das ist eine Fertigkeit. Backpacker Wilderness zeigt das in mehreren Videos unter echten Bedingungen im Bayerischen Wald. Die entscheidenden Faktoren sind immer dieselben: trockener Zunder, schützender Aufbau, Ausdauer.</p>
 
   <div id="fb-regen" class="subsection">Warum Feuer bei Regen scheitert. Und wie man es verhindert.</div>
@@ -10322,6 +10336,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <span class="chapter-nav-label">IN DIESEM KAPITEL:</span>
     <a href="#heizung-waerme" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById(&#39;l3-heizung&#39;);if(el){el.scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;start&#39;})}">Heizung &amp; Wärme</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Feuerstätten und Gasheizungen nur vom Fachbetrieb anschließen und vom Schornsteinfeger abnehmen lassen.</p>
   <div id="l3-heizung"></div>
 
   <div class="section-banner" style="border-left-color:#3a7fd4;"><h2>Heizung &amp; Wärme ohne Strom und Gas</h2><p>Wärme sicherstellen im Langzeitausfall</p></div>
@@ -11358,6 +11373,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#pandemie-biobedrohung" class="chapter-nav-link" onclick="event.preventDefault();document.getElementById('pandemie-quarantaene').scrollIntoView({behavior:'smooth',block:'start'})">Quarantäne</a>
     <a href="#pandemie-biobedrohung" class="chapter-nav-link" onclick="event.preventDefault();document.getElementById('pandemie-vorraete').scrollIntoView({behavior:'smooth',block:'start'})">Vorräte</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Ersetzt keine ärztliche Beratung. Im Ernstfall gelten die aktuellen Anweisungen des Gesundheitsamts.</p>
   <p class="body-text">COVID hat gezeigt wie schnell ein Infektionsgeschehen die normale Versorgung lahmlegt, Ausgangsbeschränkungen erzwingt und medizinische Versorgung zusammenbricht. Das war ein moderates Szenario. Eine hochansteckende, schwere Pandemie kann dramatisch schlimmer sein.</p>
   <div class="info-box">WAHRSCHEINLICHKEIT: Pandemien sind statistisch gesehen häufig. 1918 Spanische Grippe. 1957 Asiatische Grippe. 1968 Hongkong-Grippe. 2009 Schweinegrippe. 2020 COVID-19. Durchschnittlich alle 10-40 Jahre ein schweres Ereignis. Kein Alarmismus, nur Fakten.</div>
 
@@ -11460,6 +11476,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#epidemiologie-krise" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('ep-quarantaene');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Quarantäne</a>
     <a href="#epidemiologie-krise" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('ep-praevention');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Seuchenprävention</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Ersetzt keine ärztliche Beratung. Im Ernstfall gelten die aktuellen Anweisungen des Gesundheitsamts.</p>
   <p class="body-text">In den meisten dokumentierten Krisenszenarien starben mehr Menschen an Infektionskrankheiten als an der ursprünglichen Katastrophe. Spanische Grippe 1918: mehr Tote als der gesamte Erste Weltkrieg. Haiti 2010: das Erdbeben tötete 200.000 Menschen, eine importierte Cholera-Epidemie danach noch einmal 10.000. In beengten Lagern, ohne sauberes Wasser, ohne Abstand, kann ein Erreger mit R₀ 1.5 eine Gruppe von 20 Menschen in 3 Wochen vollständig durchinfizieren. Das ist keine Theorie. Das ist Arithmetik.</p>
 
   <div id="ep-begriffe" class="subsection">Grundbegriffe. Wie Ausbreitung funktioniert.</div>
@@ -12684,6 +12701,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
 <section id="gasaustritt" class="chapter" data-tags="sicherheit alltag">
   <div class="section-banner" style="border-left-color:#d65a1e;"><h2>Gasaustritt</h2><p>Erdgas · Propangas · Was sofort tun</p><span style="font-size:11.5px;color:var(--text3);font-family:var(--mono);float:right;margin-top:2px;">Stand: September 2026</span> <span class="read-time">· ~2 Min</span></div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Arbeiten an Gasleitungen und Gasgeräten nur durch einen Fachbetrieb.</p>
 
   <p class="body-text">Gasgeruch in der Wohnung ist Lebensgefahr. Eine Konzentration von nur 4,4 bis 15 Prozent Erdgas in der Luft reicht für eine Explosion. Schon ein Lichtschalter, ein Telefonklingeln oder eine Klingel kann zünden.</p>
 
@@ -13020,6 +13038,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#kinder-krise" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('kk-beschaeftigung');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Beschäftigung</a>
     <a href="#kinder-krise" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('kk-babys');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Babys & Kleinkinder</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Ersetzt keine kinderärztliche Beratung. Säuglinge und kranke Kinder früh ärztlich vorstellen.</p>
   <p class="body-text">Kinder reagieren auf Krisen anders als Erwachsene. Falsch kommuniziert entsteht Panik oder Traumatisierung. Richtig gemacht können Kinder erstaunlich resilient sein. Das Geheimnis ist Ehrlichkeit in altersgerechter Dosierung, Routine und echte Aufgaben.</p>
 
   <div id="kk-gespraech" class="subsection">Wie mit Kindern über Krisen sprechen. Altersgerecht</div>
@@ -13137,6 +13156,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#mental-staerke" class="chapter-nav-link" onclick="event.preventDefault();document.getElementById('mental-gruppe').scrollIntoView({behavior:'smooth',block:'start'})">Gruppe</a>
     <a href="#mental-staerke" class="chapter-nav-link" onclick="event.preventDefault();document.getElementById('mental-training').scrollIntoView({behavior:'smooth',block:'start'})">Training</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Ersetzt keine Therapie. Bei akuter Gefahr für sich oder andere 112 anrufen.</p>
   <p class="body-text">Ausrüstung kann man kaufen. Fähigkeiten kann man lernen. Mentale Stärke muss man trainieren. Wer in der Krise in Panik verfällt, macht Fehler. Wer depressiv wird, hört auf zu handeln. Wer seine Gruppe destabilisiert, gefährdet alle. Mentale Vorbereitung ist nicht optional.</p>
   <div class="info-box">JEDE KATASTROPHE ZEIGT ES: Die Menschen die in Extremsituationen überleben sind nicht unbedingt die Stärksten oder Bestausgerüsteten. Es sind diejenigen die ruhig bleiben, Prioritäten setzen und Entscheidungen treffen. Viktor Frankl: "Wer ein Wofür hat, erträgt fast jedes Wie."</div>
 
@@ -13373,6 +13393,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
 <section id="koerperliche-fitness" class="chapter" data-tags="wissen">
   <div class="section-banner" style="border-left-color:#5a7a3a;"><h2>Körperliche Fitness</h2><p>Kein Prepping-Thema wird so oft verschwiegen. Und keines ist so entscheidend.</p><span style="font-size:11.5px;color:var(--text3);font-family:var(--mono);float:right;margin-top:2px;">Stand: September 2026</span> <span class="read-time">· ~3 Min</span></div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Bei Vorerkrankungen oder langer Trainingspause vorher ärztlich abklären lassen.</p>
 
   <p class="body-text">Wer nicht 20 kg trägt und 15 km geht, hat den besten BOB umsonst gepackt. Körperliche Leistungsfähigkeit ist das Fundament jeder Krisenvorsorge. Keine Ausrüstung ersetzt sie. Kein Plan funktioniert ohne sie.</p>
 
@@ -13558,6 +13579,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#reparieren-krise" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('rep-haus');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Haus & Wohnung</a>
     <a href="#reparieren-krise" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('rep-kit');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Reparatur-Kit</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Arbeiten an fest verlegten Strom- und Gasleitungen nur durch Fachleute. Vor jeder Reparatur an Elektrogeräten Netzstecker ziehen.</p>
   <p class="body-text">Ausrüstung geht kaputt: Kleidung reißt, Schuhe trennen sich, Messer werden stumpf und Zelte bekommen Löcher. Wer das nicht beheben kann, hat irgendwann nichts mehr. Reparaturfähigkeit ist die einzige Ressource die sich nicht verbraucht und die man nicht kaufen kann.</p>
   <div class="info-box">DENKWENDE: In der Nachkriegsgeneration war Reparieren selbstverständlich. Heute wird fast alles weggeworfen und neu gekauft. In einer Krise fällt dieser Reflex komplett aus. Wer heute schon repariert, hat einen echten Vorteil, und zwar nicht erst in der Krise.</div>
 
@@ -14224,6 +14246,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <a href="#ernaehrungs-biochemie" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('eb-wildpflanzen');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Wildpflanzen</a>
     <a href="#ernaehrungs-biochemie" class="chapter-nav-link" onclick="event.preventDefault();var el=document.getElementById('eb-vorrat');if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}">Checkliste Vorrat</a>
   </div>
+  <p class="kap-hinweis"><strong>Hinweis.</strong> Ersetzt keine ärztliche Beratung. Nahrungsergänzung bei Vorerkrankung, Schwangerschaft oder Dauermedikation vorher ärztlich abklären.</p>
   <p class="body-text">Die meisten Prepper denken in Kalorien: genug Essen = überleben. Das ist falsch. Der Körper braucht neben Energie spezifische Mikronährstoffe: Vitamine, Mineralstoffe und essentielle Fettsäuren. Fehlen sie, entstehen Mangelkrankheiten die innerhalb von Wochen bis Monaten schwächen und töten. Historisch waren Mangelkrankheiten in Belagerungen, auf Schiffen und in Gefangenenlagern ein massiver Todesgrund. Sie sind vollständig vermeidbar wenn man weiß was fehlt.</p>
 
   <div id="eb-mikro" class="subsection">Die kritischen Mikronährstoffe. Was zuerst fehlt.</div>
@@ -14990,6 +15013,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 <div class="table-wrap no-search"><table>
 <thead><tr><th>Version</th><th>Was geändert</th></tr></thead>
 <tbody>
+<tr><td>V45.35 (Dezember 2026)</td><td>Zentraler Sicherheitshinweis und kurze Hinweise in 17 Kapiteln. Der Hausanschluss einer Powerstation gehört in die Hand einer Elektrofachkraft, das stand vorher falsch da. Neuer Bereich Kontakt auf der Startseite, verlinkt im Menü.</td></tr>
 <tr><td>V45.34 (Dezember 2026)</td><td>Waffenrecht, Medizin und Pilze gegen aktuelle Quellen geprüft, Stand und Quellen stehen in den Kapiteln. Waffenrecht: Armbrust darf ohne Erlaubnis geführt werden (vorher falsch), Ausnahme bei Springmessern, Messerverbot im Nahverkehr von acht Ländern, Notwehr richtig erklärt, Österreich mit Schreckschuss, Messer, Schlagstock und neuer Rechtslage seit 28.04.2026, Schlingenverbot nach § 19 BJagdG. Medizin: Paracetamol ist nicht leberschonend (vorher falsch), keine Haltbarkeitsversprechen nach dem Verfalldatum, Insulin, Tetanus und Impfungen nach STIKO 2026, Fieber nach S3-Leitlinie 2025, Honig, Weidenrinde, ausgeschlagener Zahn, Jodtabletten nach SSK. Pilze: späte Beschwerden, Verhalten bei Verdacht, Mengen, Strahlenbelastung, alle Giftnotrufe in Deutschland.</td></tr>
 <tr><td>V45.33 (Dezember 2026)</td><td>Einstieg der Startseite neutral formuliert, ohne direkte Ansprache.</td></tr>
 <tr><td>V45.32 (Dezember 2026)</td><td>Zitate in den Fallbeispielen im Kapitel Szenarien mit den Originalen verglichen, angeglichen und mit den Quellen verlinkt. Ein nicht belegbares Zitat ist durch ein belegtes ersetzt. Der Lizenztext der Schrift IBM Plex ist ergänzt.</td></tr>
@@ -17526,6 +17550,10 @@ function startOpen(id) {
   d.open = true;
   var top = d.getBoundingClientRect().top + window.scrollY - 70;
   window.scrollTo({ top: top, behavior: 'smooth' });
+}
+function kontaktAuf() {
+  navTo('cover', null);
+  setTimeout(function () { _navFixCancel(); startOpen('kontakt'); }, 350);
 }
 function vorAuf(k) {
   document.querySelectorAll('.vor-pfad').forEach(function (d) { d.open = d.id === 'vor-' + k; });
