@@ -423,7 +423,7 @@ function navSearch(val) {
     a.addEventListener('click', function(e) {
       e.preventDefault();
       var target = this.dataset.target;
-      var sbx = document.getElementById('sidebar'); if (sbx && window.innerWidth <= 700) sbx.classList.remove('open');
+      var sbx = document.getElementById('sidebar'); if (sbx && window.innerWidth <= 1024) sbx.classList.remove('open');
       searchGo(target, this.dataset.q);
       res.classList.remove('active');
       if (inputEl) inputEl.value = '';
@@ -1256,12 +1256,12 @@ function printSection(sectionId) {
 
 
 // ── CLOSE SIDEBAR ON MOBILE (link click + main content click) ──
-// Nur bis 700px, dort liegt die Leiste über dem Text. Darüber steht sie daneben und bleibt offen, bis sie geschlossen wird.
+// Bis 1024px liegt die Leiste über dem Text und klappt beim Klick in den Text oder auf ein Kapitel zu (Wunsch Tom, 26.12.2026)
 document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => {
-  if (window.innerWidth <= 700) document.getElementById('sidebar').classList.remove('open');
+  if (window.innerWidth <= 1024) document.getElementById('sidebar').classList.remove('open');
 }));
 document.getElementById('main').addEventListener('click', () => {
-  if (window.innerWidth <= 700) document.getElementById('sidebar').classList.remove('open');
+  if (window.innerWidth <= 1024) document.getElementById('sidebar').classList.remove('open');
 });
 
 // ── BEREITSCHAFTSGRAD (Cover) ──
@@ -1683,7 +1683,7 @@ function favClick(sid) {
   // Original-Sidebar-Link finden (data-id, nicht data-fav-id)
   var origLink = document.querySelector('.nav-link[data-id="' + sid + '"]');
   navTo(sid, origLink);
-  if (window.innerWidth <= 700) {
+  if (window.innerWidth <= 1024) {
     var sb = document.getElementById('sidebar');
     if (sb) sb.classList.remove('open');
   }

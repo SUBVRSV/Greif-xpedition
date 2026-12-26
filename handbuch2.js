@@ -523,15 +523,7 @@ function _mbarSetTitle(id) {
     if (sb && m && window.MutationObserver) new MutationObserver(function () {
       var o = sb.classList.contains('open'); m.textContent = o ? '✕' : '☰'; m.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen');
       var was = document.body.classList.contains('menu-open');
-      // Neben der Leiste bricht der Text neu um: gelesene Stelle merken und danach wieder an dieselbe Höhe holen
-      var anker = null;
-      if (o !== was && window.innerWidth > 700 && window.innerWidth <= 1024) for (var ay = 80; ay < window.innerHeight && !anker; ay += 40) {
-        var ae = document.elementFromPoint(window.innerWidth - 60, ay);
-        anker = ae && ae.closest('#main p, #main li, #main tr, #main h1, #main h2, #main h3, #main .bullet-item');
-      }
-      var vorher = anker && anker.getBoundingClientRect().top;
       document.body.classList.toggle('menu-open', o);
-      if (anker) window.scrollBy({ top: anker.getBoundingClientRect().top - vorher, behavior: 'instant' });
       if (o && !was) {
         var al = sb.querySelector('.nav-link.active[data-id]');
         sb.scrollTop = (al && !window.__mbarCover) ? Math.max(0, al.offsetTop - sb.clientHeight / 3) : 0;
