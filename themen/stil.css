@@ -493,6 +493,8 @@ section.chapter:not(#cover):not(#inhalt) { content-visibility: auto; contain-int
   .pack-cb { width: 24px; height: 24px; }
 }
 @media (min-width: 1025px) { #nav-new-more { display: none; } }
+/* Schmales Fenster und Tablet: offene Leiste neben dem Text statt darüber */
+@media screen and (min-width: 701px) and (max-width: 1024px) { body #main { transition: none; } body.menu-open #main { margin-left: 280px; } }
 /* Zu Karten umgebaute Tabellen scrollen nicht: Hinweis weg */
 .table-wrap:has(> table.cardify)::after { display: none !important; }
 @media (max-width: 1024px) { #emergency-btn { display: none !important; } }
