@@ -328,7 +328,7 @@ var NEW_DAYS = 45;
     if (sw && !document.getElementById('nav-new')) {
       var box = document.createElement('div');
       box.id = 'nav-new';
-      var html = '<div class="nav-new-title">NEU IM HANDBUCH</div>';
+      var html = '<div class="nav-new-title">Neu im Handbuch</div>';
       items.forEach(function (n) {
         html += '<a class="nav-link fav-link' + (readSet.has(n.id) ? ' read' : '') + '" data-fav-id="' + esc(n.id) + '" href="#' + esc(n.id) + '" onclick="favClick(\'' + esc(n.id) + '\');return false;" title="Neu seit ' + esc(n.ver) + '">' + esc(titleOf(n.id)) + '</a>';
       });
@@ -346,7 +346,7 @@ var NEW_DAYS = 45;
       });
       row.innerHTML = h;
       var slot = document.getElementById('start-neu-chips');
-      if (slot) { slot.appendChild(row); var st = document.getElementById('start-neu-t'); if (st && items.length) { var f = items[0]; st.innerHTML = '<a href="#' + esc(f.id) + '" onclick="navTo(\'' + esc(f.id) + '\',document.querySelector(\'.nav-link[data-id=&quot;' + esc(f.id) + '&quot;]\'));return false;">' + esc(titleOf(f.id)) + '</a>' + (items.length > 1 ? ' <button type="button" class="start-neu-mehr" onclick="document.getElementById(\'start-neu-card\').classList.toggle(\'offen\');this.textContent=this.textContent.indexOf(\'▸\')>-1?\'weniger ▾\':\'und ' + (items.length - 1) + ' weitere ▸\';">und ' + (items.length - 1) + ' weitere ▸</button>' : ''); } }
+      if (slot) { slot.appendChild(row); var st = document.getElementById('start-neu-t'); if (st && items.length) { var f = items[0]; st.innerHTML = '<a href="#' + esc(f.id) + '" onclick="navTo(\'' + esc(f.id) + '\',document.querySelector(\'.nav-link[data-id=&quot;' + esc(f.id) + '&quot;]\'));return false;">' + esc(titleOf(f.id)) + '</a>' + (items.length > 1 ? ' <button type="button" class="start-neu-mehr" onclick="document.getElementById(\'start-neu-card\').classList.toggle(\'offen\');this.textContent=this.textContent.indexOf(\'weitere\')>-1?\'weniger\':\'und ' + (items.length - 1) + ' weitere\';">und ' + (items.length - 1) + ' weitere</button>' : ''); } }
       else notice.insertAdjacentElement('afterend', row);
     }
   } catch (e) {}
@@ -415,12 +415,13 @@ function _startRefresh() {
     document.querySelectorAll('[data-vor]').forEach(function (i) {
       var l = document.querySelectorAll('#vor-' + i.getAttribute('data-vor') + ' .start-step-link'), n = 0;
       l.forEach(function (a) { if (read.has(a.getAttribute('data-step-id'))) n++; });
-      i.textContent = n ? n + ' von ' + l.length + ' Kapiteln gelesen' : '';
+      i.textContent = n ? n + ' von ' + l.length + ' Kapiteln gelesen' : l.length + ' Kapitel';
+      var u = document.querySelector('[data-vor-balken="' + i.getAttribute('data-vor') + '"]'); if (u) u.style.width = (l.length ? 100 * n / l.length : 0) + '%';
     });
     var lr = null; try { lr = JSON.parse(localStorage.getItem('greif_lastRead') || 'null'); } catch (e) {}
     var w = document.getElementById('start-weiter');
     if (w && lr && lr.id && document.getElementById(lr.id) && lr.id !== 'cover') {
-      document.getElementById('start-weiter-t').textContent = 'Zuletzt: ' + lr.title;
+      document.getElementById('start-weiter-t').textContent = lr.title;
       var pt = document.getElementById('read-progress-text');
       document.getElementById('start-weiter-d').textContent = pt ? pt.textContent : '';
       w.onclick = function () { navTo(lr.id, document.querySelector('.nav-link[data-id="' + lr.id + '"]')); return false; };
@@ -630,3 +631,11 @@ if (typeof _markSectionRead === 'function') {
     _uiRefreshTimer = setTimeout(function () { _uiRefreshTimer = null; _refreshNewGroupBadges(); _startRefresh(); }, 600);
   };
 }
+
+// ── Startseite am Rechner: Notfall-Knopf erst zeigen, wenn das rote Band aus dem Bild ist ──
+(function () {
+  try {
+    var c = document.querySelector('.not-card'); if (!c || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (e) { document.body.classList.toggle('not-sichtbar', e[e.length - 1].isIntersecting); }).observe(c);
+  } catch (e) {}
+})();

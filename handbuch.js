@@ -264,6 +264,9 @@ function _updateActiveNav() {
     }
   }
 
+  // Solange die Startseite den Bildschirm füllt, ist sie markiert und nicht das erste Kapitel darunter
+  var start = document.getElementById('cover');
+  if (start && start.getBoundingClientRect().bottom > vh * 0.5) best = start;
   if (!best) return;
   var id = best.id;
   if (id === _activeNavId) return;
@@ -288,7 +291,8 @@ function _updateActiveNav() {
     if (sidebar) {
       var lr = link.getBoundingClientRect();
       var sr = sidebar.getBoundingClientRect();
-      if (lr.top < sr.top + 60 || lr.bottom > sr.bottom - 60) {
+      if (id === 'cover') sidebar.scrollTop = 0;
+      else if (lr.top < sr.top + 60 || lr.bottom > sr.bottom - 60) {
         sidebar.scrollTop = sidebar.scrollTop + lr.top - sr.top - (sidebar.clientHeight / 2);
       }
     }
