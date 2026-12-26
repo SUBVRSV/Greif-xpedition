@@ -258,7 +258,7 @@ var UPDATED_CHAPTERS = [
   { id: 'freie-waffen', since: '2026-12-22', ver: 'V45.34' },
   { id: 'druckluftwaffen-pcp', since: '2026-12-22', ver: 'V45.34' },
   { id: 'recht-krisenfall', since: '2026-12-22', ver: 'V45.34' },
-  { id: 'jagd-nahrung', since: '2026-12-22', ver: 'V45.34' },
+  { id: 'jagd-nahrung', since: '2026-12-26', ver: 'V45.48' },
   { id: 'wildnis-bushcraft', since: '2026-12-22', ver: 'V45.34' },
   { id: 'medikamente-vorrat', since: '2026-12-22', ver: 'V45.34' },
   { id: 'pandemie-biobedrohung', since: '2026-12-22', ver: 'V45.34' },
