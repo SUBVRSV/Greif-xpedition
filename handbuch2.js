@@ -631,11 +631,3 @@ if (typeof _markSectionRead === 'function') {
     _uiRefreshTimer = setTimeout(function () { _uiRefreshTimer = null; _refreshNewGroupBadges(); _startRefresh(); }, 600);
   };
 }
-
-// ── Startseite am Rechner: Notfall-Knopf erst zeigen, wenn das rote Band aus dem Bild ist ──
-(function () {
-  try {
-    var c = document.querySelector('.not-card'); if (!c || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (e) { document.body.classList.toggle('not-sichtbar', e[e.length - 1].isIntersecting); }).observe(c);
-  } catch (e) {}
-})();

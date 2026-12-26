@@ -529,10 +529,6 @@ body.light-mode #main .new-badge:not(.upd) { color: #fff; }
 .vor-stufen span { display: block; font-size: 15px; line-height: 1.4; }
 .vor-stufen i { display: block; font-style: normal; font-size: 13.5px; color: #cfc6b0; margin-top: 2px; }
 .vor-stufen i:empty { display: none; }
-.not-card { display: flex; flex-direction: column; justify-content: center; border-radius: 10px; background: #8a1a10; color: #fff; text-decoration: none; padding: 18px; }
-.not-card:hover { background: #a32014; }
-.not-card b { font-size: 20px; font-weight: 600; line-height: 1.25; }
-.not-card span { margin-top: 6px; font-size: 15px; line-height: 1.45; color: #ffe3dc; }
 .themen-card { margin: 12px 0 16px; }
 .start-card.themen-card .t { margin: 0; font-size: 17px; font-weight: 600; }
 .themen-card .t::after { content: ' →'; }
@@ -552,9 +548,6 @@ body.light-mode #main .new-badge:not(.upd) { color: #fff; }
   .vor-stufen { grid-template-columns: 1fr; gap: 8px; }
   .vor-stufen a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 11px 14px; column-gap: 10px; }
   .vor-stufen i { grid-column: 1 / -1; margin: 0; }
-  .not-card { padding: 13px 16px; }
-  .not-card b { font-size: 18px; }
-  .not-card span { margin-top: 2px; font-size: 14.5px; }
 }
 @media print { .start-zwei, .start-wort, .themen-card, .start-privat { display: none !important; } }
 /* ── V45.29: Notfall-Übersicht als eigene Ansicht, Treffer-Leiste ── */
@@ -2978,12 +2971,6 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   :root body .stand-quelle{font-size:14px!important}:root body .pn-title{font-size:15px}
   :root body #main :is(a,em,button,label,div)[style*="font-size:11px"],:root body #main :is(a,em,button,label,div)[style*="font-size:12px"]{font-size:13.5px!important}
   /* Startseite */
-  :root body .not-card{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;background:#b3261a;border-radius:10px;padding:14px 20px;margin:0 0 40px}
-  :root body .not-card:hover{background:#c5301f}
-  :root body .not-card b{font-size:18px}
-  :root body .not-card span{flex:1;margin:0;font-size:16px;color:#fff}
-  :root body .not-card::after{content:'›';font-size:24px;line-height:1}
-  :root body.not-sichtbar #emergency-btn{display:none}
   :root body .start-wort{justify-content:flex-start;gap:18px;background:none;border-radius:0;padding:0;margin:0}
   :root body .start-wort img{height:44px}:root body.light-mode .start-wort img{filter:invert(1)}
   :root body .start-wort h1{font-size:20px;color:var(--text2);letter-spacing:0;text-align:left}
@@ -3028,9 +3015,6 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   :root body #acc-wrap .acc-header{background:none;padding-left:2px;padding-right:4px}
   :root body .acc-label{font-size:17px;font-weight:500;letter-spacing:0;color:var(--text)}
   :root body .acc-inner{border-top:0}
-  @media(max-width:1024px){
-  :root body .not-card{display:none}
-  }
   @media(max-width:700px){
   :root body .chapter h3,:root body .section-divider{font-size:23px;margin-top:40px}
   :root body .subsection{font-size:19px;margin-top:32px}
