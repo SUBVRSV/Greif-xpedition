@@ -1,57 +1,80 @@
 // GREIF XPEDITION Krisenhandbuch - Service Worker
-const CACHE = 'greif-V45.44';
+const CACHE = 'greif-V45.45';
+// Zum Handbuch gehörende Dateien mit Prüfsumme. Die Zeile schreibt schlank.py, nicht von Hand ändern.
+const DATEIEN = ["stil.css?v=af25391688", "handbuch.js?v=7493f7e391", "handbuch2.js?v=cdc3c32169", "logo.webp?v=c876766db1", "icon.png?v=5f32ea5a1f", "manifest.json?v=851d827044"];
 
-// Robuste URL-Erkennung: funktioniert auf GitHub Pages (Unterordner) und Root
+// Funktioniert auf der eigenen Domain und in einem Unterordner
 const BASE = self.location.pathname.replace(/sw\.js$/, '');
-const URLS = [
-  BASE || '/',
-  BASE + 'index.html',
-  BASE + 'sw.js',
-];
 
-// Install: alle relevanten URLs cachen
+// Install: Handbuch und Dateien nur gemeinsam speichern. Fehlt etwas oder passt es nicht zusammen,
+// schlägt die Installation fehl und die bisherige Version bleibt vollständig in Betrieb.
 self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE).then(cache => {
-      // addAll schlaegt fehl wenn eine URL nicht erreichbar ist
-      // daher einzeln laden und Fehler ignorieren
-      return Promise.allSettled(URLS.map(url => cache.add(url)));
-    })
-  );
-  self.skipWaiting();
+  e.waitUntil((async () => {
+    const holen = async url => {
+      const res = await fetch(new Request(url, { cache: 'reload' }));
+      if (!res.ok) throw new Error(url + ' ' + res.status);
+      return res;
+    };
+    const seite = await holen(BASE);
+    const text = await seite.clone().text();
+    if (!DATEIEN.every(d => text.includes('"' + d + '"'))) throw new Error('Seite und Dateien passen nicht zusammen');
+    const dateien = await Promise.all(DATEIEN.map(d => holen(BASE + d)));
+    const cache = await caches.open(CACHE);
+    await Promise.all([cache.put(BASE, seite), ...DATEIEN.map((d, i) => cache.put(BASE + d, dateien[i]))]);
+    await self.skipWaiting();
+  })());
 });
 
-// Activate: alte Caches loeschen
+// Activate: alte Caches löschen
 self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
+  e.waitUntil((async () => {
+    const namen = await caches.keys();
+    await Promise.all(namen.filter(n => n.startsWith('greif-') && n !== CACHE).map(n => caches.delete(n)));
+    await self.clients.claim();
+  })());
 });
 
-// Fetch: Stale-While-Revalidate
-// Strategie: aus Cache servieren wenn vorhanden (instant), parallel Netzwerk-Update
-// Wenn neue Version da: beim nächsten Load nutzbar
+const merken = (cache, req, res) => {
+  if (res && res.status === 200 && res.type === 'basic') return cache.put(req, res.clone());
+};
+
 self.addEventListener('fetch', e => {
-  if (e.request.mode !== 'navigate') return;
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
+  const pfad = url.pathname.slice(BASE.length);
 
-  e.respondWith(
-    caches.open(CACHE).then(cache =>
-      cache.match(e.request).then(cached => {
-        const networkFetch = fetch(e.request).then(res => {
-          // Nur gueltige Antworten cachen
-          if (res && res.status === 200 && res.type === 'basic') {
-            cache.put(e.request, res.clone());
-          }
-          return res;
-        }).catch(() => cached || cache.match(BASE || '/'));
+  // Handbuch: aus dem Speicher, sofort und offline. Neue Fassungen kommen nur über die Installation oben,
+  // damit Seite, Gestaltung und Skripte immer aus derselben Version stammen.
+  if (req.mode === 'navigate' && (pfad === '' || pfad === 'index.html')) {
+    e.respondWith(caches.open(CACHE).then(async cache => (await cache.match(BASE)) || fetch(req)));
+    return;
+  }
 
-        // Cache zuerst (instant), Netz im Hintergrund fuer naechstes Mal
-        return cached || networkFetch;
-      })
-    )
-  );
+  // Themenseiten und andere Seiten: gespeicherte Fassung sofort, im Hintergrund erneuern, offline notfalls das Handbuch
+  if (req.mode === 'navigate') {
+    e.respondWith(caches.open(CACHE).then(async cache => {
+      const alt = await cache.match(req);
+      const netz = fetch(req).then(async res => { await merken(cache, req, res); return res; });
+      if (alt) { e.waitUntil(netz.catch(() => {})); return alt; }
+      return netz.catch(() => cache.match(BASE));
+    }));
+    return;
+  }
+
+  // Gestaltung, Skripte, Logo, Manifest: Adresse enthält eine Prüfsumme, der Speicher ist also nie veraltet
+  if (/\.(css|js|json|webp|png)$/.test(pfad) && pfad !== 'sw.js' && pfad !== 'preview.png') {
+    e.respondWith(caches.open(CACHE).then(async cache => {
+      const alt = await cache.match(req);
+      if (alt) return alt;
+      try {
+        const res = await fetch(req);
+        await merken(cache, req, res);
+        return res;
+      } catch (err) {
+        const ersatz = await cache.match(req, { ignoreSearch: true });
+        if (ersatz) return ersatz;
+        throw err;
+      }
+    }));
+  }
 });
-

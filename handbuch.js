@@ -1,0 +1,1882 @@
+// ── STORAGE WRAPPER (localStorage mit In-Memory Fallback) ──
+const _store = (() => {
+  const mem = {};
+  let _ls = null;
+  function ls() {
+    if (_ls !== null) return _ls;
+    try {
+      localStorage.setItem('__test__', '1');
+      localStorage.removeItem('__test__');
+      _ls = localStorage;
+    } catch(e) { _ls = false; }
+    return _ls;
+  }
+  return {
+    getItem(k) { const s=ls(); return s ? s.getItem(k) : (k in mem ? mem[k] : null); },
+    setItem(k,v) { const s=ls(); if(s) s.setItem(k,v); else mem[k]=v; },
+    removeItem(k) { const s=ls(); if(s) s.removeItem(k); else delete mem[k]; },
+    get length() { const s=ls(); return s ? s.length : Object.keys(mem).length; },
+    key(i) { const s=ls(); return s ? s.key(i) : Object.keys(mem)[i]; }
+  };
+})();
+
+// Theme: default light, saved preference wins
+(function(){
+  var s=null;
+  try{s=localStorage.getItem('theme');}catch(e){}
+  if(s==='dark'){
+    document.body.classList.remove('light-mode');
+  } else {
+    document.body.classList.add('light-mode');
+  }
+  document.documentElement.classList.remove('force-dark');
+})();
+
+// ── PRINT ──
+function doPrint() {
+  const main = document.getElementById('main');
+  const sidebar = document.getElementById('sidebar');
+  const btn = document.getElementById('print-btn');
+
+  // Save state
+  const savedBody = { overflow: document.body.style.overflow, display: document.body.style.display, height: document.body.style.height };
+  const savedMain = { overflow: main.style.overflow, height: main.style.height, marginLeft: main.style.marginLeft };
+
+  function beforePrint() {
+    document.body.style.cssText += ';overflow:visible!important;display:block!important;height:auto!important';
+    main.style.cssText += ';overflow:visible!important;height:auto!important;margin-left:0!important';
+    if (sidebar) sidebar.style.setProperty('display', 'none', 'important');
+    if (btn) btn.style.setProperty('display', 'none', 'important');
+  }
+
+  function afterPrint() {
+    document.body.style.overflow = savedBody.overflow;
+    document.body.style.display = savedBody.display;
+    document.body.style.height = savedBody.height;
+    main.style.overflow = savedMain.overflow;
+    main.style.height = savedMain.height;
+    main.style.marginLeft = savedMain.marginLeft;
+    if (sidebar) sidebar.style.removeProperty('display');
+    if (btn) btn.style.removeProperty('display');
+    window.removeEventListener('afterprint', afterPrint);
+  }
+
+  window.addEventListener('afterprint', afterPrint);
+  beforePrint();
+  setTimeout(() => window.print(), 150);
+}
+
+// ── NAVIGATION ──
+function toggleInhalt(id) {
+  const group = document.getElementById(id);
+  if (!group) return;
+  group.classList.toggle('open');
+}
+
+// Nur eine Gruppe offen halten: die des aktuellen Kapitels (null = alle zu)
+function _navOnlyGroup(groupId) {
+  try {
+    document.querySelectorAll('#sidebar .nav-group[id^="ng-"]').forEach(function (g) {
+      var open = g.id === groupId;
+      g.classList.toggle('open', open);
+      var h = g.querySelector('.nav-group-header');
+      if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  } catch (e) {}
+}
+function toggleGroup(id) {
+  const group = document.getElementById(id);
+  if (!group) return;
+  group.classList.toggle('open');
+  // Accessibility: aria-expanded auf dem Header aktualisieren
+  const header = group.querySelector('.nav-group-header');
+  if (header) {
+    header.setAttribute('aria-expanded', group.classList.contains('open') ? 'true' : 'false');
+  }
+}
+
+// Initial: Aria-Status auf alle nav-group-header setzen
+(function _initNavGroupAria(){
+  document.querySelectorAll('.nav-group').forEach(function(g){
+    const header = g.querySelector('.nav-group-header');
+    if (!header) return;
+    header.setAttribute('role', 'button');
+    header.setAttribute('tabindex', '0');
+    header.setAttribute('aria-controls', g.id + '-body');
+    header.setAttribute('aria-expanded', g.classList.contains('open') ? 'true' : 'false');
+    // Body kriegt eine ID die das Header referenziert
+    const body = g.querySelector('.nav-group-body');
+    if (body && !body.id) body.id = g.id + '-body';
+    // Keyboard: Enter und Space sollen toggleGroup auslösen
+    header.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleGroup(g.id);
+      }
+    });
+  });
+})();
+
+
+// ── ACTIVE NAV ON SCROLL ──
+
+const _navGroupMap = {
+    'abc-schutz': 'ng-l3c2',
+    'alleinstehende-krise': 'ng-l3c2',
+'gasausfall-szenario': 'ng-l3c1',
+    'lieferketten-ausfall': 'ng-l3c1',
+    'behinderung-krise': 'ng-l3c2',
+    'medizintechnik-strom': 'ng-l3c2',
+    'senioren-krise': 'ng-l3c2',
+    'recovery-nachkrise': 'ng-l3c2',
+    'haustier-krise': 'ng-l3c2',
+    'solarsturm-szenario': 'ng-l3c1',
+    'anbau-konservierung': 'ng-l3b',
+    'ausruestungspflege': 'ng-alltag',
+    'bartering': 'ng-alltag',
+    'blackout-matrix': 'ng-l3c1',
+    'blackout-stufenplan': 'ng-l3c1',
+    'brand-notfall': 'ng-alltag',
+    'budget-krisenvorsorge': 'ng-zusatz2',
+    'versicherungen-krise': 'ng-zusatz2',
+    'vorsorgevollmacht': 'ng-zusatz2',
+    'standard-rucksack': 'ng-l1',
+    'bug-out-bag': 'ng-l1',
+    'chest-pack': 'ng-l1',
+    'cyberangriff': 'ng-l3c1',
+    'dach-besonderheiten': 'ng-zusatz2',
+    'desinformation-krise': 'ng-zusatz2',
+    'digitale-vorbereitung': 'ng-l2',
+    'drohnen-schutz': 'ng-l3c1',
+    'einkaufsliste': 'ng-l1b',
+    'energie-strom': 'ng-l2',
+    'epidemiologie-krise': 'ng-l3c2',
+    'ernaehrungs-biochemie': 'ng-zusatz1',
+    'essensplan': 'ng-l1b',
+    'fahrzeug-krise': 'ng-l3a',
+    'familiennotfallplan': 'ng-l3c2',
+    'feldkueche': 'ng-l1b',
+    'feuer-bedingungen': 'ng-l3b',
+    'finanzen-dokumente': 'ng-l2',
+    'finanzkrise': 'ng-l2',
+    'fluessigkeiten-bob': 'ng-l1',
+    'freie-waffen': 'ng-l3a',
+    'gasaustritt': 'ng-alltag',
+    'gefahrenerkennung': 'ng-zusatz2',
+    'haushalts-ressourcen': 'ng-l2',
+    'heizung-waerme': 'ng-l3b',
+    'hitzewelle': 'ng-l3c2',
+    'waldbrand-starkregen': 'ng-l3c2',
+    'hygiene-sanitaer': 'ng-l2',
+    'infrastruktur-karte': 'ng-zusatz2',
+    'jagd-nahrung': 'ng-l3b',
+    'druckluftwaffen-pcp': 'ng-l3b',
+    'kinder-krise': 'ng-alltag',
+    'kleidung-ausruestung': 'ng-l1',
+    'koerperliche-fitness': 'ng-zusatz1',
+    'kommunikation-krise': 'ng-l2',
+    'krieg-unruhen': 'ng-l3c2',
+    'unruhen-ausschreitungen': 'ng-l3c2',
+    'krisenkueche': 'ng-alltag',
+    'langzeitlager': 'ng-l3b',
+    'medikamente-vorrat': 'ng-l2',
+    'medizin-erstehilfe': 'ng-l2',
+    'medizin-ohne-arzt': 'ng-l2',
+    'mental-staerke': 'ng-zusatz1',
+    'mietrecht-krise': 'ng-zusatz2',
+    'arbeit-krise': 'ng-zusatz2',
+    'mobilitaet-krise': 'ng-l3a',
+    'nahrung-konzept': 'ng-l1b',
+    'nahrung-lagerung': 'ng-l1b',
+    'nahrung-naehrstoffe': 'ng-l1b',
+    'naturgefahren': 'ng-l3c2',
+    'navigation-krise': 'ng-l2',
+    'offline-bibliothek': 'ng-zusatz1',
+    'pandemie-biobedrohung': 'ng-l3c2',
+    'quellen': 'ng-anhang',
+    'recht-krisenfall': 'ng-l3c2',
+    'reparieren-krise': 'ng-zusatz1',
+    'saisonale-anpassung': 'ng-l3b',
+    'sanitaer-notfall': 'ng-alltag',
+    'schlaf-krise': 'ng-zusatz1',
+    'selbstverteidigung': 'ng-l3a',
+    'shelter-evakuierung': 'ng-l3a',
+    'extremwetter-unterwegs': 'ng-l3a',
+    'shops': 'ng-anhang',
+    'sicherheit-lager': 'ng-l3a',
+    'signalisierung': 'ng-l3b',
+    'soziales-netzwerk': 'ng-l2',
+    'staat-planung': 'ng-zusatz2',
+    'szenarien': 'ng-zusatz2',
+    'tarp-aufbau': 'ng-l3b',
+    'technik-field': 'ng-l2',
+    'tiere-fruehwarnung': 'ng-l3b',
+    'tools-hacks': 'ng-l1',
+    'typische-fehler': 'ng-zusatz2',
+    'probelauf-ueben': 'ng-zusatz2',
+    'urban-mietwohnung': 'ng-l3a',
+    'urban-wohnen': 'ng-l3a',
+    'warnmeldungen': 'ng-zusatz2',
+    'wasservorrat': 'ng-l3a',
+    'werkzeug-zuhause': 'ng-l3a',
+    'wildnis-bushcraft': 'ng-l3b',
+    'wohnung-absichern': 'ng-l3a',
+  };
+
+const _allSections = Array.from(document.querySelectorAll('section[id]'));
+let _activeNavId = null;
+let _scrollTicking = false;
+
+function _updateActiveNav() {
+  var scrollY = window.scrollY;
+  var vh = window.innerHeight;
+  var docH = document.documentElement.scrollHeight;
+  var atBottom = scrollY + vh >= docH - 40;
+  var skip = ['cover','inhalt','changelog','checklist','shops','quellen'];
+  var trigger = Math.min(120, vh * 0.35);
+
+  var best = null;
+  var bestScore = -1;
+
+  if (atBottom) {
+    for (var i = _allSections.length - 1; i >= 0; i--) {
+      if (skip.indexOf(_allSections[i].id) === -1) { best = _allSections[i]; break; }
+    }
+  } else {
+    for (var j = 0; j < _allSections.length; j++) {
+      var sec = _allSections[j];
+      if (skip.indexOf(sec.id) !== -1) continue;
+      var rect = sec.getBoundingClientRect();
+      if (rect.top > vh) break;
+      if (rect.bottom < 0) continue;
+      var visTop = Math.max(rect.top, 0);
+      var visBot = Math.min(rect.bottom, vh * 0.67);
+      var score = Math.max(0, visBot - visTop);
+      if (rect.top <= 0) score += Math.min(Math.abs(rect.top) * 0.1, 40); // gedeckelt, sonst gewinnt ein langes Vorkapitel nach einem Sprung
+      if (score > bestScore) { bestScore = score; best = sec; }
+    }
+    if (!best) {
+      for (var k = 0; k < _allSections.length; k++) {
+        if (skip.indexOf(_allSections[k].id) === -1 && _allSections[k].getBoundingClientRect().bottom > 0) {
+          best = _allSections[k]; break;
+        }
+      }
+    }
+  }
+
+  if (!best) return;
+  var id = best.id;
+  if (id === _activeNavId) return;
+  _activeNavId = id;
+  if (typeof _mbarSetTitle === 'function' && !window.__mbarCover) _mbarSetTitle(id);
+
+  // Gruppe öffnen -- Sidebar ist position:fixed, kein Seitenreflow
+  var groupId = _navGroupMap[id];
+  if (groupId) {
+    var grp = document.getElementById(groupId);
+    if (grp && !grp.classList.contains('open')) _navOnlyGroup(groupId);
+  }
+
+  // Nav-Link markieren
+  document.querySelectorAll('.nav-link').forEach(function(l) { l.classList.remove('active'); });
+  var link = document.querySelector('.nav-link[data-id="' + id + '"]') ||
+             document.querySelector('.nav-link[href="#' + id + '"]');
+  if (link) {
+    link.classList.add('active');
+    // Sidebar-Scroll: NUR sidebar.scrollTop, KEIN scrollIntoView (das scrollt die ganze Seite)
+    var sidebar = document.getElementById('sidebar');
+    if (sidebar) {
+      var lr = link.getBoundingClientRect();
+      var sr = sidebar.getBoundingClientRect();
+      if (lr.top < sr.top + 60 || lr.bottom > sr.bottom - 60) {
+        sidebar.scrollTop = sidebar.scrollTop + lr.top - sr.top - (sidebar.clientHeight / 2);
+      }
+    }
+  }
+}
+
+// Ausweichsuche (übernommen aus dem früheren Krisenberater): Fragen auf das stärkste Stichwort
+// zurückführen und Alltagswörter über Synonyme auf Handbuchbegriffe abbilden.
+var _navSearchDepth = 0;
+var _SEARCH_STOP = new Set("der die das den dem des ein eine einer eines einem einen und oder aber auch als am an auf aus bei bin bis bist da damit dann für hab habe haben hat hatte hier ich ihr im in ist ja kann kein keine man mit nach nicht noch nun nur ob oder sein sind so um uns unter vom von vor war was wenn wer wie wird wir wo zu zum zur über wegen muss soll sollte könnte welche welcher mich mir mein meine".split(" "));
+var _SEARCH_SYN = {
+  vollmacht:["vorsorgevollmacht","patientenverfügung","betreuung"],patientenverfügung:["vorsorgevollmacht","vollmacht"],notar:["vorsorgevollmacht","vollmacht"],betrug:["phishing","betrug","enkeltrick"],hitzschlag:["hitzewelle","hitze"],
+  hochwasser:["naturgefahren","flut","überschwemmung","starkregen"],flut:["naturgefahren","hochwasser","überschwemmung"],
+  stromausfall:["blackout","strom","energie"],blackout:["stromausfall","strom","energie"],
+  erdbeben:["naturgefahren"],sturm:["naturgefahren","extremwetter"],atomar:["abc","strahlung","nuklear"],
+  strahlung:["abc","nuklear","jod"],krieg:["krieg","zivilschutz","bunker"],angriff:["krieg","cyber"],
+  krank:["medizin","hilfe","gesundheit"],verletzt:["hilfe","medizin"],kälte:["heizung","wärme","hitze"],
+  heizen:["heizung","wärme"],essen:["nahrung","vorrat","lebensmittel"],trinken:["wasser","wasservorrat"],
+  geld:["finanzen","bargeld"],kind:["kinder","familie"],baby:["kinder","familie"],
+  hund:["haustier","tiere"],katze:["haustier","tiere"],flucht:["evakuierung","shelter"],krawall:["unruhen","ausschreitungen"],krawalle:["unruhen","ausschreitungen"],krawallen:["unruhen","ausschreitungen"],ausschreitung:["unruhen","ausschreitungen"],unruhe:["unruhen","ausschreitungen"],proteste:["unruhen","ausschreitungen"],protesten:["unruhen","ausschreitungen"],demonstrationen:["unruhen","ausschreitungen"],randalierer:["unruhen","ausschreitungen"],aufstand:["unruhen","ausschreitungen"],randale:["unruhen","ausschreitungen"],ausschreitungen:["unruhen"],protest:["unruhen","ausschreitungen"],demonstration:["unruhen","ausschreitungen"],demo:["unruhen","ausschreitungen"],pfefferspray:["unruhen","reizgas"],tränengas:["unruhen","reizgas"],gedränge:["unruhen","menge"],massenpanik:["unruhen","menge"],luftgewehr:["druckluftwaffen","pcp"],luftdruckwaffe:["druckluftwaffen","pcp"],luftdruckwaffen:["druckluftwaffen","pcp"],druckluft:["druckluftwaffen","pcp"],pcp:["druckluftwaffen"],airgun:["druckluftwaffen","pcp"],diabolo:["druckluftwaffen","geschosse"],diabolos:["druckluftwaffen","geschosse"],joule:["druckluftwaffen","pcp"],luftpistole:["druckluftwaffen","pcp"],notfallrucksack:["standard","rucksack"],notgepäck:["standard","rucksack"],kaufliste:["standard","rucksack"],packliste:["standard","rucksack"],equipment:["standard","rucksack","ausrüstung"],anfänger:["standard","rucksack"],einsteiger:["standard","rucksack"],gehalt:["arbeitsrecht","betriebsrisiko","lohn"],lohn:["arbeitsrecht","betriebsrisiko"],arbeit:["arbeitsrecht","wegerisiko"],arbeitgeber:["arbeitsrecht","betriebsrisiko"],chef:["arbeitsrecht","arbeitgeber"],job:["arbeitsrecht","wegerisiko"],betrieb:["arbeitsrecht","betriebsrisiko"],übe:["probelauf","üben"],üben:["probelauf"],übung:["probelauf","üben"],testen:["probelauf","üben"],heimbeatmung:["medizintechnik","stromabhängige"],beatmung:["medizintechnik","heimbeatmung"],beatmungsgerät:["medizintechnik","heimbeatmung"],dialyse:["medizintechnik","stromabhängige"],sauerstoffkonzentrator:["medizintechnik","stromabhängige"],sauerstoffgerät:["medizintechnik","stromabhängige"],versicherung:["versicherungen","elementarschutz"],elementarschadenversicherung:["versicherungen","elementarschutz"],hausratversicherung:["versicherungen","elementarschutz"],waldbrände:["waldbrand"],sturzflut:["starkregen","waldbrand"],evakuieren:["evakuierung","shelter","flucht"]
+};
+var _searchTextCache = null;
+function _searchFallback(raw) {
+  try {
+    if (!_searchTextCache) {
+      var t = '';
+      document.querySelectorAll('section[id]').forEach(function (sec) { if (sec.id !== 'cover' && sec.id !== 'inhalt') t += ' ' + sec.textContent; });
+      _searchTextCache = t.toLowerCase();
+    }
+    var words = raw.toLowerCase().split(/[^a-zäöüß0-9]+/).filter(function (w) { return w.length >= 3 && !_SEARCH_STOP.has(w); });
+    var cands = [];
+    words.forEach(function (w) { if (_SEARCH_SYN[w]) cands = cands.concat(_SEARCH_SYN[w]); });
+    cands = cands.concat(words.slice().sort(function (x, y) { return y.length - x.length; }));
+    words.forEach(function (w) { if (w.length > 5 && /(en|er|e|n|s)$/.test(w)) cands.push(w.replace(/(en|er|e|n|s)$/, '')); });
+    for (var i = 0; i < cands.length; i++) if (cands[i].length >= 3 && _searchTextCache.indexOf(cands[i]) !== -1) return cands[i];
+  } catch (e) {}
+  return '';
+}
+
+function navSearch(val) {
+  var inputEl = document.getElementById('nav-search');
+  var res = document.getElementById('nav-search-results');
+  if (!res) return;
+  var raw = (val !== undefined ? val : (inputEl ? inputEl.value : '')).trim();
+  if (!raw) { res.innerHTML = ''; res.classList.remove('active'); return; }
+  var q = raw.toLowerCase();
+  var esc = raw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  var hilite = new RegExp('(' + esc + ')', 'gi');
+
+  var titleHits = [];
+  var contentHits = [];
+
+  document.querySelectorAll('section[id]').forEach(function(sec) {
+    var id = sec.id;
+    if (id === 'cover' || id === 'inhalt') return;
+    var h = sec.querySelector('.section-banner-title') || sec.querySelector('h2') || sec.querySelector('h3');
+    var title = h ? h.textContent.trim() : id;
+    var navLink = document.querySelector('.nav-link[data-id="' + id + '"]');
+    var navText = navLink ? navLink.textContent.trim() : title;
+    var titleLower = title.toLowerCase();
+    var navLower = navText.toLowerCase();
+    var idLower = id.replace(/-/g, ' ');
+
+    var isTitleHit = titleLower.includes(q) || navLower.includes(q) || idLower.includes(q);
+    if (isTitleHit) {
+      var score = navLower.startsWith(q) || titleLower.startsWith(q) ? 100 : navLower.includes(q) ? 80 : titleLower.includes(q) ? 75 : 60;
+      titleHits.push({id:id, label:navText, score:score});
+      return;
+    }
+    if (q.length < 3) return;
+
+    var cleanText = '';
+    sec.querySelectorAll('.body-text, .bullet-item, .eh-sofort li, .eh-sofort h4, td, th, .info-box, .tip-box, .warn-box, .warning-box, .subsection').forEach(function(el) {
+      if (el.closest('.no-search')) return; // V45.21: Änderungsprotokoll nicht durchsuchen
+      cleanText += ' ' + el.textContent;
+    });
+    var cleanLower = cleanText.toLowerCase();
+    if (!cleanLower.includes(q)) return;
+
+    var count = 0, pos = 0;
+    while ((pos = cleanLower.indexOf(q, pos)) !== -1) { count++; pos++; }
+    var mp = cleanLower.indexOf(q);
+    var s0 = Math.max(0, mp - 20), s1 = Math.min(cleanText.length, mp + q.length + 55);
+    var snippet = (s0 > 0 ? '...' : '') + cleanText.substring(s0, s1).trim() + '...';
+    contentHits.push({id:id, label:navText, count:count, snippet:snippet});
+  });
+
+  titleHits.sort(function(a,b) { return b.score - a.score; });
+  contentHits.sort(function(a,b) { return b.count - a.count; });
+
+  if (!titleHits.length && !contentHits.length) {
+    var alt = _searchFallback(raw);
+    if (alt && alt !== q && !_navSearchDepth) {
+      _navSearchDepth = 1;
+      try { navSearch(alt); } finally { _navSearchDepth = 0; }
+      res.insertAdjacentHTML('afterbegin', '<div style="padding:8px 14px;color:var(--text2);font-size:12px;">Keine Treffer für „' + raw.replace(/[<>&"]/g, '') + '“. Ergebnisse für „' + alt + '“:</div>');
+      return;
+    }
+    res.innerHTML = '<div style="padding:8px 14px;color:var(--text3);font-size:12px;">Keine Treffer im Handbuch. Besser klappt ein einzelnes Stichwort, etwa „Wasser“ oder „Stromausfall“.</div>';
+    res.classList.add('active');
+    return;
+  }
+
+  function makeLink(r, showCount, snipHtml) {
+    return '<a class="search-result-item nav-search-hit" data-target="' + r.id + '"' + (showCount ? ' data-q="' + q.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"' : '') + ' href="#' + r.id + '">'
+      + '<span class="search-result-title">' + r.label.replace(hilite, '<mark style="background:rgba(200,146,10,0.4);color:var(--text);border-radius:2px;padding:0 2px;">$1</mark>')
+      + (showCount ? ' <span style="color:var(--text3);font-size:11px;">(' + r.count + 'x)</span>' : '')
+      + '</span>'
+      + (snipHtml ? '<span class="search-result-snippet">' + snipHtml + '</span>' : '')
+      + '</a>';
+  }
+
+
+  var html = '';
+  if (titleHits.length) {
+    html += '<div style="padding:6px 14px 3px;font-size:11px;letter-spacing:1px;color:var(--amber);font-weight:700;text-transform:uppercase;opacity:0.9;">▸ Kapitel</div>';
+    html += titleHits.slice(0,6).map(function(r) { return makeLink(r, false, ''); }).join('');
+  }
+  if (contentHits.length && q.length >= 3) {
+    html += '<div style="padding:6px 14px 3px;font-size:11px;letter-spacing:1px;color:var(--text2);font-weight:700;text-transform:uppercase;border-top:1px solid var(--border);margin-top:6px;opacity:0.8;">Auch erw\u00e4hnt in</div>';
+    html += contentHits.slice(0,4).map(function(r) {
+      var sh = r.snippet.replace(hilite, '<mark style="background:rgba(200,146,10,0.25);border-radius:2px;padding:0 1px;">$1</mark>');
+      return makeLink(r, true, sh);
+    }).join('');
+  }
+
+  res.innerHTML = html;
+  res.classList.add('active');
+
+  // Click-Handler auf Links
+  res.querySelectorAll('.nav-search-hit').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      var target = this.dataset.target;
+      var sbx = document.getElementById('sidebar'); if (sbx && window.innerWidth <= 700) sbx.classList.remove('open');
+      searchGo(target, this.dataset.q);
+      res.classList.remove('active');
+      if (inputEl) inputEl.value = '';
+    });
+  });
+}
+
+function buildSearchIndex(q) {
+  var results = [];
+  document.querySelectorAll('section[id]').forEach(function(sec) {
+    var id = sec.id;
+    if (id === 'cover' || id === 'inhalt') return;
+    var h = sec.querySelector('.section-banner-title') || sec.querySelector('h2') || sec.querySelector('h3');
+    var title = h ? h.textContent.trim() : id;
+    var titleLower = title.toLowerCase();
+    // Sidebar-Link-Text als zusätzliches Suchfeld
+    var navLink = document.querySelector('.nav-link[data-id="' + id + '"]');
+    var navText = navLink ? navLink.textContent.trim().toLowerCase() : '';
+    // Section-ID selbst auch durchsuchen
+    var idLower = id.replace(/-/g, ' ').toLowerCase();
+
+    // Sauberen Text aus Section extrahieren: Tabellen-Inhalt, Body-Text, Bullet-Items
+    // Navigations-Elemente, Buttons und Script-Inhalte ausschliessen
+    var cleanText = '';
+    sec.querySelectorAll('.body-text, .bullet-item, .eh-sofort li, .eh-sofort h4, td, th, .info-box, .tip-box, .warn-box, .warning-box, .subsection').forEach(function(el) {
+      if (el.closest('.no-search')) return;
+      cleanText += ' ' + el.textContent;
+    });
+    cleanText = cleanText.replace(/\s+/g, ' ').trim();
+    var cleanLower = cleanText.toLowerCase();
+
+    var score = 0;
+    if (titleLower.startsWith(q)) score = 100;
+    else if (titleLower.includes(q)) score = 80;
+    else if (navText.startsWith(q)) score = 95;
+    else if (navText.includes(q)) score = 75;
+    else if (idLower.startsWith(q)) score = 70;
+    else if (idLower.includes(q)) score = 60;
+    else if (cleanLower.includes(q)) score = 40;
+    if (score === 0) return;
+
+    // Vorkommen zaehlen
+    var count = 0;
+    var pos = 0;
+    while ((pos = cleanLower.indexOf(q, pos)) !== -1) { count++; pos++; }
+    score += Math.min(count * 2, 20);
+
+    // Snippet: beste Textstelle rund um ersten Treffer, grosszuegiger Kontext
+    var snippet = '';
+    var matchPos = cleanLower.indexOf(q);
+    if (matchPos > -1) {
+      var start = Math.max(0, matchPos - 55);
+      var end = Math.min(cleanText.length, matchPos + q.length + 100);
+      while (start > 0 && cleanText[start] !== ' ') start--;
+      while (end < cleanText.length && cleanText[end] !== ' ') end++;
+      snippet = (start > 0 ? '...' : '') + cleanText.substring(start, end).trim() + (end < cleanText.length ? '...' : '');
+    } else if (titleLower.includes(q)) {
+      snippet = '';
+    }
+
+    results.push({id:id, title:title, snippet:snippet, score:score, count:count});
+  });
+  results.sort(function(a, b) { return b.score - a.score; });
+  return results;
+}
+
+function openGroupForSection(sectionId) {
+  const map = {
+    'abc-schutz': 'ng-l3c2',
+    'alleinstehende-krise': 'ng-l3c2',
+'gasausfall-szenario': 'ng-l3c1',
+    'lieferketten-ausfall': 'ng-l3c1',
+    'behinderung-krise': 'ng-l3c2',
+    'medizintechnik-strom': 'ng-l3c2',
+    'senioren-krise': 'ng-l3c2',
+    'recovery-nachkrise': 'ng-l3c2',
+    'haustier-krise': 'ng-l3c2',
+    'solarsturm-szenario': 'ng-l3c1',
+    'anbau-konservierung': 'ng-l3b',
+    'ausruestungspflege': 'ng-alltag',
+    'bartering': 'ng-alltag',
+    'blackout-matrix': 'ng-l3c1',
+    'blackout-stufenplan': 'ng-l3c1',
+    'brand-notfall': 'ng-alltag',
+    'budget-krisenvorsorge': 'ng-zusatz2',
+    'versicherungen-krise': 'ng-zusatz2',
+    'vorsorgevollmacht': 'ng-zusatz2',
+    'standard-rucksack': 'ng-l1',
+    'bug-out-bag': 'ng-l1',
+    'chest-pack': 'ng-l1',
+    'cyberangriff': 'ng-l3c1',
+    'dach-besonderheiten': 'ng-zusatz2',
+    'desinformation-krise': 'ng-zusatz2',
+    'digitale-vorbereitung': 'ng-l2',
+    'drohnen-schutz': 'ng-l3c1',
+    'einkaufsliste': 'ng-l1b',
+    'energie-strom': 'ng-l2',
+    'epidemiologie-krise': 'ng-l3c2',
+    'ernaehrungs-biochemie': 'ng-zusatz1',
+    'essensplan': 'ng-l1b',
+    'fahrzeug-krise': 'ng-l3a',
+    'familiennotfallplan': 'ng-l3c2',
+    'feldkueche': 'ng-l1b',
+    'feuer-bedingungen': 'ng-l3b',
+    'finanzen-dokumente': 'ng-l2',
+    'finanzkrise': 'ng-l2',
+    'fluessigkeiten-bob': 'ng-l1',
+    'freie-waffen': 'ng-l3a',
+    'gasaustritt': 'ng-alltag',
+    'gefahrenerkennung': 'ng-zusatz2',
+    'haushalts-ressourcen': 'ng-l2',
+    'heizung-waerme': 'ng-l3b',
+    'hitzewelle': 'ng-l3c2',
+    'waldbrand-starkregen': 'ng-l3c2',
+    'hygiene-sanitaer': 'ng-l2',
+    'infrastruktur-karte': 'ng-zusatz2',
+    'jagd-nahrung': 'ng-l3b',
+    'druckluftwaffen-pcp': 'ng-l3b',
+    'kinder-krise': 'ng-alltag',
+    'kleidung-ausruestung': 'ng-l1',
+    'koerperliche-fitness': 'ng-zusatz1',
+    'kommunikation-krise': 'ng-l2',
+    'krieg-unruhen': 'ng-l3c2',
+    'unruhen-ausschreitungen': 'ng-l3c2',
+    'krisenkueche': 'ng-alltag',
+    'langzeitlager': 'ng-l3b',
+    'medikamente-vorrat': 'ng-l2',
+    'medizin-erstehilfe': 'ng-l2',
+    'medizin-ohne-arzt': 'ng-l2',
+    'mental-staerke': 'ng-zusatz1',
+    'mietrecht-krise': 'ng-zusatz2',
+    'arbeit-krise': 'ng-zusatz2',
+    'mobilitaet-krise': 'ng-l3a',
+    'nahrung-konzept': 'ng-l1b',
+    'nahrung-lagerung': 'ng-l1b',
+    'nahrung-naehrstoffe': 'ng-l1b',
+    'naturgefahren': 'ng-l3c2',
+    'navigation-krise': 'ng-l2',
+    'offline-bibliothek': 'ng-zusatz1',
+    'pandemie-biobedrohung': 'ng-l3c2',
+    'quellen': 'ng-anhang',
+    'recht-krisenfall': 'ng-l3c2',
+    'reparieren-krise': 'ng-zusatz1',
+    'saisonale-anpassung': 'ng-l3b',
+    'sanitaer-notfall': 'ng-alltag',
+    'schlaf-krise': 'ng-zusatz1',
+    'selbstverteidigung': 'ng-l3a',
+    'shelter-evakuierung': 'ng-l3a',
+    'extremwetter-unterwegs': 'ng-l3a',
+    'shops': 'ng-anhang',
+    'sicherheit-lager': 'ng-l3a',
+    'signalisierung': 'ng-l3b',
+    'soziales-netzwerk': 'ng-l2',
+    'staat-planung': 'ng-zusatz2',
+    'szenarien': 'ng-zusatz2',
+    'tarp-aufbau': 'ng-l3b',
+    'technik-field': 'ng-l2',
+    'tiere-fruehwarnung': 'ng-l3b',
+    'tools-hacks': 'ng-l1',
+    'typische-fehler': 'ng-zusatz2',
+    'probelauf-ueben': 'ng-zusatz2',
+    'urban-mietwohnung': 'ng-l3a',
+    'urban-wohnen': 'ng-l3a',
+    'warnmeldungen': 'ng-zusatz2',
+    'wasservorrat': 'ng-l3a',
+    'werkzeug-zuhause': 'ng-l3a',
+    'wildnis-bushcraft': 'ng-l3b',
+    'wohnung-absichern': 'ng-l3a',
+  };
+  const groupId = map[sectionId];
+  if (groupId) {
+    const group = document.getElementById(groupId);
+    if (group && !group.classList.contains('open')) _navOnlyGroup(groupId);
+  }
+}
+
+function saveLastRead(id, title) {
+  if (id === 'cover') return;
+  try {
+    localStorage.setItem('greif_lastRead', JSON.stringify({id: id, title: title, ts: Date.now()}));
+  } catch(e) {}
+}
+
+// ── V45.29: Notfall-Übersicht als eigene Ansicht über allem ──
+var _nfFocus = null;
+function _nfShow(on) {
+  var p = document.getElementById('notfall-triage'); if (!p) return;
+  p.hidden = !on; document.body.classList.toggle('nf-open', on);
+  if (on) { p.scrollTop = 0; p.querySelectorAll('details[open]').forEach(function (d) { d.open = false; }); document.getElementById('nf-close').focus({ preventScroll: true }); }
+  else if (_nfFocus && _nfFocus.focus) { _nfFocus.focus({ preventScroll: true }); _nfFocus = null; }
+}
+function notfallAuf() {
+  var p = document.getElementById('notfall-triage'); if (!p || !p.hidden) return;
+  _nfFocus = document.activeElement; _navFixCancel(); _nfShow(true);
+  try { history.pushState({ nf: 1 }, ''); } catch (e) {}
+}
+function notfallZu() {
+  _nfShow(false);
+  try { if (history.state && history.state.nf) history.back(); } catch (e) {}
+}
+function notfallGo(id) {
+  _nfFocus = null; _nfShow(false);
+  try { if (history.state && history.state.nf) history.replaceState(null, ''); } catch (e) {}
+  navTo(id, document.querySelector('.nav-link[data-id="' + id + '"]'));
+}
+window.addEventListener('popstate', function () { var p = document.getElementById('notfall-triage'); if (p && !p.hidden) _nfShow(false); });
+document.addEventListener('keydown', function (e) {
+  var p = document.getElementById('notfall-triage'); if (!p || p.hidden) return;
+  if (e.key === 'Escape') { e.stopPropagation(); notfallZu(); return; }
+  if (e.key === '/') { e.stopPropagation(); return; }
+  if (e.key !== 'Tab') return;
+  var f = Array.prototype.filter.call(p.querySelectorAll('a, button, summary'), function (x) { return x.getClientRects().length; });
+  if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+  else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+}, true);
+
+// ── V45.29: Suchtreffer springen zur Fundstelle ──
+var _hits = [], _hitPos = 0;
+function _hitsZu() {
+  _clearSearchHighlights(); _hits = [];
+  var b = document.getElementById('hit-bar'); if (b) b.hidden = true;
+  document.body.classList.remove('hits-open');
+}
+function _hitShow(i) {
+  if (!_hits.length) return;
+  _hits[_hitPos] && _hits[_hitPos].classList.remove('on');
+  _hitPos = (i + _hits.length) % _hits.length;
+  var m = _hits[_hitPos]; m.classList.add('on');
+  for (var d = m.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+  var off = Math.round(window.innerHeight * 0.3);
+  window.scrollTo({ top: m.getBoundingClientRect().top + window.scrollY - off, behavior: 'instant' });
+  _navFixTarget(m, off);
+  document.getElementById('hit-txt').textContent = 'Treffer ' + (_hitPos + 1) + ' von ' + _hits.length;
+}
+function searchGo(id, q) {
+  _hitsZu();
+  navTo(id, document.querySelector('.nav-link[data-id="' + id + '"]'));
+  if (!q) return;
+  var sec = document.getElementById(id); if (!sec) return;
+  _applySearchHighlight(sec, q);
+  _hits = Array.prototype.slice.call(sec.querySelectorAll('mark.search-hl'));
+  if (!_hits.length) return;
+  document.getElementById('hit-bar').hidden = false; document.body.classList.add('hits-open');
+  _hitPos = 0; _hitShow(0);
+}
+// Suchbegriff-Highlight beim Springen in Kapitel
+var _lastSearchQuery = '';
+function _applySearchHighlight(el, query) {
+  if (!query || !el) return;
+  var q = query.toLowerCase(), nodes = [];
+  var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+  while (walker.nextNode()) {
+    var p = walker.currentNode.parentElement;
+    if (walker.currentNode.nodeValue.toLowerCase().indexOf(q) === -1) continue;
+    if (!p || p.closest('svg, script, style, button, select, .no-search, .section-banner, .chapter-nav-box, .chapter-prev-next')) continue;
+    nodes.push(walker.currentNode);
+  }
+  nodes.forEach(function (node) {
+    var pos;
+    while ((pos = node.nodeValue.toLowerCase().indexOf(q)) !== -1) {
+      var hit = node.splitText(pos), rest = hit.splitText(q.length), m = document.createElement('mark');
+      m.className = 'search-hl'; hit.parentNode.replaceChild(m, hit); m.appendChild(hit); node = rest;
+    }
+  });
+  // V45.16: Treffer nur in einem zugeklappten Länderkasten? Dann aufklappen.
+  try {
+    var ms = el.querySelectorAll('mark.search-hl'), outside = false;
+    for (var i = 0; i < ms.length; i++) if (!ms[i].closest('details.land-box')) { outside = true; break; }
+    if (!outside && ms.length && window._openLand) window._openLand(ms[0]);
+  } catch(e) {}
+}
+function _clearSearchHighlights() {
+  document.querySelectorAll('mark.search-hl').forEach(function(m) {
+    var t = document.createTextNode(m.textContent);
+    m.parentNode.replaceChild(t, m);
+  });
+  // Normalize text nodes
+  try { document.getElementById('main').normalize(); } catch(e) {}
+}
+
+// V45.18: Nachkorrektur nach einem Sprung, falls sich Kapitelhöhen beim Rendern geändert haben.
+// V45.29: Nur der letzte Sprung zählt. Wer selbst scrollt oder woanders hinspringt, wird nicht zurückgezogen.
+var _navFixRun = 0;
+function _navFixCancel() { _navFixRun++; }
+['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, _navFixCancel, { passive: true }); });
+function _navFixTarget(el, offset) {
+  var n = 0, run = ++_navFixRun;
+  function fix() {
+    if (run !== _navFixRun) return;
+    var d = el.getBoundingClientRect().top - offset;
+    if (Math.abs(d) > 3) window.scrollTo({ top: window.scrollY + d, behavior: 'instant' });
+    if (++n < 6) setTimeout(fix, n < 3 ? 120 : 400);
+  }
+  setTimeout(fix, 80);
+}
+
+function navTo(id, link) {
+  // Save last read -- resolve readable title even when no link element
+  try {
+    var t = link ? link.textContent.trim() : null;
+    if (!t) {
+      var navEl = document.querySelector('.nav-link[data-id="' + id + '"]');
+      if (navEl) t = navEl.textContent.trim();
+    }
+    if (!t) {
+      var secEl = document.getElementById(id);
+      if (secEl) {
+        var h = secEl.querySelector('h2');
+        if (h) t = h.textContent.replace(/^(L[123]|HW|Langzeit|Zusatz|Urban)\s*\/\/\s*/, '').trim();
+      }
+    }
+    if (!t) t = id;
+    saveLastRead(id, t);
+  } catch(e) {}
+  const el = document.getElementById(id);
+  if (el) {
+    const offset = (window.innerWidth <= 1024 ? 60 : 32);
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    // V45.18: Bei weiten Sprüngen direkt springen. Kapitel dazwischen werden erst beim Anzeigen
+    // vermessen, ein weicher Lauf über viele Kapitel würde sonst daneben landen.
+    const far = Math.abs(top - window.scrollY) > window.innerHeight * 3;
+    window.scrollTo({ top: top, behavior: far ? 'instant' : 'smooth' });
+    _navFixTarget(el, offset);
+  }
+  _activeNavId = id;
+  // history update removed (cross-origin safe);
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  if (link) {
+    openGroupForSection(id);
+    setTimeout(() => {
+      link.classList.add('active');
+      link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }, 60);
+  }
+}
+
+function navigateToHash() {
+  const hash = window.location.hash.replace('#', '');
+  if (!hash) return;
+  const el = document.getElementById(hash);
+  if (!el) return;
+  const offset = (window.innerWidth <= 1024 ? 60 : 32);
+  const top = el.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: top, behavior: 'instant' });
+  _navFixTarget(el, offset);
+  _activeNavId = hash;
+  openGroupForSection(hash);
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const navLink = document.querySelector(`.nav-link[data-id="${hash}"]`);
+  if (navLink) {
+    navLink.classList.add('active');
+    navLink.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (window.location.hash) {
+    setTimeout(navigateToHash, 120);
+    setTimeout(navigateToHash, 500);
+    setTimeout(navigateToHash, 1200);
+  }
+});
+window.addEventListener('load', () => {
+  if (window.location.hash) setTimeout(navigateToHash, 250);
+});
+
+// ── CHECKLIST DATA ──
+const lists = {
+  cl1: [
+    "Konserven vollständig beschafft und geprüft",
+    "Trockenware in luftdichte Behälter umgefüllt",
+    "Würze & Fette komplett",
+    "Trinkwasser für vier Wochen gesichert (56 Liter pro Person)",
+    "Wasserfilter vorhanden: Sawyer Mini + GRAYL / Bachgold + Tabletten",
+    "Zeckenschutz vorhanden: Antibrumm Forte / DEET 50% + Zeckenzange",
+    "Lagerort: kühl, dunkel, trocken identifiziert",
+    "Alle Produkte mit Kaufdatum & MHD beschriftet",
+    "FIFO-Ordnung hergestellt (ältestes vorne)",
+    "Kocher vorhanden und getestet (Hobokocher / Esbit / Gaskocher)",
+    "Brennstoff vorhanden: Esbit / Holz / Gaskartuschen (mind. eine Option vollständig)",
+    "Dosenöffner vorhanden (groß im Lager + klein im BOB/Chest Pack)",
+  ],
+  cl2: [
+    "Rucksack (min. 50L) beschafft und getestet",
+    "Beil + Klappsäge vorhanden (alternativ: Machete + Faltmesser)",
+    "Alle Klingen geschärft. Schärfwerkzeug eingepackt",
+    "Shelter vorhanden und funktionsfähig: Zelt / Tarp / Biwaksack (mind. eine Option)",
+    "Schlafsack auf Temperaturbereich geprüft",
+    "Isomatte vorhanden und dicht",
+    "Wasserfilter vorhanden und getestet (Sawyer Mini / GRAYL / Bachgold)",
+    "Lampen geladen: Stirnlampe + Taschenlampe + Ersatzbatterien",
+    "Powerbank geladen (min. 80%)",
+    "Erste-Hilfe-Set vollständig im BOB (IFAK, Druckverband, Desinfektion)",
+    "Hygiene-Beutel vollständig (Zahnbürste, Seife, Feuchttücher, TP)",
+    "Nähset vorhanden",
+    "Müllbeutel (5 Stk.) eingepackt",
+    "Medikamente vorhanden und nicht abgelaufen",
+    "Bargeld eingelegt",
+    "Wanderstiefel eingelaufen",
+    "Rucksack einmal probeweise 3h getragen",
+    "BOB griffbereit: Abmarsch in unter 10 Minuten möglich",
+  ],
+  cl3: [
+    "Kleines Taschenmesser vorhanden (Böker Atlas / Victorinox o.ä.)",
+    "Multitool vorhanden (Leatherman / Victorinox Huntsman o.ä.)",
+    "Festes Outdoormesser in Scheide gesichert (Morakniv / ESEE o.ä.)",
+    "Alle Klingen geschärft",
+    "Feuerzeug gefüllt / Ferro-Stab vorhanden",
+    "Stirnlampe geladen / Batterien ok",
+    "Taschenlampe geladen / Batterien ok",
+    "Powerbank geladen (min. 80%)",
+    "EH-Paket vollständig, nichts abgelaufen",
+    "Alkohol-Pads vorhanden (min. 5 Stk.)",
+    "Medikamente vollständig (Tagesbedarf)",
+    "Bargeld vorhanden",
+    "Karte eingelegt",
+    "Tierabwehrspray einsatzbereit und nicht abgelaufen",
+  ],
+  cl4: [
+    "Erweitertes EH-Set vollständig (Tourniquet, IFAK, Druckverband)",
+    "Wundnahtstreifen / Steri-Strips vorhanden",
+    "Wundspüllösung NaCl 0,9% vorhanden",
+    "Desinfektionsmittel vorhanden (Octenisept / Betaisodona / Isopropanol 70%)",
+    "Schmerzmittel (Ibuprofen + Paracetamol) 28-Tage Vorrat",
+    "Elektrolytpulver vorhanden (10+ Beutel)",
+    "Kohletabletten vorhanden",
+    "Zeckenzange am Mann vorhanden",
+    "Rettungsdecken (2 Stk.) vorhanden",
+    "Persönliche Dauermedikation 28-Tage Vorrat sichergestellt",
+  ],
+  cl5: [
+    "Radio vorhanden und getestet: Kurbelradio / Solar / batteriebetrieben",
+    "PMR-Funkgerät vorhanden (optional: Kanal mit Familie vereinbart)",
+    "Wichtige Frequenzen notiert (Deutschlandfunk, Lokalsender)",
+    "Mit Familie besprochen: wer ruft wen an, wo trifft man sich",
+    "Eine Kontaktperson außerhalb der eigenen Region benannt",
+    "Ersatzbatterien AA/AAA (20+ Stk.) vorhanden",
+    "Offline-Karten fürs Handy heruntergeladen (Maps.me / OsmAnd)",
+  ],
+  cl6: [
+    "Strom-Backup vorhanden: Powerstation / Solarpanel / KFZ-Inverter (mind. eine Option)",
+    "Powerstation geladen und getestet",
+    "Wichtige Dokumente kopiert und sicher aufbewahrt (digital + Papier)",
+    "Wichtige Telefonnummern auf Papier notiert",
+    "Bargeld vorhanden (200 EUR pro Person, kleine Scheine)",
+    "Medikamentenliste im BOB",
+    "Nachbarn kennen und wissen was sie können",
+  ],
+  cl7: [
+    "Tank niemals unter halbe Füllung",
+    "Reservekanister (10–20L) vorhanden und frisch",
+    "Starthilfe vorhanden: Kabel / Starthilfe-Powerbank",
+    "Abschleppseil / Bergegurt im Fahrzeug",
+    "Reifenpannenset / Ersatzrad vorhanden",
+    "Grundwerkzeug im Kofferraum",
+    "Wasservorrat 2–4L im Fahrzeug (regelmäßig tauschen)",
+    "Snacks / Riegel für 1–2 Tage im Fahrzeug (regelmäßig tauschen)",
+    "Taschenlampe + Batterien im Fahrzeug",
+    "Schneeketten / Winterreifen (Saisonal)",
+  ],
+  cl8: [
+    "Wasser für vier Wochen vorhanden (112 Liter pro Person, davon 56 zum Trinken und Kochen)",
+    "Behälter lebensmittelecht und beschriftet",
+    "Sofortlösung vorhanden: AquaBob / WaterBOB / große Kanister",
+    "Haushaltsbleiche unparfümiert vorhanden (Wasserkonservierung)",
+    "Wasserfilter einsatzbereit (Sawyer / GRAYL / Bachgold)",
+    "Wasseraufbereitungstabletten vorhanden",
+    "Warmwasserspeicher / Boiler als Notreserve bekannt",
+    "Rotation: Datum auf allen Behältern",
+    "Möglichkeit zum Abkochen vorhanden (Kocher + Topf)",
+    "Regensammlung möglich (Tonne / Plane + Eimer)",
+  ],
+  cl9: [
+    "Papier-Karte der eigenen Region vorhanden",
+    "Kompass vorhanden und Grundbedienung bekannt",
+    "Offline-Karten aufs Handy geladen (Maps.me / OsmAnd)",
+    "Heimatadresse und ein Ausweichziel auf der Karte einmal gesucht",
+    "Grober Fluchtweg bekannt: zu Fuß und mit Auto",
+    "Einen Treffpunkt vereinbart, den alle kennen",
+    "Karte laminiert: 1x im BOB, 1x im Fahrzeug",
+  ],
+  cl10: [
+    "Hygiene-Beutel vollständig (Zahnbürste, Seife, Feuchttücher, Toilettenpapier)",
+    "Seife vorhanden: Flüssig / Fest / Seifenblätter",
+    "Desinfektionsmittel für Hände vorhanden",
+    "Wechselwäsche vorhanden (Merino oder Synthetik, kein Baumwolle)",
+    "Wäscheleine vorhanden (Paracord o.ä.)",
+    "Wasserarme Waschmethode bekannt (Eimer-Wäsche)",
+    "Damenhygiene-Produkte vorhanden (falls relevant)",
+    "Zeckenzange dabei (Chest Pack oder Schlüsselanhänger)",
+  ],
+  cl11: [
+    "Einen konkreten Ort festgelegt wohin man im Krisenfall geht",
+    "Den Weg dorthin kennen: zu Fuß und mit Auto",
+    "Einen Treffpunkt in der Nähe vereinbart, den alle Familienmitglieder kennen",
+    "BOB steht bereit: Aufbruch in unter 10 Minuten möglich",
+  ],
+  cl12: [
+    "Heizungsalternative vorhanden: Kaminofen / Petroleumofen / Gasheizung (mind. eine Option)",
+    "CO-Warner vorhanden, geprüft und mit Batterie bestückt",
+    "Brennstoff für gewählte Heizung vorhanden: Holz / Petroleum / Gaskartuschen",
+    "Kleinstes Innenzimmer als Wärme-Rückzugsort identifiziert",
+    "Folie + Klebeband vorhanden (Fensterabdichtung)",
+    "Wärmflaschen vorhanden (mind. 2)",
+    "Kerzenvorrat vorhanden (mind. 50 Stk.)",
+    "Licht-Backup vorhanden: Petroleum-Lampe / Solar-Gartenlichter / Stirnlampe",
+  ],
+  cl13: [
+    "Tierabwehrspray / Pfefferspray vorhanden und nicht abgelaufen",
+    "Weitere Defensivmittel nach persönlicher Entscheidung vorhanden und geprüft",
+    "Umgang damit geübt: nicht nur besitzen, auch können",
+    "Lagerort: sicher, aber im Ernstfall schnell erreichbar",
+  ]
+};
+
+// ── RENDER CHECKLISTS ──
+function updateTotalProgress() {
+  let total = 0, done = 0;
+  Object.entries(lists).forEach(([id, items]) => {
+    total += items.length;
+    items.forEach((_,i) => {
+      try { if (_store.getItem(`v3_${id}_${i}`) === '1') done++; } catch(e) {}
+    });
+  });
+  const pct = total ? Math.round(done/total*100) : 0;
+  const el = document.getElementById('total-count');
+  const bar = document.getElementById('total-bar');
+  if (el) el.textContent = `${done} / ${total} erledigt (${pct}%)`;
+  if (bar) bar.style.width = pct + '%';
+}
+
+function updateProgress(id, items) {
+  updateTotalProgress();
+  const el = document.getElementById(id);
+  if (!el) return;
+  // Suche wrap: direkt davor ODER im gleichen Container
+  let wrap = el.previousElementSibling;
+  if (!wrap || !wrap.classList.contains('cl-progress-wrap')) {
+    wrap = el.parentNode.querySelector('.cl-progress-wrap');
+  }
+  if (!wrap) return;
+  const done = items.filter((_,i) => {
+    try { return _store.getItem(`v3_${id}_${i}`) === '1'; } catch(e) { return false; }
+  }).length;
+  const pct = items.length ? Math.round(done / items.length * 100) : 0;
+  wrap.querySelector('.cl-count').textContent = `${done} / ${items.length} erledigt`;
+  wrap.querySelector('.cl-progress-bar').style.width = pct + '%';
+}
+
+function renderChecklists() {
+  Object.entries(lists).forEach(([id, items]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    // Container immer leeren und neu aufbauen (verhindert statische Duplikate)
+    el.innerHTML = '';
+
+    // Progress-wrap: entfernen falls vorhanden, dann neu einfügen
+    const oldWrap = el.parentNode.querySelector('.cl-progress-wrap');
+    if (oldWrap) oldWrap.remove();
+    const progressEl = document.createElement('div');
+    progressEl.className = 'cl-progress-wrap';
+    progressEl.innerHTML = `<span class="cl-count">0 / ${items.length} erledigt</span><span class="cl-reset" onclick="resetList('${id}',${JSON.stringify(items)})">Zurücksetzen</span><div class="cl-progress-bar-bg"><div class="cl-progress-bar" style="width:0%"></div></div>`;
+    el.parentNode.insertBefore(progressEl, el);
+
+    items.forEach((text, i) => {
+      const key = `v3_${id}_${i}`;
+      let done = false;
+      try { done = _store.getItem(key) === '1'; } catch(e) {}
+      const div = document.createElement('div');
+      div.className = 'check-item' + (done ? ' done' : '');
+      div.innerHTML = `<div class="check-box">${done ? '✓' : ''}</div><div class="check-text">${text}</div>`;
+      div.addEventListener('click', function(e) {
+        const isDone = this.classList.toggle('done');
+        this.querySelector('.check-box').textContent = isDone ? '✓' : '';
+        try { _store.setItem(key, isDone ? '1' : '0'); } catch(e) {}
+        updateProgress(id, items);
+      });
+      el.appendChild(div);
+    });
+    updateProgress(id, items);
+    updateTotalProgress();
+  });
+  updateTotalProgress();
+  updateReadinessBar();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function(){ renderChecklists(); renderAllInlineChecklists(); });
+} else {
+  renderChecklists();
+  renderAllInlineChecklists();
+}
+
+function renderInlineChecklist(containerId, listId, itemIndices) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const items = lists[listId];
+  if (!items) return;
+  el.innerHTML = '';
+  
+  // Header mit Fortschritt
+  const header = document.createElement('div');
+  header.className = 'inline-cl-header';
+  header.innerHTML = '<span class="inline-cl-title">Checkliste</span><span class="inline-cl-count" id="icl-count-' + containerId + '">...</span>';
+  el.appendChild(header);
+
+  itemIndices.forEach(i => {
+    if (i >= items.length) return;
+    const key = 'v3_' + listId + '_' + i;
+    let done = false;
+    try { done = _store.getItem(key) === '1'; } catch(e) {}
+    const div = document.createElement('div');
+    div.className = 'check-item inline-cl-item' + (done ? ' done' : '');
+    div.innerHTML = '<div class="check-box">' + (done ? '✓' : '') + '</div><div class="check-text">' + items[i] + '</div>';
+    div.addEventListener('click', function() {
+      const isDone = this.classList.toggle('done');
+      this.querySelector('.check-box').textContent = isDone ? '✓' : '';
+      try { _store.setItem(key, isDone ? '1' : '0'); } catch(e) {}
+      // Update main checklist if visible
+      updateProgress(listId, items);
+      updateTotalProgress();
+      updateInlineCount(containerId, listId, itemIndices);
+    });
+    el.appendChild(div);
+  });
+  updateInlineCount(containerId, listId, itemIndices);
+}
+
+function updateInlineCount(containerId, listId, itemIndices) {
+  const items = lists[listId];
+  if (!items) return;
+  const done = itemIndices.filter(i => {
+    try { return _store.getItem('v3_' + listId + '_' + i) === '1'; } catch(e) { return false; }
+  }).length;
+  const el = document.getElementById('icl-count-' + containerId);
+  if (el) el.textContent = done + ' / ' + itemIndices.length + ' erledigt';
+}
+
+function renderAllInlineChecklists() {
+  // cl1 Nahrung -> ch01 Nahrung-Konzept (items 0-3: Konserven, Trockenware, Würze, Wasser)
+  renderInlineChecklist('icl-nahrung', 'cl1', [0,1,2,3,4,6,7,8]);
+  // cl2 BOB -> ch08 BOB (items 0-7: Rucksack, Beil, Klingen, Zelt, Schlafsack, Matte, Filter, Akku)
+  renderInlineChecklist('icl-bob', 'cl2', [0,1,2,3,4,5,6,7,8,9]);
+  // cl4 Medizin -> l2-medizin
+  renderInlineChecklist('icl-medizin', 'cl4', [0,1,2,3,4,5,6,7,8,9,10]);
+  // cl6 Energie -> l2-energie
+  renderInlineChecklist('icl-energie', 'cl6', [0,1,2,3,4,5,6,7,8,9,10]);
+  // cl7 Wasser -> l3-wasser
+  renderInlineChecklist('icl-wasser', 'cl7', [0,1,2,3,4,5,6,7,8,9]);
+  // cl9 Heizung -> l3-heizung
+  renderInlineChecklist('icl-heizung', 'cl9', [0,1,2,3,4,5,6,7]);
+  // cl10 Sicherheit -> l3-sicherheit
+  renderInlineChecklist('icl-sicherheit', 'cl10', [0,1,2,3,4,5,6,7,8]);
+  // cl12 Fahrzeug -> l3-fahrzeug
+  renderInlineChecklist('icl-fahrzeug', 'cl12', [0,1,2,3,4,5,6,7,8,9]);
+}
+
+function exportChecklist() {
+  const data = { version: 'greif-v3', exported: new Date().toISOString(), items: {} };
+  try {
+    for (let i = 0; i < _store.length; i++) {
+      const k = _store.key(i);
+      if (k && k.startsWith('v3_')) data.items[k] = _store.getItem(k);
+    }
+  } catch(e) {}
+  const total = Object.keys(data.items).length;
+  if (total === 0) { alert('Noch keine Einträge abgehakt. Nichts zu speichern.'); return; }
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'greif_checklisten_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function importChecklist(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.version || !data.version.startsWith('greif')) {
+        alert('Ungültige Datei. Bitte eine gespeicherte GREIF-Datei laden.');
+        return;
+      }
+      let count = 0;
+      Object.entries(data.items || {}).forEach(([k, v]) => {
+        if (k.startsWith('v3_')) { try { _store.setItem(k, v); count++; } catch(err) {} }
+      });
+      renderChecklists();
+      renderAllInlineChecklists();
+      alert(count + ' Einträge geladen.');
+    } catch(err) {
+      alert('Fehler beim Lesen der Datei: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function resetList(id, items) {
+  if (!confirm('Alle Häkchen in dieser Liste zurücksetzen?')) return;
+  items.forEach((_,i) => { try { _store.removeItem(`v3_${id}_${i}`); } catch(e) {} });
+  const el = document.getElementById(id);
+  el.querySelectorAll('.check-item').forEach((div, i) => {
+    div.classList.remove('done');
+    div.querySelector('.check-box').textContent = '';
+  });
+  updateProgress(id, items);
+}
+
+// ── SIDEBAR COLLAPSE (DESKTOP) ──
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const body = document.body;
+  const btn = document.getElementById('sidebar-collapse-btn');
+  sidebar.classList.toggle('collapsed');
+  body.classList.toggle('sidebar-collapsed');
+  const closeBtn = document.getElementById('sidebar-collapse-btn');
+  if (closeBtn) closeBtn.textContent = sidebar.classList.contains('collapsed') ? '' : '✕ Schließen';
+  try { _store.setItem('sidebar-open', sidebar.classList.contains('collapsed') ? '0' : '1'); } catch(e) {}
+}
+// Restore sidebar state (desktop only)
+try {
+  if (_store.getItem('sidebar-open') === '0' && window.innerWidth > 1024) {
+    document.getElementById('sidebar').classList.add('collapsed');
+    document.body.classList.add('sidebar-collapsed');
+  }
+} catch(e) {}
+
+// Desktop: nur erste Nav-Gruppe standardmäßig offen
+if (window.innerWidth > 700) {
+  const firstGroup = document.querySelector('.nav-group');
+  if (firstGroup) firstGroup.classList.add('open');
+}
+
+// ── THEME TOGGLE ──
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light-mode');
+  const btn = document.getElementById('light-mode-btn');
+  if (btn) btn.textContent = isLight ? 'Dunkel' : 'Hell';
+  try { _store.setItem('theme', isLight ? 'light' : 'dark'); _store.setItem('greif_theme', isLight ? 'light' : 'dark'); } catch(e) {}
+}
+
+// ── FONT SIZE TOGGLE ──
+function toggleFontSize(size) {
+  document.body.classList.remove('fz-large', 'fz-xlarge');
+  if (size === 'large') document.body.classList.add('fz-large');
+  if (size === 'xlarge') document.body.classList.add('fz-xlarge');
+  // Active-Status der Buttons setzen
+  var buttons = document.querySelectorAll('#fontsize-toggle button');
+  buttons.forEach(function(b){
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  var idx = (size === 'large') ? 1 : (size === 'xlarge') ? 2 : 0;
+  if (buttons[idx]) {
+    buttons[idx].classList.add('active');
+    buttons[idx].setAttribute('aria-pressed', 'true');
+  }
+  try { _store.setItem('fontsize', size); } catch(e) {}
+}
+// Init: gespeicherte Schriftgröße wiederherstellen
+(function _initFontSize(){
+  try {
+    var saved = _store.getItem('fontsize');
+    toggleFontSize(saved || 'normal');
+  } catch(e) { toggleFontSize('normal'); }
+})();
+// Theme init: handled above
+
+// ── TOTAL CHECKLIST PROGRESS ──
+
+
+// ── SCROLL TO TOP BUTTON ──
+const mainEl = document.getElementById('main');
+
+function accToggle(btn) {
+  var body = btn.nextElementSibling;
+  var arr = btn.querySelector('.acc-arrow');
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open');
+  if (arr) arr.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(90deg)';
+}
+
+function secToggle(id) {
+  var body = document.getElementById(id);
+  var arr = document.getElementById('arr-' + id);
+  var btn = body.previousElementSibling;
+  var isCollapsed = body.classList.contains('collapsed');
+  if (isCollapsed) {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    body.classList.remove('collapsed');
+    if (arr) arr.style.transform = 'rotate(90deg)';
+    if (btn) btn.querySelector('span').textContent = 'ZUKLAPPEN';
+    btn.setAttribute('aria-expanded', 'true');
+    // After transition set to none to allow dynamic content
+    setTimeout(function(){ body.style.maxHeight = '9999px'; }, 350);
+  } else {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    requestAnimationFrame(function(){
+      body.style.maxHeight = '0';
+      body.classList.add('collapsed');
+      if (arr) arr.style.transform = 'rotate(0deg)';
+      if (btn) btn.querySelector('span').textContent = 'AUFKLAPPEN';
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+}
+
+// ── DRUCKANSICHT PRO KAPITEL ──
+function printSection(sectionId) {
+  var sec = document.getElementById(sectionId);
+  if (!sec) return;
+  var titleEl = sec.querySelector('.section-banner-title') || sec.querySelector('h2') || sec.querySelector('h3');
+  var title = titleEl ? titleEl.textContent.trim() : sectionId;
+  var win = window.open('', '_blank');
+  win.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + title + '</title>');
+  win.document.write('<style>body{font-family:Georgia,serif;max-width:800px;margin:40px auto;padding:0 20px;color:#1c1a16;line-height:1.6;} table{width:100%;border-collapse:collapse;margin:12px 0;} th{background:#e0d8c8;padding:8px;text-align:left;} td{padding:8px;border-bottom:1px solid #ccc;} .warning-box{border-left:4px solid #c0402a;padding:10px;background:#fdecea;margin:12px 0;} .tip-box{border-left:4px solid #5a8a30;padding:10px;background:#e8f0dc;margin:12px 0;} .info-box{border-left:4px solid #8a6000;padding:10px;background:#e8e4d8;margin:12px 0;} .section-banner{background:#f0ebe0;padding:12px;margin-bottom:16px;} @media print{body{margin:0;}}</style>');
+  win.document.write('</head><body>');
+  win.document.write(sec.innerHTML);
+  win.document.write('</body></html>');
+  win.document.close();
+  win.print();
+}
+
+// Add print buttons to all section banners
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('section.chapter[id]').forEach(function(sec) {
+    var sid = sec.getAttribute('id');
+    var banner = sec.querySelector('.section-banner');
+    if (!banner) return;
+    var btn = document.createElement('button');
+    btn.className = 'print-section-btn';
+    btn.innerHTML = '🖨';
+    btn.title = 'Kapitel drucken';
+    btn.onclick = function(e) { e.stopPropagation(); printSection(sid); };
+    banner.style.position = 'relative';
+    banner.appendChild(btn);
+  });
+});
+
+// ── PERSONA CARDS COLLAPSE ──
+
+
+// ── CLOSE SIDEBAR ON MOBILE (link click + main content click) ──
+// Nur bis 700px, dort liegt die Leiste über dem Text. Darüber steht sie daneben und bleibt offen, bis sie geschlossen wird.
+document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => {
+  if (window.innerWidth <= 700) document.getElementById('sidebar').classList.remove('open');
+}));
+document.getElementById('main').addEventListener('click', () => {
+  if (window.innerWidth <= 700) document.getElementById('sidebar').classList.remove('open');
+});
+
+// ── BEREITSCHAFTSGRAD (Cover) ──
+function updateReadinessBar() {
+  let total = 0, done = 0;
+  Object.entries(lists).forEach(([id, items]) => {
+    total += items.length;
+    items.forEach((_,i) => {
+      try { if (_store.getItem('v3_' + id + '_' + i) === '1') done++; } catch(e) {}
+    });
+  });
+  const pct = total ? Math.round(done/total*100) : 0;
+  const fill = document.getElementById('readiness-fill');
+  const label = document.getElementById('readiness-pct');
+  const sub = document.getElementById('readiness-label');
+  if (fill) fill.style.width = pct + '%';
+  if (label) label.textContent = done + ' / ' + total + ' Punkte (' + pct + '%)';
+  if (sub) {
+    let lvl = pct < 20 ? 'Kurzfristig anfangen, mit Wasser, Rucksack und Familienplan.'
+            : pct < 40 ? 'Die Grundlage steht. Weiter mit Medizin und Kommunikation.'
+            : pct < 60 ? 'Solide Basis. Jetzt Vorrat, Fahrzeug und Sicherheit ausbauen.'
+            : pct < 80 ? 'Gut vorbereitet: Feinschliff und Übung fehlen noch.'
+            : pct < 100 ? 'Sehr gut: Letzte Punkte schließen und regelmäßig prüfen.'
+            : 'Vollständig: Alles abgehakt. Regelmäßig aktuell halten.';
+    sub.textContent = lvl;
+    if (fill) fill.style.background = pct < 30 ? 'linear-gradient(90deg,#c0402a,#e05030)'
+      : pct < 60 ? 'linear-gradient(90deg,var(--amber),var(--amber2))'
+      : 'linear-gradient(90deg,#3a9a5a,#5aba7a)';
+  }
+}
+// updateReadinessBar wird bereits nach Listen-Init aufgerufen
+document.addEventListener('click', function(e) {
+  if (e.target.closest && e.target.closest('.check-item')) setTimeout(updateReadinessBar, 50);
+});
+
+
+
+// Open specific tool in accordion and scroll to its HEADER (button)
+function openTool(sid) {
+  if (sid === 'notfall-triage') { notfallAuf(); return; }
+  _navFixCancel();
+  var body = document.getElementById(sid);
+  if (!body) return;
+  var btn = body.previousElementSibling;
+  if (!body.classList.contains('open')) {
+    body.classList.add('open');
+    if (btn) {
+      var arr = btn.querySelector('.acc-arrow');
+      if (arr) arr.style.transform = 'rotate(90deg)';
+    }
+  }
+  // Scroll to the BUTTON (header) so user sees the title
+  var scrollTarget = btn || body;
+  setTimeout(function() {
+    scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// Handle URL hash on page load - open correct accordion item
+(function() {
+  var hash = window.location.hash.replace('#', '');
+  var toolIds = ['vorratsplaner', 'notfall-triage', 'erste-10-minuten', 'einstieg-faq', 'was-fehlt'];
+  if (hash && toolIds.indexOf(hash) > -1) {
+    setTimeout(function() { openTool(hash); }, 500);
+  }
+})();
+
+// ── WAS FEHLT MIR NOCH? ──
+var _wfmItems = [
+  // Kategorie, Name, Priorität (1=kritisch/2=wichtig/3=sinnvoll), Link
+  // WASSER
+  {cat:'Wasser', name:'Trinkwasser: 28 Liter pro Person für zwei Wochen', prio:1, id:'wasservorrat'},
+  {cat:'Wasser', name:'Wasserfilter oder Reinigungstabletten', prio:1, id:'wasservorrat'},
+  {cat:'Wasser', name:'Wasserbehälter (Kanister/Faltbeutel)', prio:2, id:'wasservorrat'},
+  // NAHRUNG
+  {cat:'Nahrung & Vorrat', name:'7-Tage Grundvorrat (Reis, Nudeln, Konserven)', prio:1, id:'nahrung-konzept'},
+  {cat:'Nahrung & Vorrat', name:'28-Tage Vorrat', prio:2, id:'nahrung-konzept'},
+  {cat:'Nahrung & Vorrat', name:'Campingkocher + Gaskartuschen', prio:1, id:'krisenkueche'},
+  {cat:'Nahrung & Vorrat', name:'Manueller Dosenöffner', prio:1, id:'krisenkueche'},
+  {cat:'Nahrung & Vorrat', name:'Mehltage-Essensplan vorhanden', prio:2, id:'essensplan'},
+  // ENERGIE & LICHT
+  {cat:'Energie & Licht', name:'Taschenlampe + Ersatzbatterien', prio:1, id:'energie-strom'},
+  {cat:'Energie & Licht', name:'Powerstation oder Powerbank (10.000+ mAh)', prio:1, id:'energie-strom'},
+  {cat:'Energie & Licht', name:'Kurbelradio oder Batterieradio', prio:1, id:'kommunikation-krise'},
+  {cat:'Energie & Licht', name:'Kerzen und Feuerzeuge', prio:2, id:'energie-strom'},
+  {cat:'Energie & Licht', name:'CO-Melder', prio:1, id:'krisenkueche'},
+  // MEDIZIN
+  {cat:'Medizin', name:'Hausapotheke vollständig', prio:1, id:'medizin-erstehilfe'},
+  {cat:'Medizin', name:'Dauermedikamente: 3-Monats-Vorrat', prio:1, id:'medizin-erstehilfe'},
+  {cat:'Medizin', name:'Erste-Hilfe-Kurs absolviert', prio:2, id:'medizin-erstehilfe'},
+  {cat:'Medizin', name:'Verbandsmaterial (Tourniquet, Druckverband)', prio:2, id:'medizin-erstehilfe'},
+  // DOKUMENTE & FINANZEN
+  {cat:'Dokumente & Finanzen', name:'Wichtige Dokumente kopiert und sicher verwahrt', prio:1, id:'finanzen-dokumente'},
+  {cat:'Dokumente & Finanzen', name:'Bargeld zuhause (200 EUR pro Person, kleine Scheine)', prio:1, id:'finanzen-dokumente'},
+  {cat:'Dokumente & Finanzen', name:'Notfallkontakte analog aufgeschrieben', prio:1, id:'familiennotfallplan'},
+  // KOMMUNIKATION & WARNUNG
+  {cat:'Kommunikation & Warnung', name:'NINA-App installiert und eingerichtet', prio:1, id:'warnmeldungen'},
+  {cat:'Kommunikation & Warnung', name:'PMR-Funkgeräte vorhanden', prio:2, id:'kommunikation-krise'},
+  {cat:'Kommunikation & Warnung', name:'Sammelplatz mit Familie vereinbart', prio:1, id:'familiennotfallplan'},
+  // AUSRÜSTUNG & BOB
+  {cat:'Ausrüstung & BOB', name:'Bug-Out-Bag gepackt und griffbereit', prio:2, id:'bug-out-bag'},
+  {cat:'Ausrüstung & BOB', name:'Schlafsack und Isomatte', prio:2, id:'bug-out-bag'},
+  {cat:'Ausrüstung & BOB', name:'Messer (fest, rostfrei)', prio:2, id:'bug-out-bag'},
+  {cat:'Ausrüstung & BOB', name:'Regenponcho oder wasserdichte Jacke', prio:2, id:'kleidung-ausruestung'},
+  // WOHNEN & HEIZUNG
+  {cat:'Wohnen & Heizung', name:'Alternativer Heizplan für Blackout', prio:1, id:'heizung-waerme'},
+  {cat:'Wohnen & Heizung', name:'Wärmedecken oder Schlafsack für zuhause', prio:2, id:'heizung-waerme'},
+  {cat:'Wohnen & Heizung', name:'Rauchmelder funktionsfähig', prio:1, id:'brand-notfall'},
+  // WISSEN & PLAN
+  {cat:'Wissen & Plan', name:'Familiennotfallplan erstellt', prio:1, id:'familiennotfallplan'},
+  {cat:'Wissen & Plan', name:'Evakuierungsroute bekannt', prio:2, id:'shelter-evakuierung'},
+  {cat:'Wissen & Plan', name:'Nachbarn/Netzwerk für gegenseitige Hilfe', prio:2, id:'soziales-netzwerk'},
+];
+
+var _wfmDone = {};
+var _wfmShowOnlyMissing = false;
+
+function wfmInit() {
+  try {
+    var saved = _store.getItem('wfm');
+    if (saved) _wfmDone = JSON.parse(saved);
+  } catch(e) {}
+  wfmRender();
+}
+
+function wfmSave() {
+  try { _store.setItem('wfm', JSON.stringify(_wfmDone)); } catch(e) {}
+}
+
+function wfmToggle(idx) {
+  _wfmDone[idx] = !_wfmDone[idx];
+  wfmSave();
+  wfmRender();
+}
+
+function wfmReset() {
+  _wfmDone = {};
+  _wfmShowOnlyMissing = false;
+  wfmSave();
+  wfmRender();
+}
+
+function wfmShowMissing() {
+  _wfmShowOnlyMissing = !_wfmShowOnlyMissing;
+  wfmRender();
+}
+
+function wfmRender() {
+  var wrap = document.getElementById('wfm-categories');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+
+  // Group by category
+  var cats = {};
+  _wfmItems.forEach(function(item, idx) {
+    if (!cats[item.cat]) cats[item.cat] = [];
+    cats[item.cat].push({item:item, idx:idx});
+  });
+
+  var total = _wfmItems.length;
+  var done = Object.keys(_wfmDone).filter(function(k) { return _wfmDone[k]; }).length;
+  var pct = Math.round(done / total * 100);
+
+  // Update progress
+  var bar = document.getElementById('wfm-bar');
+  var pctEl = document.getElementById('wfm-pct');
+  if (bar) bar.style.width = pct + '%';
+  if (bar) bar.style.background = pct < 30 ? '#c0402a' : pct < 60 ? 'var(--amber)' : '#3a9a5a';
+  if (pctEl) pctEl.textContent = pct + '% (' + done + '/' + total + ')';
+
+  // Render categories
+  Object.keys(cats).forEach(function(catName) {
+    var entries = cats[catName];
+    var catDiv = document.createElement('div');
+    catDiv.className = 'wfm-cat';
+
+    var catTitle = document.createElement('div');
+    catTitle.className = 'wfm-cat-title';
+    catTitle.textContent = catName;
+    catDiv.appendChild(catTitle);
+
+    entries.forEach(function(entry) {
+      var isDone = !!_wfmDone[entry.idx];
+      if (_wfmShowOnlyMissing && isDone) return;
+
+      var row = document.createElement('div');
+      row.className = 'wfm-item' + (isDone ? ' done' : '');
+      row.onclick = (function(i) { return function() { wfmToggle(i); }; })(entry.idx);
+
+      var box = document.createElement('div');
+      box.className = 'wfm-box';
+      box.textContent = isDone ? '✓' : '';
+
+      var name = document.createElement('div');
+      name.className = 'wfm-name';
+      name.textContent = entry.item.name;
+
+      var prio = document.createElement('div');
+      prio.className = 'wfm-prio wfm-prio-' + entry.item.prio;
+      prio.textContent = entry.item.prio === 1 ? 'Kritisch' : entry.item.prio === 2 ? 'Wichtig' : 'Sinnvoll';
+
+      var link = document.createElement('a');
+      link.className = 'wfm-link';
+      link.href = '#' + entry.item.id;
+      link.textContent = '→';
+      link.title = 'Zum Kapitel';
+      link.onclick = function(e) {
+        e.stopPropagation();
+        navTo(entry.item.id, link);
+      };
+
+      row.appendChild(box);
+      row.appendChild(name);
+      row.appendChild(prio);
+      row.appendChild(link);
+      catDiv.appendChild(row);
+    });
+
+    wrap.appendChild(catDiv);
+  });
+}
+
+// Init when accordion opens
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('[data-acc]');
+  if (btn && btn.nextElementSibling && btn.nextElementSibling.id === 'was-fehlt') {
+    setTimeout(wfmInit, 50);
+  }
+});var _kkDone = {};
+var _kkMonth = new Date().getMonth();
+
+// Init krisenkalender when section scrolls into view
+
+
+// Accordion toggle
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('[data-acc]');
+  if (!btn) return;
+  var body = btn.nextElementSibling;
+  var arr = btn.querySelector('.acc-arrow');
+  if (!body) return;
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open');
+  if (arr) arr.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(90deg)';
+});
+
+window.addEventListener('scroll', () => {
+  if (!_scrollTicking) {
+    _scrollTicking = true;
+    requestAnimationFrame(() => {
+      _updateActiveNav();
+      _updateReadingUx();
+      // Scroll-to-top button
+      var btn = document.getElementById('scroll-top');
+      if (btn) btn.classList.toggle('visible', window.scrollY > 400);
+      _scrollTicking = false;
+    });
+  }
+}, { passive: true });
+
+function _updateReadingUx() {
+  // Vereinfacht: Nur noch Read-Tracking für Sidebar-Häkchen.
+  // Reading-Progress, Mini-Header, Resume-Banner sind entfernt.
+  if (_allSections.length === 0) return;
+  var scrolled = window.scrollY;
+
+  // Aktuelle Section finden
+  var currentSection = null;
+  var currentSectionTop = 0;
+  var currentSectionEnd = 0;
+  for (var i = 0; i < _allSections.length; i++) {
+    var sec = _allSections[i];
+    var rect = sec.getBoundingClientRect();
+    if (rect.top <= 100) {
+      currentSection = sec;
+      currentSectionTop = scrolled + rect.top;
+      currentSectionEnd = currentSectionTop + sec.offsetHeight;
+    } else {
+      break;
+    }
+  }
+
+  if (!currentSection || currentSection.id === 'cover' || currentSection.id === 'inhalt') return;
+
+  // Progress innerhalb der Section
+  var secTotal = currentSectionEnd - currentSectionTop;
+  var secScrolled = scrolled - currentSectionTop;
+  var secPct = secTotal > 0 ? Math.min(100, Math.max(0, (secScrolled / secTotal) * 100)) : 0;
+
+  // Read-Tracking: ab 80% gilt Section als gelesen
+  if (secPct >= 80) {
+    _markSectionRead(currentSection.id);
+  }
+}
+
+// Read-Tracking via localStorage
+function _getReadSet() {
+  try {
+    var raw = _store.getItem('readSections') || '[]';
+    return new Set(JSON.parse(raw));
+  } catch(e) {
+    return new Set();
+  }
+}
+function _saveReadSet(set) {
+  try {
+    _store.setItem('readSections', JSON.stringify(Array.from(set)));
+  } catch(e) {}
+}
+
+// Fortschrittsanzeige
+function _updateReadProgress() {
+  var skip = ['cover','inhalt','changelog','checklist','shops','quellen','einstieg-accordion','was-fehlt'];
+  var validIds = _allSections.filter(function(s) { return skip.indexOf(s.id) === -1; }).map(function(s) { return s.id; });
+  var total = validIds.length;
+  var readSet = _getReadSet();
+  var done = 0;
+  validIds.forEach(function(id) { if (readSet.has(id)) done++; });
+  var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  var bar = document.getElementById('read-progress-bar');
+  var label = document.getElementById('read-progress-text');
+  var pctEl = document.getElementById('read-progress-pct');
+  if (bar) bar.style.width = pct + '%';
+  if (label) label.textContent = done + ' von ' + total + ' Kapiteln gelesen';
+  if (pctEl) pctEl.textContent = pct + '%';
+  // Animate SVG ring
+  var ringFill = document.getElementById('read-progress-ring-fill');
+  var ringPct = document.getElementById('read-progress-ring-pct');
+  if (ringFill) ringFill.setAttribute('stroke-dasharray', pct + ' ' + (100 - pct));
+  if (ringPct) ringPct.textContent = pct + '%';
+}
+
+function _markSectionRead(sid) {
+  var set = _getReadSet();
+  if (set.has(sid)) return;
+  set.add(sid);
+  _saveReadSet(set);
+  // Nav-Link markieren (Hauptliste UND Favoriten)
+  document.querySelectorAll('.nav-link[data-id="' + sid + '"], .nav-link[data-fav-id="' + sid + '"]').forEach(function(link){
+    link.classList.add('read');
+  });
+  _updateReadProgress();
+}
+function _initReadMarkers() {
+  var set = _getReadSet();
+  document.querySelectorAll('.nav-link[data-id]').forEach(function(link){
+    if (set.has(link.getAttribute('data-id'))) link.classList.add('read');
+  });
+  document.querySelectorAll('.nav-link[data-fav-id]').forEach(function(link){
+    if (set.has(link.getAttribute('data-fav-id'))) link.classList.add('read');
+  });
+}
+_initReadMarkers();
+  _updateReadProgress();
+
+// ── BOOKMARKS ──
+function _getBookmarks() {
+  try {
+    var raw = _store.getItem('bookmarks') || '[]';
+    return JSON.parse(raw);
+  } catch(e) { return []; }
+}
+function _saveBookmarks(arr) {
+  try { _store.setItem('bookmarks', JSON.stringify(arr)); } catch(e) {}
+}
+function toggleBookmark(sid) {
+  var bm = _getBookmarks();
+  var idx = bm.indexOf(sid);
+  if (idx >= 0) bm.splice(idx, 1); else bm.push(sid);
+  _saveBookmarks(bm);
+  _refreshBookmarkUI();
+}
+function _refreshBookmarkUI() {
+  var bm = _getBookmarks();
+  var bmSet = new Set(bm);
+  // Stern-Buttons updaten
+  document.querySelectorAll('.bookmark-btn').forEach(function(btn){
+    var sid = btn.getAttribute('data-bookmark');
+    var isFav = bmSet.has(sid);
+    if (isFav) btn.classList.add('active'); else btn.classList.remove('active');
+    btn.setAttribute('title', isFav ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen');
+    btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+    var lbl = btn.querySelector('.ba-label');
+    if (lbl) lbl.textContent = isFav ? 'Gemerkt' : 'Favorit';
+  });
+  // Sidebar-Liste neu rendern
+  var grp = document.getElementById('favorites-group');
+  var lst = document.getElementById('favorites-list');
+  if (!grp || !lst) return;
+  if (bm.length === 0) {
+    grp.classList.remove('has-items');
+    lst.innerHTML = '';
+    return;
+  }
+  grp.classList.add('has-items');
+  var html = '';
+  for (var i = 0; i < bm.length; i++) {
+    var sid = bm[i];
+    var sec = document.getElementById(sid);
+    if (!sec) continue;
+    var h = sec.querySelector('h1, h2, h3');
+    var title = h ? h.textContent.trim() : sid;
+    if (title.length > 32) title = title.substring(0, 30) + '...';
+    html += '<a class="nav-link fav-link" data-fav-id="' + sid + '" href="#' + sid + '" onclick="favClick(\'' + sid + '\');return false;">' + title + '</a>';
+  }
+  lst.innerHTML = html;
+  // Read-Marker auch für Favoriten setzen
+  var readSet = _getReadSet();
+  lst.querySelectorAll('.nav-link[data-fav-id]').forEach(function(link){
+    if (readSet.has(link.getAttribute('data-fav-id'))) link.classList.add('read');
+  });
+}
+
+// Eigener Click-Handler für Favoriten-Links: navTo + Mobile-Auto-Close
+function favClick(sid) {
+  // Original-Sidebar-Link finden (data-id, nicht data-fav-id)
+  var origLink = document.querySelector('.nav-link[data-id="' + sid + '"]');
+  navTo(sid, origLink);
+  if (window.innerWidth <= 700) {
+    var sb = document.getElementById('sidebar');
+    if (sb) sb.classList.remove('open');
+  }
+}
+
+_refreshBookmarkUI();
+
+// Externe Links in neuem Tab öffnen
+(function _setupExternalLinks(){
+  var links = document.querySelectorAll('a[href^="http"]');
+  for (var i = 0; i < links.length; i++) {
+    var l = links[i];
+    var href = l.getAttribute('href') || '';
+    if (href.indexOf('greif-xpedition') >= 0 || href.indexOf('subvrsv') >= 0) continue;
+    if (!l.hasAttribute('target')) l.setAttribute('target', '_blank');
+    if (!l.hasAttribute('rel')) l.setAttribute('rel', 'noopener noreferrer');
+  }
+})();
+
+// Keyboard-Shortcut: "/" fokussiert die Suche, "Esc" schließt
+document.addEventListener('keydown', function(e) {
+  // Ignorieren wenn User bereits in einem Input/Textarea tippt
+  var tag = (e.target.tagName || '').toLowerCase();
+  var isInInput = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
+
+  if (e.key === '/' && !isInInput && !e.ctrlKey && !e.metaKey) {
+    e.preventDefault();
+    var search = document.getElementById('nav-search');
+    if (search) {
+      // Sidebar bei Mobile öffnen
+      if (window.innerWidth <= 1024) {
+        var sb = document.getElementById('sidebar');
+        if (sb) sb.classList.add('open');
+      }
+      setTimeout(function(){ search.focus(); search.select(); }, 50);
+    }
+  }
+  if (e.key === 'Escape') {
+    var search = document.getElementById('nav-search');
+    if (search && document.activeElement === search) {
+      search.blur();
+      search.value = '';
+      var results = document.getElementById('nav-search-results');
+      if (results) results.classList.remove('active');
+    }
+  }
+});
+
+// Vor/Nächstes-Navigation in alle Kapitel-Sections injizieren
+function _injectChapterNav() {
+  var sections = _allSections.filter(function(s){
+    return s.id !== 'cover' && s.id !== 'inhalt' && s.id !== 'checklist';
+  });
+  for (var i = 0; i < sections.length; i++) {
+    var sec = sections[i];
+    if (sec.querySelector('.chapter-prev-next')) continue;
+    var prev = i > 0 ? sections[i-1] : null;
+    var next = i < sections.length - 1 ? sections[i+1] : null;
+    if (!prev && !next) continue;
+    var nav = document.createElement('div');
+    nav.className = 'chapter-prev-next';
+    var html = '';
+    if (prev) {
+      var pH = prev.querySelector('h1, h2, h3');
+      var pTitle = pH ? pH.textContent.trim() : prev.id;
+      html += '<a href="#' + prev.id + '" onclick="event.preventDefault();navTo(\'' + prev.id + '\');return false;">' +
+              '<span class="pn-arrow">←</span>' +
+              '<span><span class="pn-label">Vorheriges</span><span class="pn-title">' + pTitle + '</span></span>' +
+              '</a>';
+    } else {
+      html += '<span class="pn-spacer"></span>';
+    }
+    if (next) {
+      var nH = next.querySelector('h1, h2, h3');
+      var nTitle = nH ? nH.textContent.trim() : next.id;
+      html += '<a class="pn-next" href="#' + next.id + '" onclick="event.preventDefault();navTo(\'' + next.id + '\');return false;">' +
+              '<span><span class="pn-label">Nächstes</span><span class="pn-title">' + nTitle + '</span></span>' +
+              '<span class="pn-arrow">→</span>' +
+              '</a>';
+    } else {
+      html += '<span class="pn-spacer"></span>';
+    }
+    nav.innerHTML = html;
+    sec.appendChild(nav);
+  }
+}
+_injectChapterNav();
+
+// Aktions-Box (Favorit + Link kopieren) in alle section-banner einfügen
+(function() {
+  document.querySelectorAll('section[id]').forEach(function(sec) {
+    if (sec.id === 'cover' || sec.id === 'inhalt' || sec.id === 'checklist') return;
+    var banner = sec.querySelector('.section-banner');
+    if (!banner) return;
+    if (banner.querySelector('.banner-actions')) return;
+
+    var box = document.createElement('div');
+    box.className = 'banner-actions';
+
+    // Favoriten-Stern
+    var favBtn = document.createElement('button');
+    favBtn.className = 'bookmark-btn';
+    favBtn.setAttribute('data-bookmark', sec.id);
+    favBtn.setAttribute('aria-label', 'Zu Favoriten hinzufügen oder entfernen');
+    favBtn.setAttribute('aria-pressed', 'false');
+    favBtn.setAttribute('title', 'Zu Favoriten hinzufügen');
+    favBtn.innerHTML = '<span class="ba-icon">&#9733;</span><span class="ba-label">Favorit</span>';
+    favBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      toggleBookmark(sec.id);
+    });
+
+    // Link kopieren
+    var linkBtn = document.createElement('button');
+    linkBtn.className = 'copy-link-btn';
+    linkBtn.setAttribute('title', 'Link zu diesem Kapitel kopieren');
+    linkBtn.innerHTML = '<span class="ba-icon">&#128279;</span><span class="ba-label">Link</span>';
+    linkBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var url = window.location.origin + window.location.pathname + '#' + sec.id;
+      function done() {
+        linkBtn.innerHTML = '<span class="ba-icon">&#10003;</span><span class="ba-label">Kopiert</span>';
+        linkBtn.classList.add('copied');
+        setTimeout(function() {
+          linkBtn.innerHTML = '<span class="ba-icon">&#128279;</span><span class="ba-label">Link</span>';
+          linkBtn.classList.remove('copied');
+        }, 1800);
+      }
+      try {
+        navigator.clipboard.writeText(url).then(done, function() {
+          var ta = document.createElement('textarea'); ta.value = url;
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch(ex){}
+          document.body.removeChild(ta); done();
+        });
+      } catch(ex) {
+        var ta = document.createElement('textarea'); ta.value = url;
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e2){}
+        document.body.removeChild(ta); done();
+      }
+    });
+
+    box.appendChild(favBtn);
+    box.appendChild(linkBtn);
+    banner.appendChild(box);
+  });
+})();
+
+// Robustes Event-Delegation-Fallback fuer Favoriten (greift nur falls direkter Listener fehlt,
+// da der direkte Listener stopPropagation aufruft und dieses Handler dann nie erreicht)
+document.addEventListener('click', function(e) {
+  if (!e.target.closest) return;
+  var favBtn = e.target.closest('.bookmark-btn');
+  if (favBtn && favBtn.getAttribute('data-bookmark')) {
+    e.preventDefault();
+    toggleBookmark(favBtn.getAttribute('data-bookmark'));
+  }
+}, false);
+
+
+setTimeout(_updateActiveNav, 300);
+
+// lastRead banner -- Zuletzt gelesen Resume
+(function() {
+  try {
+    var lr = localStorage.getItem('greif_lastRead');
+    if (!lr) return;
+    var d = JSON.parse(lr);
+    if (!d || !d.id || !d.title) return;
+    // Dont show if already on that section
+    if (window.location.hash === '#' + d.id) return;
+    var age = Date.now() - (d.ts || 0);
+    // Only show if visited in last 30 days
+    if (age > 30 * 24 * 3600 * 1000) return;
+    var banner = document.createElement('div');
+    banner.id = 'resume-banner';
+    banner.innerHTML = '<span class="resume-icon">📖</span><span class="resume-text">Zuletzt gelesen: <strong>' + d.title + '</strong></span><button class="resume-btn" onclick="navTo(\'' + d.id + '\',null);document.getElementById(\'resume-banner\').remove()">Weiterlesen</button><button class="resume-close" onclick="this.parentNode.remove()" title="Schließen">✕</button>';
+    // Insert at top of main
+    var main = document.getElementById('main');
+    if (main) main.insertBefore(banner, main.firstChild);
+  } catch(e) {}
+})();
