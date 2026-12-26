@@ -345,7 +345,7 @@ function navSearch(val) {
     var id = sec.id;
     if (id === 'cover' || id === 'inhalt') return;
     var h = sec.querySelector('.section-banner-title') || sec.querySelector('h2') || sec.querySelector('h3');
-    var title = h ? h.textContent.trim() : id;
+    var title = h ? _titelText(h) : id;
     var navLink = document.querySelector('.nav-link[data-id="' + id + '"]');
     var navText = navLink ? navLink.textContent.trim() : title;
     var titleLower = title.toLowerCase();
@@ -437,7 +437,7 @@ function buildSearchIndex(q) {
     var id = sec.id;
     if (id === 'cover' || id === 'inhalt') return;
     var h = sec.querySelector('.section-banner-title') || sec.querySelector('h2') || sec.querySelector('h3');
-    var title = h ? h.textContent.trim() : id;
+    var title = h ? _titelText(h) : id;
     var titleLower = title.toLowerCase();
     // Sidebar-Link-Text als zusätzliches Suchfeld
     var navLink = document.querySelector('.nav-link[data-id="' + id + '"]');
@@ -732,7 +732,7 @@ function navTo(id, link) {
       var secEl = document.getElementById(id);
       if (secEl) {
         var h = secEl.querySelector('h2');
-        if (h) t = h.textContent.replace(/^(L[123]|HW|Langzeit|Zusatz|Urban)\s*\/\/\s*/, '').trim();
+        if (h) t = _titelText(h).replace(/^(L[123]|HW|Langzeit|Zusatz|Urban)\s*\/\/\s*/, '').trim();
       }
     }
     if (!t) t = id;
@@ -1241,32 +1241,16 @@ function printSection(sectionId) {
   var sec = document.getElementById(sectionId);
   if (!sec) return;
   var titleEl = sec.querySelector('.section-banner-title') || sec.querySelector('h2') || sec.querySelector('h3');
-  var title = titleEl ? titleEl.textContent.trim() : sectionId;
+  var title = titleEl ? _titelText(titleEl) : sectionId;
   var win = window.open('', '_blank');
   win.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + title + '</title>');
-  win.document.write('<style>body{font-family:Georgia,serif;max-width:800px;margin:40px auto;padding:0 20px;color:#1c1a16;line-height:1.6;} table{width:100%;border-collapse:collapse;margin:12px 0;} th{background:#e0d8c8;padding:8px;text-align:left;} td{padding:8px;border-bottom:1px solid #ccc;} .warning-box{border-left:4px solid #c0402a;padding:10px;background:#fdecea;margin:12px 0;} .tip-box{border-left:4px solid #5a8a30;padding:10px;background:#e8f0dc;margin:12px 0;} .info-box{border-left:4px solid #8a6000;padding:10px;background:#e8e4d8;margin:12px 0;} .section-banner{background:#f0ebe0;padding:12px;margin-bottom:16px;} @media print{body{margin:0;}}</style>');
+  win.document.write('<style>button{display:none;}body{font-family:Georgia,serif;max-width:800px;margin:40px auto;padding:0 20px;color:#1c1a16;line-height:1.6;} table{width:100%;border-collapse:collapse;margin:12px 0;} th{background:#e0d8c8;padding:8px;text-align:left;} td{padding:8px;border-bottom:1px solid #ccc;} .warning-box{border-left:4px solid #c0402a;padding:10px;background:#fdecea;margin:12px 0;} .tip-box{border-left:4px solid #5a8a30;padding:10px;background:#e8f0dc;margin:12px 0;} .info-box{border-left:4px solid #8a6000;padding:10px;background:#e8e4d8;margin:12px 0;} .section-banner{background:#f0ebe0;padding:12px;margin-bottom:16px;} @media print{body{margin:0;}}</style>');
   win.document.write('</head><body>');
   win.document.write(sec.innerHTML);
   win.document.write('</body></html>');
   win.document.close();
   win.print();
 }
-
-// Add print buttons to all section banners
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('section.chapter[id]').forEach(function(sec) {
-    var sid = sec.getAttribute('id');
-    var banner = sec.querySelector('.section-banner');
-    if (!banner) return;
-    var btn = document.createElement('button');
-    btn.className = 'print-section-btn';
-    btn.innerHTML = '🖨';
-    btn.title = 'Kapitel drucken';
-    btn.onclick = function(e) { e.stopPropagation(); printSection(sid); };
-    banner.style.position = 'relative';
-    banner.appendChild(btn);
-  });
-});
 
 // ── PERSONA CARDS COLLAPSE ──
 
@@ -1643,6 +1627,11 @@ function _getBookmarks() {
 function _saveBookmarks(arr) {
   try { _store.setItem('bookmarks', JSON.stringify(arr)); } catch(e) {}
 }
+function _titelText(el) {
+  var k = el.cloneNode(true);
+  k.querySelectorAll('.new-badge').forEach(function (b) { b.remove(); });
+  return k.textContent.trim();
+}
 function toggleBookmark(sid) {
   var bm = _getBookmarks();
   var idx = bm.indexOf(sid);
@@ -1660,8 +1649,6 @@ function _refreshBookmarkUI() {
     if (isFav) btn.classList.add('active'); else btn.classList.remove('active');
     btn.setAttribute('title', isFav ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen');
     btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
-    var lbl = btn.querySelector('.ba-label');
-    if (lbl) lbl.textContent = isFav ? 'Gemerkt' : 'Favorit';
   });
   // Sidebar-Liste neu rendern
   var grp = document.getElementById('favorites-group');
@@ -1679,7 +1666,7 @@ function _refreshBookmarkUI() {
     var sec = document.getElementById(sid);
     if (!sec) continue;
     var h = sec.querySelector('h1, h2, h3');
-    var title = h ? h.textContent.trim() : sid;
+    var title = h ? _titelText(h) : sid;
     if (title.length > 32) title = title.substring(0, 30) + '...';
     html += '<a class="nav-link fav-link" data-fav-id="' + sid + '" href="#' + sid + '" onclick="favClick(\'' + sid + '\');return false;">' + title + '</a>';
   }
@@ -1785,7 +1772,16 @@ function _injectChapterNav() {
 }
 _injectChapterNav();
 
-// Aktions-Box (Favorit + Link kopieren) in alle section-banner einfügen
+// Aktions-Box (Favorit, Link kopieren, Drucken) in alle section-banner einfügen
+function _kopfIcon(pfad) {
+  return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + pfad + '</svg>';
+}
+var KOPF_ICONS = {
+  favorit: _kopfIcon('<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/>'),
+  link: _kopfIcon('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+  drucken: _kopfIcon('<path d="M7 9V4h10v5"/><path d="M7 17H4v-7h16v7h-3"/><path d="M7 14h10v6H7z"/>'),
+  fertig: _kopfIcon('<path d="M5 12.5l4.5 4.5L19 7.5"/>')
+};
 (function() {
   document.querySelectorAll('section[id]').forEach(function(sec) {
     if (sec.id === 'cover' || sec.id === 'inhalt' || sec.id === 'checklist') return;
@@ -1803,7 +1799,7 @@ _injectChapterNav();
     favBtn.setAttribute('aria-label', 'Zu Favoriten hinzufügen oder entfernen');
     favBtn.setAttribute('aria-pressed', 'false');
     favBtn.setAttribute('title', 'Zu Favoriten hinzufügen');
-    favBtn.innerHTML = '<span class="ba-icon">&#9733;</span><span class="ba-label">Favorit</span>';
+    favBtn.innerHTML = KOPF_ICONS.favorit;
     favBtn.addEventListener('click', function(e) {
       e.stopPropagation();
       toggleBookmark(sec.id);
@@ -1813,15 +1809,16 @@ _injectChapterNav();
     var linkBtn = document.createElement('button');
     linkBtn.className = 'copy-link-btn';
     linkBtn.setAttribute('title', 'Link zu diesem Kapitel kopieren');
-    linkBtn.innerHTML = '<span class="ba-icon">&#128279;</span><span class="ba-label">Link</span>';
+    linkBtn.setAttribute('aria-label', 'Link zu diesem Kapitel kopieren');
+    linkBtn.innerHTML = KOPF_ICONS.link;
     linkBtn.addEventListener('click', function(e) {
       e.stopPropagation();
       var url = window.location.origin + window.location.pathname + '#' + sec.id;
       function done() {
-        linkBtn.innerHTML = '<span class="ba-icon">&#10003;</span><span class="ba-label">Kopiert</span>';
+        linkBtn.innerHTML = KOPF_ICONS.fertig;
         linkBtn.classList.add('copied');
         setTimeout(function() {
-          linkBtn.innerHTML = '<span class="ba-icon">&#128279;</span><span class="ba-label">Link</span>';
+          linkBtn.innerHTML = KOPF_ICONS.link;
           linkBtn.classList.remove('copied');
         }, 1800);
       }
@@ -1842,6 +1839,18 @@ _injectChapterNav();
 
     box.appendChild(favBtn);
     box.appendChild(linkBtn);
+
+    // Drucken
+    var printBtn = document.createElement('button');
+    printBtn.className = 'print-section-btn';
+    printBtn.setAttribute('title', 'Kapitel drucken');
+    printBtn.setAttribute('aria-label', 'Kapitel drucken');
+    printBtn.innerHTML = KOPF_ICONS.drucken;
+    printBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      printSection(sec.id);
+    });
+    box.appendChild(printBtn);
     banner.appendChild(box);
   });
 })();

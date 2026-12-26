@@ -2730,6 +2730,28 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   section.chapter:hover .print-section-btn { opacity:0.5; }
   .print-section-btn:hover { opacity:1 !important; background:var(--bg3); }
 
+/* ── Kapitelkopf: ruhige Box ── */
+@media screen {
+  :is(#main, .ts-seite) .section-banner { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; background: var(--bg3); border: 0; border-radius: 10px; padding: 20px 24px; margin-bottom: 28px; }
+  body.light-mode :is(#main, .ts-seite) .section-banner { background: #ece5d5; }
+  :is(#main, .ts-seite) .section-banner h2 { grid-column: 1; margin: 0; padding: 0; font-family: var(--sans); font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -.2px; text-transform: none; color: var(--text); overflow-wrap: break-word; hyphens: auto; min-width: 0; }
+  :is(#main, .ts-seite) .section-banner p { grid-column: 1 / -1; margin: 8px 0 0; font-family: var(--sans); font-size: 16px; line-height: 1.45; }
+  #main .kap-meta { grid-column: 1 / -1; margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--text2); }
+  #main .banner-actions { position: static; grid-column: 2; grid-row: 1; align-items: flex-start; gap: 0; margin: 0 -10px 0 0; }
+  #main .banner-actions button { position: static; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 8px; background: none; box-shadow: none; color: var(--text2); opacity: 1; }
+  #main .banner-actions button:hover { color: var(--amber); background: rgba(138,96,0,.1); }
+  #main .banner-actions button.active { color: var(--amber); }
+  #main .banner-actions button.active svg { fill: currentColor; }
+  #main .banner-actions button.copied { color: #4a8a30; }
+  #main .section-banner .new-badge, body.light-mode #main .section-banner .new-badge:not(.upd) { margin-left: 0; padding: 0; border: 0; background: none; font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0; vertical-align: baseline; color: var(--amber); }
+}
+@media screen and (max-width: 600px), screen and (min-width: 701px) and (max-width: 860px) {
+  :is(#main, .ts-seite) .section-banner { padding: 16px 16px 8px; }
+  :is(#main, .ts-seite) .section-banner h2 { font-size: 25px; }
+  #main .banner-actions { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; margin: 4px 0 0 -10px; }
+}
+@media print { .kap-meta { font-size: 8pt; color: #666; } }
+
   /* Krisenplan-Generator */
   .kpg-btn {
     background: var(--bg2);

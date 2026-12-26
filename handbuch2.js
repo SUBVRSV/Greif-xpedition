@@ -295,7 +295,7 @@ var NEW_DAYS = 45;
       var nl = document.querySelector('.nav-link[data-id="' + n.id + '"]');
       if (nl) { nl.classList.add('is-upd'); nl.title = 'Aktualisiert in ' + n.ver; }
       var h2 = document.querySelector('#' + n.id + ' .section-banner h2');
-      if (h2 && !h2.querySelector('.new-badge')) h2.insertAdjacentHTML('beforeend', '<span class="new-badge upd" title="Aktualisiert in ' + n.ver + '">AKTUALISIERT</span>');
+      if (h2 && !h2.querySelector('.new-badge')) h2.insertAdjacentHTML('beforeend', ' <span class="new-badge upd" title="Aktualisiert in ' + n.ver + '">Aktualisiert</span>');
     });
   } catch (e) {}
 })();
@@ -321,7 +321,7 @@ var NEW_DAYS = 45;
       var toc = document.querySelector('#inhalt a[href="#' + n.id + '"]');
       if (toc && !toc.querySelector('.new-badge')) toc.insertAdjacentHTML('beforeend', '<span class="new-badge">NEU</span>');
       var h2 = document.querySelector('#' + n.id + ' .section-banner h2');
-      if (h2 && !h2.querySelector('.new-badge')) h2.insertAdjacentHTML('beforeend', '<span class="new-badge" title="Neu seit ' + esc(n.ver) + '">NEU</span>');
+      if (h2 && !h2.querySelector('.new-badge')) h2.insertAdjacentHTML('beforeend', ' <span class="new-badge" title="Neu seit ' + esc(n.ver) + '">Neu</span>');
     });
     // Sidebar-Block unter der Suche
     var sw = document.getElementById('nav-search-wrap');
