@@ -242,6 +242,7 @@ var NEW_CHAPTERS = [
 ];
 // Geänderte Kapitel (inhaltlich aktualisiert, nicht neu): Marker AKT in Seitenleiste und Kapitelkopf
 var UPDATED_CHAPTERS = [
+  { id: 'offline-bibliothek', since: '2026-12-28', ver: 'V45.52' },
   { id: 'anbau-konservierung', since: '2026-12-22', ver: 'V45.42' },
   { id: 'medizin-erstehilfe', since: '2026-12-22', ver: 'V45.40' },
   { id: 'medizin-ohne-arzt', since: '2026-12-22', ver: 'V45.40' },
