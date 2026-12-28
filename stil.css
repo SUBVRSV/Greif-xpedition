@@ -3099,6 +3099,33 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   :root body #mbar-bereit b{font-size:14px;color:var(--amber)}
   :root body #mbar-bereit span{font-size:11px;color:var(--text2)}
   @media(max-width:1024px){:root body.sidebar-collapsed #bereit-knopf{display:none}}
+  /* Neu im Handbuch: zugeklappt */
+  :root body #nav-new .nav-new-title{display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;border:0;text-align:left;font-family:var(--sans);cursor:pointer}
+  :root body #nav-new .nav-arrow{font-size:10px;color:var(--text3);transition:transform .2s}
+  :root body #nav-new.open .nav-arrow{transform:rotate(90deg)}
+  :root body #nav-new:not(.open) .nav-link{display:none}
+  /* Sammelliste */
+  :root body #checklist #total-progress-wrap{margin-bottom:16px!important}
+  :root body #sl-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+  :root body #sl-filter button,:root body .sl-reset{min-height:42px;padding:6px 16px;border:1px solid var(--linie);border-radius:8px;background:var(--bg3);color:var(--text);font:500 15px var(--sans);cursor:pointer}
+  :root body #sl-filter button b{font-weight:500;color:var(--text2);margin-left:4px}
+  :root body #sl-filter button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+  :root body #sl-filter button[aria-pressed=true] b{color:inherit}
+  :root body:not(.light-mode) #sl-filter button[aria-pressed=true]{color:#1d1b17}
+  :root body #sl-filter .sl-klapp{margin-left:auto;background:none;color:var(--amber)}
+  :root body .sl-reset{min-height:36px;font-size:14px;background:none;color:var(--text2)}
+  :root body .sl-thema{margin:0 0 22px}
+  :root body #sl-leer[hidden],:root body .sl-thema[hidden],:root body .cl-liste .check-item[hidden]{display:none}
+  :root body .sl-thema summary{display:flex;align-items:baseline;gap:10px;padding:8px 0 10px;cursor:pointer;list-style:none}
+  :root body .sl-thema summary::-webkit-details-marker{display:none}
+  :root body .sl-thema summary::before{content:'▶';font-size:11px;color:var(--text3);transition:transform .2s}
+  :root body .sl-thema[open] summary::before{transform:rotate(90deg)}
+  :root body .sl-name{font-size:19px;font-weight:600;color:var(--text)}
+  :root body .sl-thema .cl-count{margin-left:auto;font-size:14.5px;color:var(--text2)}
+  :root body .sl-thema.voll .cl-count{color:var(--amber);font-weight:600}
+  :root body .sl-auch{display:block;font-size:13.5px;color:var(--text3)}
+  :root body .sl-link{display:inline-block;margin-top:8px;font-size:14.5px;color:var(--amber)}
+  @media(max-width:700px){:root body #sl-filter button:not(.sl-klapp){flex:1;padding:6px 8px}:root body #sl-filter .sl-klapp{flex-basis:100%}}
   /* Meldung nach jedem Haken */
   :root body #bereit-meldung{position:fixed;left:50%;bottom:20px;z-index:440;width:min(380px,calc(100vw - 32px));box-sizing:border-box;padding:13px 18px 15px;border-radius:12px;background:var(--bg);border:1.5px solid var(--linie);box-shadow:0 6px 24px rgba(0,0,0,.25);transform:translate(-50%,20px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
   :root body #bereit-meldung.an{opacity:1;visibility:visible;transform:translate(-50%,0)}

@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c8920a">
 <link rel="icon" type="image/png" href="../icon.png?v=5f32ea5a1f">
-<link rel="stylesheet" href="../stil.css?v=55474292a6">
+<link rel="stylesheet" href="../stil.css?v=3bbf338072">
 <link rel="stylesheet" href="themen.css?v=23c8662d89">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Notfallrucksack packen. Checkliste für 72 Stunden", "description": "Packliste für den Notfallrucksack nach der Notgepäck-Empfehlung des BBK, mit Gewichten und Haken zum Abarbeiten.", "inLanguage": "de", "dateModified": "2026-12-28", "image": "https://greif-xpedition.subvrsv.de/preview.png?v=4530", "mainEntityOfPage": "https://greif-xpedition.subvrsv.de/themen/notfallrucksack.html", "author": {"@type": "Organization", "name": "GREIF XPEDITION", "url": "https://greif-xpedition.subvrsv.de/"}}</script>
 </head>
@@ -118,15 +118,14 @@
       var n = 0; cbs.forEach(function (cb) { if (cb.checked) n++; cb.closest('.pack-row').classList.toggle('done', cb.checked); });
       box.querySelector('.cl-count').textContent = n + ' von ' + cbs.length + ' ' + wort + (n === cbs.length ? '. ' + fertig : '');
       box.querySelector('.cl-progress-bar').style.width = 100 * n / cbs.length + '%';
-      if (typeof updateTotalProgress === 'function') updateTotalProgress();
     }
     function laden() {
       try { st = JSON.parse(lager.getItem(key) || '{}') || {}; } catch (e) { st = {}; }
-      cbs.forEach(function (cb) { cb.checked = !!st[cb.getAttribute(attr)]; });
+      cbs.forEach(function (cb) { var k = cb.getAttribute(attr); cb.checked = typeof punktAn === 'function' ? punktAn(k) : !!st[k]; });
       upd();
     }
     cbs.forEach(function (cb) {
-      cb.addEventListener('change', function () { st[cb.getAttribute(attr)] = cb.checked; try { lager.setItem(key, JSON.stringify(st)); } catch (e) {} upd(); if (typeof bereitMelden === 'function') bereitMelden(); });
+      cb.addEventListener('change', function () { if (typeof punktUm === 'function') { punktUm(cb.getAttribute(attr)); return; } st[cb.getAttribute(attr)] = cb.checked; try { lager.setItem(key, JSON.stringify(st)); } catch (e) {} upd(); });
     });
     laden();
     return laden;
@@ -134,6 +133,7 @@
   var a = liste('greif_pack72', '#pack-list .pack-cb', 'data-pack', 'pack-sum', 'gepackt', 'Rucksack steht.');
   var b = liste('greif_mikro', '#mikro-list .mikro-cb', 'data-mikro', 'mikro-sum', 'im Lager', 'Keine Lücke mehr.');
   window.packLaden = function () { a(); b(); };
+  if (typeof punkteZeigen === 'function') punkteZeigen();
 })();</script>
 <script>if(location.protocol==='file:')document.querySelectorAll('a[href^="../"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace('../','../index.html'));});</script>
 </body></html>

@@ -329,7 +329,7 @@ var NEW_DAYS = 45;
     if (sw && !document.getElementById('nav-new')) {
       var box = document.createElement('div');
       box.id = 'nav-new';
-      var html = '<div class="nav-new-title">Neu im Handbuch</div>';
+      var html = '<button type="button" class="nav-new-title" aria-expanded="false" onclick="this.setAttribute(\'aria-expanded\',this.parentNode.classList.toggle(\'open\'))">Neu im Handbuch<span class="nav-arrow">▶</span></button>';
       items.forEach(function (n) {
         html += '<a class="nav-link fav-link' + (readSet.has(n.id) ? ' read' : '') + '" data-fav-id="' + esc(n.id) + '" href="#' + esc(n.id) + '" onclick="favClick(\'' + esc(n.id) + '\');return false;" title="Neu seit ' + esc(n.ver) + '">' + esc(titleOf(n.id)) + '</a>';
       });
@@ -471,15 +471,14 @@ function _startRefresh() {
       var n = 0; cbs.forEach(function (cb) { if (cb.checked) n++; cb.closest('.pack-row').classList.toggle('done', cb.checked); });
       box.querySelector('.cl-count').textContent = n + ' von ' + cbs.length + ' ' + wort + (n === cbs.length ? '. ' + fertig : '');
       box.querySelector('.cl-progress-bar').style.width = 100 * n / cbs.length + '%';
-      if (typeof updateTotalProgress === 'function') updateTotalProgress();
     }
     function laden() {
       try { st = JSON.parse(lager.getItem(key) || '{}') || {}; } catch (e) { st = {}; }
-      cbs.forEach(function (cb) { cb.checked = !!st[cb.getAttribute(attr)]; });
+      cbs.forEach(function (cb) { var k = cb.getAttribute(attr); cb.checked = typeof punktAn === 'function' ? punktAn(k) : !!st[k]; });
       upd();
     }
     cbs.forEach(function (cb) {
-      cb.addEventListener('change', function () { st[cb.getAttribute(attr)] = cb.checked; try { lager.setItem(key, JSON.stringify(st)); } catch (e) {} upd(); if (typeof bereitMelden === 'function') bereitMelden(); });
+      cb.addEventListener('change', function () { if (typeof punktUm === 'function') { punktUm(cb.getAttribute(attr)); return; } st[cb.getAttribute(attr)] = cb.checked; try { lager.setItem(key, JSON.stringify(st)); } catch (e) {} upd(); });
     });
     laden();
     return laden;
@@ -487,6 +486,7 @@ function _startRefresh() {
   var a = liste('greif_pack72', '#pack-list .pack-cb', 'data-pack', 'pack-sum', 'gepackt', 'Rucksack steht.');
   var b = liste('greif_mikro', '#mikro-list .mikro-cb', 'data-mikro', 'mikro-sum', 'im Lager', 'Keine Lücke mehr.');
   window.packLaden = function () { a(); b(); };
+  if (typeof punkteZeigen === 'function') punkteZeigen();
 })();
 // ── V45.13: Handy-Leiste, Knöpfe beim Scrollen, NEU-Liste kürzen ──
 function mbarMenu() {
@@ -537,18 +537,6 @@ function _mbarSetTitle(id) {
         ticking = false;
       });
     }, { passive: true });
-    // NEU-Liste in der Seitenleiste am Handy auf 4 Einträge kürzen
-    var nn = document.getElementById('nav-new');
-    if (nn) {
-      var links = nn.querySelectorAll('.nav-link');
-      if (links.length > 4) {
-        nn.classList.add('collapsed');
-        var bt = document.createElement('button'); bt.id = 'nav-new-more'; bt.type = 'button';
-        bt.textContent = 'Alle ' + links.length + ' neuen Kapitel zeigen';
-        bt.addEventListener('click', function () { var c = nn.classList.toggle('collapsed'); bt.textContent = c ? 'Alle ' + links.length + ' neuen Kapitel zeigen' : 'Weniger zeigen'; });
-        nn.appendChild(bt);
-      }
-    }
     var cv0 = document.getElementById('cover'); window.__mbarCover = !!(cv0 && cv0.getBoundingClientRect().bottom > window.innerHeight * 0.5);
     _mbarSetTitle(window.__mbarCover ? 'cover' : (typeof _activeNavId !== 'undefined' ? _activeNavId : null));
   } catch (e) {}

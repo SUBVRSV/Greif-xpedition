@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GREIF XPEDITION Krisenhandbuch V45.52 -->
+<!-- GREIF XPEDITION Krisenhandbuch V45.53 -->
 <html lang="de"><head><script>!function(){try{var t=localStorage.getItem("theme");document.body&&t==="dark"&&document.body.classList.remove("light-mode")}catch(e){}}();</script><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3139,6 +3139,33 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   :root body #mbar-bereit b{font-size:14px;color:var(--amber)}
   :root body #mbar-bereit span{font-size:11px;color:var(--text2)}
   @media(max-width:1024px){:root body.sidebar-collapsed #bereit-knopf{display:none}}
+  /* Neu im Handbuch: zugeklappt */
+  :root body #nav-new .nav-new-title{display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;border:0;text-align:left;font-family:var(--sans);cursor:pointer}
+  :root body #nav-new .nav-arrow{font-size:10px;color:var(--text3);transition:transform .2s}
+  :root body #nav-new.open .nav-arrow{transform:rotate(90deg)}
+  :root body #nav-new:not(.open) .nav-link{display:none}
+  /* Sammelliste */
+  :root body #checklist #total-progress-wrap{margin-bottom:16px!important}
+  :root body #sl-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+  :root body #sl-filter button,:root body .sl-reset{min-height:42px;padding:6px 16px;border:1px solid var(--linie);border-radius:8px;background:var(--bg3);color:var(--text);font:500 15px var(--sans);cursor:pointer}
+  :root body #sl-filter button b{font-weight:500;color:var(--text2);margin-left:4px}
+  :root body #sl-filter button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+  :root body #sl-filter button[aria-pressed=true] b{color:inherit}
+  :root body:not(.light-mode) #sl-filter button[aria-pressed=true]{color:#1d1b17}
+  :root body #sl-filter .sl-klapp{margin-left:auto;background:none;color:var(--amber)}
+  :root body .sl-reset{min-height:36px;font-size:14px;background:none;color:var(--text2)}
+  :root body .sl-thema{margin:0 0 22px}
+  :root body #sl-leer[hidden],:root body .sl-thema[hidden],:root body .cl-liste .check-item[hidden]{display:none}
+  :root body .sl-thema summary{display:flex;align-items:baseline;gap:10px;padding:8px 0 10px;cursor:pointer;list-style:none}
+  :root body .sl-thema summary::-webkit-details-marker{display:none}
+  :root body .sl-thema summary::before{content:'▶';font-size:11px;color:var(--text3);transition:transform .2s}
+  :root body .sl-thema[open] summary::before{transform:rotate(90deg)}
+  :root body .sl-name{font-size:19px;font-weight:600;color:var(--text)}
+  :root body .sl-thema .cl-count{margin-left:auto;font-size:14.5px;color:var(--text2)}
+  :root body .sl-thema.voll .cl-count{color:var(--amber);font-weight:600}
+  :root body .sl-auch{display:block;font-size:13.5px;color:var(--text3)}
+  :root body .sl-link{display:inline-block;margin-top:8px;font-size:14.5px;color:var(--amber)}
+  @media(max-width:700px){:root body #sl-filter button:not(.sl-klapp){flex:1;padding:6px 8px}:root body #sl-filter .sl-klapp{flex-basis:100%}}
   /* Meldung nach jedem Haken */
   :root body #bereit-meldung{position:fixed;left:50%;bottom:20px;z-index:440;width:min(380px,calc(100vw - 32px));box-sizing:border-box;padding:13px 18px 15px;border-radius:12px;background:var(--bg);border:1.5px solid var(--linie);box-shadow:0 6px 24px rgba(0,0,0,.25);transform:translate(-50%,20px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
   :root body #bereit-meldung.an{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -3168,9 +3195,29 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 <nav id="sidebar" aria-label="Hauptnavigation">
   <div id="sidebar-header">
     <a href="#cover" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" title="Zum Anfang" style="display:block;cursor:pointer;"><img src="data:image/webp;base64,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" alt="GREIF" width="732" height="188" style="width:100%;max-width:180px;height:auto;display:block;margin:4px 0 12px;"></a>
-    <div class="title" style="font-size:12px;color:#aaa;letter-spacing:1px;">Survival &amp; Krisenvorsorge V45.52</div>
+    <div class="title" style="font-size:12px;color:#aaa;letter-spacing:1px;">Survival &amp; Krisenvorsorge V45.53</div>
 
   </div>
+<div id="read-progress-wrap">
+  <a id="nav-bereit" href="#checklist" onclick="navTo('checklist',document.querySelector('.nav-link[data-id=checklist]'));return false;"><span class="nb-t"><span>Bereitschaftsgrad</span><b id="nav-bereit-pct">0%</b></span><span class="cl-progress-bar-bg"><span class="cl-progress-bar" id="nav-bereit-bar"></span></span></a>
+  <div id="read-progress-label">
+    <span id="read-progress-text" title="Gezählt werden Inhaltskapitel, ohne Start, Inhaltsverzeichnis, Quellen, Shops und Checklisten">0 von 98 Kapiteln gelesen</span>
+    <span id="read-progress-pct" style="color:var(--amber);font-weight:700;">0%</span>
+  </div>
+  <div id="read-progress-ring-wrap">
+    <svg id="read-progress-ring" viewBox="0 0 36 36" width="44" height="44">
+      <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--border)" stroke-width="2.5"/>
+      <circle id="read-progress-ring-fill" cx="18" cy="18" r="15.9" fill="none"
+        stroke="var(--amber)" stroke-width="2.5"
+        stroke-dasharray="100 100" stroke-dashoffset="25"
+        stroke-linecap="round"
+        style="transition:stroke-dasharray 0.6s cubic-bezier(0.4,0,0.2,1);transform:rotate(-90deg);transform-origin:50% 50%;"/>
+      <text id="read-progress-ring-pct" x="18" y="21.5" text-anchor="middle"
+        font-size="7" font-family="monospace" fill="var(--amber)" font-weight="700">0%</text>
+    </svg>
+    <div id="read-progress-bar-outer"><div id="read-progress-bar"></div></div>
+  </div>
+</div>
 
   <div style="padding:8px 12px 10px;border-bottom:1px solid var(--border);">
     <div style="display:flex;border:1px solid var(--border2);border-radius:4px;overflow:hidden;height:34px;">
@@ -3194,27 +3241,6 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <input id="nav-search" type="text" placeholder="Durchsuchen... (Taste /)" aria-label="Kapitel und Inhalte durchsuchen" oninput="navSearch(this.value)" autocomplete="off" spellcheck="false">
   </div>
   <div id="nav-search-results"></div>
-<div id="read-progress-wrap">
-  <a id="nav-bereit" href="#checklist" onclick="navTo('checklist',document.querySelector('.nav-link[data-id=checklist]'));return false;"><span class="nb-t"><span>Bereitschaftsgrad</span><b id="nav-bereit-pct">0%</b></span><span class="cl-progress-bar-bg"><span class="cl-progress-bar" id="nav-bereit-bar"></span></span></a>
-  <div id="read-progress-label">
-    <span id="read-progress-text" title="Gezählt werden Inhaltskapitel, ohne Start, Inhaltsverzeichnis, Quellen, Shops und Checklisten">0 von 98 Kapiteln gelesen</span>
-    <span id="read-progress-pct" style="color:var(--amber);font-weight:700;">0%</span>
-  </div>
-  <div id="read-progress-ring-wrap">
-    <svg id="read-progress-ring" viewBox="0 0 36 36" width="44" height="44">
-      <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--border)" stroke-width="2.5"/>
-      <circle id="read-progress-ring-fill" cx="18" cy="18" r="15.9" fill="none"
-        stroke="var(--amber)" stroke-width="2.5"
-        stroke-dasharray="100 100" stroke-dashoffset="25"
-        stroke-linecap="round"
-        style="transition:stroke-dasharray 0.6s cubic-bezier(0.4,0,0.2,1);transform:rotate(-90deg);transform-origin:50% 50%;"/>
-      <text id="read-progress-ring-pct" x="18" y="21.5" text-anchor="middle"
-        font-size="7" font-family="monospace" fill="var(--amber)" font-weight="700">0%</text>
-    </svg>
-    <div id="read-progress-bar-outer"><div id="read-progress-bar"></div></div>
-  </div>
-</div>
-
 
   <a id="nav-start-link" class="nav-link" data-id="cover" onclick="navTo(&#39;cover&#39;,this);return false;" href="#cover">⌂ Übersicht &amp; Start</a>
   
@@ -3500,7 +3526,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="cover-title">KRISENVORSORGE</div>
   <div class="cover-divider"></div>
   <div class="cover-subtitle">GREIF XPEDITION Krisenhandbuch</div>
-  <details id="start-ueber" class="start-ueber-box"><summary>Über das Handbuch · V45.52 · Änderungen</summary>
+  <details id="start-ueber" class="start-ueber-box"><summary>Über das Handbuch · V45.53 · Änderungen</summary>
   <div class="cover-tagline" style="font-size:13px;letter-spacing:1px;color:var(--amber);font-weight:600;margin-bottom:6px;">Wahrscheinlich das umfangreichste kostenlose deutschsprachige Handbuch zu Survival &amp; Krisenvorsorge.</div>
 <div style="margin:20px 0 28px 0;padding:14px 18px;border-left:3px solid var(--amber);background:var(--bg2);font-family:var(--mono);font-size:12px;line-height:1.6;">
   <div style="color:var(--text2);">
@@ -3517,7 +3543,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
   <div class="cover-update-notice" id="cover-notice">
     <span class="update-dot"></span>
-    <strong>V45.52</strong> (Dezember 2026) · Wissens-USB mit direkten Downloadlinks zu Kiwix, Wikipedia, BBK-Ratgeber, Checklisten und Erste-Hilfe-Anleitung. Das Handbuch gibt es dort als eine einzige Datei für den Stick. Größen der Wikipedia-Dateien und das Dateiformat für USB-Sticks korrigiert. Alle Checklisten zählen zum Bereitschaftsgrad, auch Standard-Rucksack, Mikronährstoffe und „Was fehlt mir noch?“. Der Stand ist immer sichtbar, am Handy in der Leiste oben, und erscheint nach jedem Haken. Jede Liste hat einen eigenen Zähler, Wasservorrat, Fahrzeug und Sicherheit zeigen die passende Liste. Startseite mit Logo ganz oben. Das Notfall-Band entfällt, der Notfall-Knopf unten rechts und in der Handy-Leiste genügt. Neuer einheitlicher Stil für Startseite, Kapitel und Navigation. Ruhige Überschriften und Tabellen, Navigation ohne Kapitelfarben, größere Schrift bei Kleintexten, am Handy bleibt alles Bedienbare als Knopf erkennbar. Jagdkapitel geprüft und korrigiert (Krankheiten vom Wild, Garen, Haltbarkeit, Kalorien, Angelregeln, Rechtslage), Bauanleitung für Schlingen entfernt, Rechtsstatus der JPX6 geklärt. Navigation klappt in schmalen Fenstern und auf Tablets wieder zu, sobald in den Text oder auf ein Kapitel geklickt wird. Kapitelköpfe neu gestaltet, als ruhige Box mit größerem Titel, Lesezeit und Stand in einer Zeile und einheitlichen Symbolen für Favorit, Link und Druck. Die Hauptseite ist um rund 370 KB kleiner, weil Gestaltung, Schriften, Skripte und Logo jetzt in eigenen Dateien liegen. Inhalt und Aussehen sind gleich, das Handbuch läuft weiter offline. Navigation bleibt in schmalen Fenstern und auf Tablets neben dem Text offen, bis sie geschlossen wird. Die 23 älteren Zeichnungen sind für das Handy neu angeordnet und haben dort deutlich größere Schrift. Einkochen korrigiert. Fast alles Gemüse braucht wie Fleisch und Fisch 121 °C unter Druck oder Säure, das normale Wasserbad reicht nicht (Botulismus). Gesundheitskapitel tragen den Hinweis, dass sie nicht ärztlich geprüft sind. Zehn Themen gibt es jetzt auch als eigene Seite zum Weiterleiten, darunter Wasservorrat, Notfallrucksack und Stromausfall. Der Link steht am Ende des jeweiligen Kapitels. 15 neue Zeichnungen, unter anderem zu Knochenbruch, Tourniquet, Verschlucken, Türsicherung, Schutzraum, Wasserfilter, Kompass und Gewitter.</div>
+    <strong>V45.53</strong> (Dezember 2026) · Checklisten als eine Sammelliste mit Filter für alles, Offenes und Erledigtes. Punkte aus mehreren Listen werden nur einmal abgehakt und zählen einmal, der Bereitschaftsgrad umfasst dadurch 168 Punkte. Die Adresse im Browser zeigt immer das aktuelle Kapitel. In der Navigation stehen Bereitschaftsgrad und Lesefortschritt ganz oben, „Neu im Handbuch“ ist zugeklappt. Wissens-USB mit direkten Downloadlinks zu Kiwix, Wikipedia, BBK-Ratgeber, Checklisten und Erste-Hilfe-Anleitung. Das Handbuch gibt es dort als eine einzige Datei für den Stick. Größen der Wikipedia-Dateien und das Dateiformat für USB-Sticks korrigiert. Alle Checklisten zählen zum Bereitschaftsgrad, auch Standard-Rucksack, Mikronährstoffe und „Was fehlt mir noch?“. Der Stand ist immer sichtbar, am Handy in der Leiste oben, und erscheint nach jedem Haken. Jede Liste hat einen eigenen Zähler, Wasservorrat, Fahrzeug und Sicherheit zeigen die passende Liste. Startseite mit Logo ganz oben. Das Notfall-Band entfällt, der Notfall-Knopf unten rechts und in der Handy-Leiste genügt. Neuer einheitlicher Stil für Startseite, Kapitel und Navigation. Ruhige Überschriften und Tabellen, Navigation ohne Kapitelfarben, größere Schrift bei Kleintexten, am Handy bleibt alles Bedienbare als Knopf erkennbar. Jagdkapitel geprüft und korrigiert (Krankheiten vom Wild, Garen, Haltbarkeit, Kalorien, Angelregeln, Rechtslage), Bauanleitung für Schlingen entfernt, Rechtsstatus der JPX6 geklärt. Navigation klappt in schmalen Fenstern und auf Tablets wieder zu, sobald in den Text oder auf ein Kapitel geklickt wird. Kapitelköpfe neu gestaltet, als ruhige Box mit größerem Titel, Lesezeit und Stand in einer Zeile und einheitlichen Symbolen für Favorit, Link und Druck. Die Hauptseite ist um rund 370 KB kleiner, weil Gestaltung, Schriften, Skripte und Logo jetzt in eigenen Dateien liegen. Inhalt und Aussehen sind gleich, das Handbuch läuft weiter offline. Navigation bleibt in schmalen Fenstern und auf Tablets neben dem Text offen, bis sie geschlossen wird. Die 23 älteren Zeichnungen sind für das Handy neu angeordnet und haben dort deutlich größere Schrift. Einkochen korrigiert. Fast alles Gemüse braucht wie Fleisch und Fisch 121 °C unter Druck oder Säure, das normale Wasserbad reicht nicht (Botulismus). Gesundheitskapitel tragen den Hinweis, dass sie nicht ärztlich geprüft sind. Zehn Themen gibt es jetzt auch als eigene Seite zum Weiterleiten, darunter Wasservorrat, Notfallrucksack und Stromausfall. Der Link steht am Ende des jeweiligen Kapitels. 15 neue Zeichnungen, unter anderem zu Knochenbruch, Tourniquet, Verschlucken, Türsicherung, Schutzraum, Wasserfilter, Kompass und Gewitter.</div>
 
   
   </div>
@@ -3526,7 +3552,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <div class="cover-meta-row"><span class="cover-meta-label">Klassifizierung</span><span class="cover-meta-value">Persönlich / Weitergeben</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Ziel</span><span class="cover-meta-value">28 Tage Basisziel. Langzeit-Ebene für Spezialisten.</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Zeitbedarf</span><span class="cover-meta-value">Lesen ≈ 14 h. Plan: 1 h pro Abend über 2 Wochen. Volle Umsetzung über 2-3 Monate.</span></div>
-    <div class="cover-meta-row"><span class="cover-meta-label">Ausgabe</span><span class="cover-meta-value">V45.52 // GREIF XPEDITION Krisenhandbuch</span></div>
+    <div class="cover-meta-row"><span class="cover-meta-label">Ausgabe</span><span class="cover-meta-value">V45.53 // GREIF XPEDITION Krisenhandbuch</span></div>
     <div class="cover-meta-row" style="font-size:12px;color:var(--text2);"><span class="cover-meta-label">Preise</span><span class="cover-meta-value">Stand September 2026, täglich änderbar, vor Kauf prüfen. Nächste Prüfung: Jan 2027</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Enthält</span><span class="cover-meta-value">
 <span id="enthalt-summary">98 Kapitel: BOB, Nahrung, Wasser, Energie, Medizin, Sicherheit, Recht, Bushcraft, Hitzewelle, Naturgefahren, Krieg &amp; Unruhen, Gasausfall, Solarsturm, Lieferketten, KI-Desinformation, Digitale Identität... <a href="#" onclick="document.getElementById(&#39;enthalt-full&#39;).style.display=&#39;inline&#39;;document.getElementById(&#39;enthalt-summary&#39;).style.display=&#39;none&#39;;return false;" style="color:var(--amber);text-decoration:none;">[mehr ▾]</a></span>
@@ -4142,7 +4168,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 </div>
 <div class="inhalt-group-body">
 <div class="bullet-list">
-<div class="bullet-item"><span class="bullet-arrow">▸</span><span><a href="#checklist"><strong>Checklisten &amp; Bereitschaftsstatus</strong>: Alle Listen · Fortschritt · Export</a></span></div>
+<div class="bullet-item"><span class="bullet-arrow">▸</span><span><a href="#checklist"><strong>Checklisten &amp; Bereitschaftsstatus</strong>: Alles gesammelt · Filter · Fortschritt · Export</a></span></div>
 <div class="bullet-item"><span class="bullet-arrow">▸</span><span><a href="#quellen"><strong>Quellen &amp; Bücher</strong>: 30 kuratierte Quellen mit Kommentar</a></span></div>
 <div class="bullet-item"><span class="bullet-arrow">▸</span><span><a href="#shops"><strong>Shops &amp; Bezugsquellen</strong>: Geprüfte Händler · Deutschland · Europa</a></span></div>
 </div>
@@ -15322,6 +15348,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 <div class="table-wrap no-search"><table>
 <thead><tr><th>Version</th><th>Was geändert</th></tr></thead>
 <tbody>
+<tr><td>V45.53 (Dezember 2026)</td><td>Checklisten als eine Sammelliste mit Filter für alles, Offenes und Erledigtes. Punkte aus mehreren Listen werden nur einmal abgehakt und zählen einmal, der Bereitschaftsgrad umfasst dadurch 168 Punkte. Die Adresse im Browser zeigt immer das aktuelle Kapitel. In der Navigation stehen Bereitschaftsgrad und Lesefortschritt ganz oben, „Neu im Handbuch“ ist zugeklappt.</td></tr>
 <tr><td>V45.52 (Dezember 2026)</td><td>Wissens-USB mit direkten Downloadlinks zu Kiwix, Wikipedia, BBK-Ratgeber, Checklisten und Erste-Hilfe-Anleitung. Das Handbuch gibt es dort als eine einzige Datei für den Stick. Größen der Wikipedia-Dateien und das Dateiformat für USB-Sticks korrigiert.</td></tr>
 <tr><td>V45.51 (Dezember 2026)</td><td>Alle Checklisten zählen zum Bereitschaftsgrad, auch Standard-Rucksack, Mikronährstoffe und „Was fehlt mir noch?“. Der Stand ist immer sichtbar, am Handy in der Leiste oben, und erscheint nach jedem Haken. Jede Liste hat einen eigenen Zähler, Wasservorrat, Fahrzeug und Sicherheit zeigen die passende Liste.</td></tr>
 <tr><td>V45.50 (Dezember 2026)</td><td>Startseite mit Logo ganz oben. Das Notfall-Band entfällt, der Notfall-Knopf unten rechts und in der Handy-Leiste genügt.</td></tr>
@@ -15453,53 +15480,35 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 </section>
 
 <section id="checklist" class="chapter">
+  <div class="section-banner"><h2>Checklisten</h2><p>Alles gesammelt, zum Abhaken und Filtern</p><span class="kap-meta">1 Min Lesezeit · Stand Dezember 2026</span></div>
+
   <div id="total-progress-wrap" style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:16px 20px;margin-bottom:24px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <span style="font-size:13px;color:var(--text);font-weight:600;">Gesamt-Fortschritt</span>
-      <span id="total-count" style="font-size:12px;color:var(--amber);font-family:var(--mono);">0 / 192 erledigt (0%)</span>
+      <span style="font-size:13px;color:var(--text);font-weight:600;">Bereitschaftsgrad</span>
+      <span id="total-count" style="font-size:12px;color:var(--amber);font-family:var(--mono);">0 / 168 erledigt (0%)</span>
     </div>
     <div style="height:6px;background:var(--border2);border-radius:3px;">
       <div id="total-bar" style="height: 6px; background: var(--amber); border-radius: 3px; width: 0%; transition: width 0.4s;"></div>
     </div>
-    <div style="margin-top:8px;font-size:12px;color:var(--text3);font-family:var(--mono);">Alle Listen auf dieser Seite, dazu <a href="#standard-rucksack" onclick="navTo('standard-rucksack',null);return false;" style="color:var(--amber);">Standard-Rucksack</a>, <a href="#mikro-list" style="color:var(--amber);">Mikronährstoffe</a> und <a href="#was-fehlt" onclick="navTo('cover',null);openTool('was-fehlt');return false;" style="color:var(--amber);">Was fehlt mir noch?</a></div>
   </div>
-  <div class="section-banner"><h2>Checklisten. Bereitschaftsstatus</h2><p>Alle Systeme auf einen Blick, interaktiv abhaken</p><span class="kap-meta">1 Min Lesezeit · Stand September 2026</span></div>
+  <div id="sl-filter" role="group" aria-label="Checklisten filtern">
+    <button type="button" data-f="alle" aria-pressed="true" onclick="sammelFilter('alle')">Alle <b></b></button>
+    <button type="button" data-f="offen" aria-pressed="false" onclick="sammelFilter('offen')">Offen <b></b></button>
+    <button type="button" data-f="erledigt" aria-pressed="false" onclick="sammelFilter('erledigt')">Erledigt <b></b></button>
+    <button type="button" class="sl-klapp" onclick="sammelKlappen(this)">Alle einklappen</button>
+  </div>
+  <p id="sl-leer" class="body-text" hidden></p>
+  <div id="sammelliste"></div>
+  <p class="body-text sl-hinweis">Defensivmittel sind freiwillig. Niemand muss Waffen oder Defensivmittel besitzen.</p>
 
-  <div class="info-box" style="margin-bottom:0;">
-    <strong>Stand sichern und laden.</strong> Der Fortschritt wird im Browser gespeichert. Wer den Browser-Cache leert, das Dokument auf ein anderes Gerät überträgt oder eine neue Version lädt, verliert den Stand. Mit dem Export lässt sich der aktuelle Stand als kleine JSON-Datei speichern. Mit Import wird er wiederhergestellt. Kein Konto, keine Cloud, keine Verbindung nötig.
+  <div class="info-box" style="margin-top:32px;">
+    <strong>Stand sichern und laden.</strong> Der Fortschritt liegt nur in diesem Browser. Gelöschte Browserdaten oder ein anderes Gerät bedeuten einen leeren Stand. „Stand speichern“ legt ihn als kleine Datei ab, „Stand laden“ holt ihn zurück. Kein Konto, keine Cloud, keine Verbindung nötig.
     <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
       <button onclick="exportChecklist()" style="background:var(--amber);border:1px solid var(--amber);color:#1a1a1a;font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer;padding:8px 18px;border-radius:3px;letter-spacing:0.5px;">⬇ Stand speichern</button>
       <label style="background:var(--bg4);border:1px solid var(--border2);color:var(--text2);font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer;padding:8px 18px;border-radius:3px;letter-spacing:0.5px;display:inline-flex;align-items:center;gap:6px;">⬆ Stand laden<input type="file" accept=".json" onchange="importChecklist(event)" style="display:none;" aria-label="Datei auswählen"></label>
+      <button type="button" onclick="sammelReset()" class="sl-reset">Alles zurücksetzen</button>
     </div>
   </div>
-
-  <div class="subsection">Nahrungsvorrat &amp; Einlagerung</div>
-  <div id="cl1"></div>
-<div class="subsection">Bug-Out-Bag. Bereitschaftsstatus</div>
-  <div id="cl2"></div>
-<div class="subsection">Chest Pack. Täglicher Check</div>
-  <div id="cl3"></div>
-<div class="subsection">Medizin</div>
-  <div id="cl4"></div>
-<div class="subsection">Kommunikation</div>
-  <div id="cl5"></div>
-<div class="subsection">Energie &amp; Dokumente</div>
-  <div id="cl6"></div>
-<div class="subsection">Fahrzeug</div>
-  <div id="cl7"></div>
-<div class="subsection">Wasservorrat</div>
-  <div id="cl8"></div>
-<div class="subsection">Navigation</div>
-  <div id="cl9"></div>
-<div class="subsection">Hygiene &amp; Kleidung</div>
-  <div id="cl10"></div>
-<div class="subsection">Fluchtrouten</div>
-  <div id="cl11"></div>
-<div class="subsection">Heizung &amp; Wärme</div>
-  <div id="cl12"></div>
-<div class="subsection">Defensivmittel &amp; Waffen <span style="font-family:var(--mono);font-size:12px;letter-spacing:1px;opacity:0.7;">(OPTIONAL)</span></div>
-  <div class="info-box" style="margin-bottom:12px;">Niemand muss Waffen oder Defensivmittel besitzen. Diese Liste ist ausschließlich für die, die sich bewusst dafür entschieden haben. Messer, Beil und Säge sind Werkzeuge und stehen in der BOB-Checkliste.</div>
-  <div id="cl13"></div>
 </section>
 
 <script>
@@ -16117,7 +16126,7 @@ function saveLastRead(id, title) {
 }
 
 // ── V45.29: Notfall-Übersicht als eigene Ansicht über allem ──
-var _nfFocus = null;
+var _nfFocus = null, _nfStelle = 0;
 function _nfShow(on) {
   var p = document.getElementById('notfall-triage'); if (!p) return;
   p.hidden = !on; document.body.classList.toggle('nf-open', on);
@@ -16126,7 +16135,7 @@ function _nfShow(on) {
 }
 function notfallAuf() {
   var p = document.getElementById('notfall-triage'); if (!p || !p.hidden) return;
-  _nfFocus = document.activeElement; _navFixCancel(); _nfShow(true);
+  _nfFocus = document.activeElement; _navFixCancel(); _nfStelle = window.scrollY; _nfShow(true);
   try { history.pushState({ nf: 1 }, ''); } catch (e) {}
 }
 function notfallZu() {
@@ -16134,11 +16143,19 @@ function notfallZu() {
   try { if (history.state && history.state.nf) history.back(); } catch (e) {}
 }
 function notfallGo(id) {
+  _nfStelle = 0;
   _nfFocus = null; _nfShow(false);
   try { if (history.state && history.state.nf) history.replaceState(null, ''); } catch (e) {}
   navTo(id, document.querySelector('.nav-link[data-id="' + id + '"]'));
 }
-window.addEventListener('popstate', function () { var p = document.getElementById('notfall-triage'); if (p && !p.hidden) _nfShow(false); });
+window.addEventListener('popstate', function () { var p = document.getElementById('notfall-triage'); if (p && !p.hidden) _nfShow(false); _nfHalten(); });
+// Der Browser springt beim Zurückgehen sonst an den Anfang des Kapitels, das in der Adresse steht
+function _nfHalten() {
+  if (!_nfStelle) return;
+  var y = _nfStelle; _nfStelle = 0;
+  var hin = function () { window.scrollTo({ top: y, behavior: 'instant' }); };
+  hin(); requestAnimationFrame(function () { hin(); requestAnimationFrame(hin); });
+}
 document.addEventListener('keydown', function (e) {
   var p = document.getElementById('notfall-triage'); if (!p || p.hidden) return;
   if (e.key === 'Escape') { e.stopPropagation(); notfallZu(); return; }
@@ -16258,7 +16275,7 @@ function navTo(id, link) {
     _navFixTarget(el, offset);
   }
   _activeNavId = id;
-  // history update removed (cross-origin safe);
+  adresseSetzen(id);
   document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
   if (link) {
     openGroupForSection(id);
@@ -16268,6 +16285,29 @@ function navTo(id, link) {
     }, 60);
   }
 }
+
+// ── ADRESSE IM BROWSER: zeigt immer das Kapitel, das gerade zu sehen ist ──
+// Ersetzt nur den Eintrag und legt keinen neuen an, damit „Zurück“ und die Notfall-Ansicht unverändert bleiben.
+let _adrZeit = null, _adrFrei = !location.hash;
+function adresseSetzen(id) {
+  _adrFrei = true;
+  const ziel = id === 'cover' ? '' : '#' + id;
+  if (location.hash === ziel) return;
+  try { history.replaceState(history.state, '', ziel || location.pathname + location.search); } catch(e) {}
+}
+function _adresseFolgen() {
+  if (!_adrFrei || document.body.classList.contains('nf-open')) return;
+  const linie = window.innerWidth <= 1024 ? 130 : 110;
+  const sec = _allSections.find(s => { const r = s.getBoundingClientRect(); return r.top <= linie && r.bottom > linie; });
+  if (!sec) return;
+  // Zeigt die Adresse schon auf eine Stelle in diesem Kapitel, bleibt sie so genau
+  const jetzt = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (jetzt && sec.contains(jetzt)) return;
+  adresseSetzen(sec.id);
+}
+window.addEventListener('scroll', () => { clearTimeout(_adrZeit); _adrZeit = setTimeout(_adresseFolgen, 250); }, { passive: true });
+// Beim Öffnen über einen Direktlink erst folgen, wenn wirklich gescrollt oder geklickt wird
+['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => window.addEventListener(e, () => { _adrFrei = true; }, { passive: true, once: true }));
 
 function navigateToHash() {
   const hash = window.location.hash.replace('#', '');
@@ -16306,7 +16346,7 @@ const lists = {
     "Trockenware in luftdichte Behälter umgefüllt",
     "Würze & Fette komplett",
     "Trinkwasser für vier Wochen gesichert (56 Liter pro Person)",
-    "Wasserfilter vorhanden: Sawyer Mini + GRAYL / Bachgold + Tabletten",
+    "Wasserfilter vorhanden (Sawyer Mini / GRAYL / Bachgold)",
     "Zeckenschutz vorhanden: Antibrumm Forte / DEET 50% + Zeckenzange",
     "Lagerort: kühl, dunkel, trocken identifiziert",
     "Alle Produkte mit Kaufdatum & MHD beschriftet",
@@ -16453,14 +16493,14 @@ var _wfmItems = [
   // Kategorie, Name, Priorität (1=kritisch/2=wichtig/3=sinnvoll), Link
   // WASSER
   {cat:'Wasser', name:'Trinkwasser: 28 Liter pro Person für zwei Wochen', prio:1, id:'wasservorrat'},
-  {cat:'Wasser', name:'Wasserfilter oder Reinigungstabletten', prio:1, id:'wasservorrat'},
+  {cat:'Wasser', name:'Wasserfilter', prio:1, id:'wasservorrat'},
   {cat:'Wasser', name:'Wasserbehälter (Kanister/Faltbeutel)', prio:2, id:'wasservorrat'},
   // NAHRUNG
   {cat:'Nahrung & Vorrat', name:'7-Tage Grundvorrat (Reis, Nudeln, Konserven)', prio:1, id:'nahrung-konzept'},
   {cat:'Nahrung & Vorrat', name:'28-Tage Vorrat', prio:2, id:'nahrung-konzept'},
   {cat:'Nahrung & Vorrat', name:'Campingkocher + Gaskartuschen', prio:1, id:'krisenkueche'},
   {cat:'Nahrung & Vorrat', name:'Manueller Dosenöffner', prio:1, id:'krisenkueche'},
-  {cat:'Nahrung & Vorrat', name:'Mehltage-Essensplan vorhanden', prio:2, id:'essensplan'},
+  {cat:'Nahrung & Vorrat', name:'Mehrtages-Essensplan vorhanden', prio:2, id:'essensplan'},
   // ENERGIE & LICHT
   {cat:'Energie & Licht', name:'Taschenlampe + Ersatzbatterien', prio:1, id:'energie-strom'},
   {cat:'Energie & Licht', name:'Powerstation oder Powerbank (10.000+ mAh)', prio:1, id:'energie-strom'},
@@ -16495,29 +16535,90 @@ var _wfmItems = [
   {cat:'Wissen & Plan', name:'Nachbarn/Netzwerk für gegenseitige Hilfe', prio:2, id:'soziales-netzwerk'},
 ];
 
-// Alle Listen zählen zum Bereitschaftsgrad, auch Standard-Rucksack und Mikronährstoffe (eigene Speicher)
-const PACK_LISTEN = { greif_pack72: ['#pack-list .pack-cb', 'data-pack'], greif_mikro: ['#mikro-list .mikro-cb', 'data-mikro'] };
+// ── PUNKTE: ein Modell für alle Listen ──
+// Kennung cl2_6 = Checkliste, p05 = Standard-Rucksack, m01 = Mikronährstoffe, w1 = „Was fehlt mir noch?“
 const CL_NAMEN = { cl2: 'Bug-Out-Bag', cl4: 'Medizin', cl6: 'Energie und Dokumente', cl7: 'Fahrzeug', cl8: 'Wasservorrat', cl13: 'Defensivmittel (optional)' };
+const JSON_LAGER = { p: 'greif_pack72', m: 'greif_mikro', w: 'wfm' };
 
-function _clAn(id, i) {
-  try { return _store.getItem('v3_' + id + '_' + i) === '1'; } catch(e) { return false; }
+// Gleiche Sache in mehreren Listen: ein Haken gilt überall und zählt einmal.
+// Im Lager vorhanden und im Rucksack verstaut bleibt bewusst getrennt.
+const GLEICH = [
+  ['cl8_4', 'cl1_4', 'w1'], ['p05', 'cl2_6'], ['p10', 'cl2_5'], ['p27', 'cl2_12'], ['p20', 'cl2_10', 'cl10_0'],
+  ['cl9_2', 'cl5_6'], ['cl11_2', 'cl9_5', 'w22'], ['cl11_1', 'cl9_4', 'w31'], ['cl2_17', 'cl11_3', 'w23'],
+  ['cl6_2', 'w17'], ['cl6_4', 'w18'], ['cl6_3', 'w19'], ['cl6_6', 'w32'], ['cl5_0', 'w10'], ['cl5_1', 'w21'],
+  ['cl12_1', 'w12'], ['cl12_0', 'w27'], ['cl4_0', 'w16'], ['cl4_7', 'cl10_7']
+];
+const _gruppe = {};
+GLEICH.forEach(g => g.forEach(k => { _gruppe[k] = g; }));
+
+// Themen der Sammelliste. Doppelte Punkte stehen nur beim ersten Thema.
+const _cl = (id, von, bis) => lists[id].map((_, i) => id + '_' + i).slice(von, bis);
+const _dom = (sel, attr) => Array.from(document.querySelectorAll(sel)).map(e => e.getAttribute(attr));
+const _w = (...n) => n.map(i => 'w' + i);
+const THEMEN = [
+  ['Wasser', 'wasservorrat', [..._cl('cl8'), ..._w(0, 1, 2)]],
+  ['Essen und Vorrat', 'nahrung-konzept', [..._cl('cl1'), ..._w(3, 4, 5, 6, 7)]],
+  ['Mikronährstoffe', 'mikro-list', _dom('#mikro-list .mikro-cb', 'data-mikro')],
+  ['Standard-Rucksack', 'standard-rucksack', _dom('#pack-list .pack-cb', 'data-pack')],
+  ['Bug-Out-Bag', 'bug-out-bag', [..._cl('cl2'), ..._w(23, 24, 25, 26)]],
+  ['Chest Pack', 'chest-pack', _cl('cl3')],
+  ['Medizin', 'medizin-erstehilfe', [..._cl('cl4'), ..._w(13, 14, 15, 16)]],
+  ['Hygiene und Kleidung', 'kleidung-ausruestung', _cl('cl10')],
+  ['Kommunikation und Warnung', 'kommunikation-krise', [..._cl('cl5'), ..._w(10, 20, 21)]],
+  ['Energie, Licht und Dokumente', 'energie-strom', [..._cl('cl6'), ..._w(8, 9, 11, 17, 18, 19, 32)]],
+  ['Heizung, Wärme und Brandschutz', 'heizung-waerme', [..._cl('cl12'), ..._w(12, 27, 28, 29)]],
+  ['Fahrzeug', 'fahrzeug-krise', _cl('cl7')],
+  ['Fluchtwege und Familienplan', 'familiennotfallplan', [..._cl('cl11'), ..._cl('cl9'), ..._w(22, 30, 31)]],
+  ['Defensivmittel (optional)', 'freie-waffen', _cl('cl13')]
+];
+const PUNKTE = [];
+(function () {
+  const da = new Set();
+  THEMEN.forEach(t => {
+    t[2] = t[2].filter(k => {
+      if (da.has(k)) return false;
+      (_gruppe[k] || [k]).forEach(x => da.add(x));
+      PUNKTE.push(k);
+      return true;
+    });
+  });
+})();
+
+function _lager(k) {
+  try { return JSON.parse(_store.getItem(JSON_LAGER[k[0]]) || '{}') || {}; } catch(e) { return {}; }
+}
+function _feld(k) { return k[0] === 'w' ? k.slice(1) : k; }
+function _roh(k) {
+  if (k[0] === 'c') { try { return _store.getItem('v3_' + k) === '1'; } catch(e) { return false; } }
+  return !!_lager(k)[_feld(k)];
+}
+function punktAn(k) { return (_gruppe[k] || [k]).some(_roh); }
+function punktSetzen(k, an) {
+  (_gruppe[k] || [k]).forEach(x => {
+    try {
+      if (x[0] === 'c') { _store.setItem('v3_' + x, an ? '1' : '0'); return; }
+      const st = _lager(x);
+      st[_feld(x)] = an;
+      _store.setItem(JSON_LAGER[x[0]], JSON.stringify(st));
+    } catch(e) {}
+  });
+}
+// Alle Ansichten auf denselben Stand bringen
+function punkteZeigen() {
+  document.querySelectorAll('.cl-block[data-liste]').forEach(b => _clZeigen(b));
+  if (window.packLaden) packLaden();
+  wfmRender();
+  sammelZeigen();
+  updateTotalProgress();
+}
+function punktUm(k) {
+  punktSetzen(k, !punktAn(k));
+  punkteZeigen();
+  bereitMelden();
 }
 
 function bereitschaft() {
-  let total = 0, done = 0;
-  Object.entries(lists).forEach(([id, items]) => {
-    total += items.length;
-    done += items.filter((_, i) => _clAn(id, i)).length;
-  });
-  Object.entries(PACK_LISTEN).forEach(([key, [sel, attr]]) => {
-    let st = {};
-    try { st = JSON.parse(_store.getItem(key) || '{}') || {}; } catch(e) {}
-    document.querySelectorAll(sel).forEach(cb => { total++; if (st[cb.getAttribute(attr)]) done++; });
-  });
-  // „Was fehlt mir noch?“ auf der Startseite
-  let wfm = {};
-  try { wfm = JSON.parse(_store.getItem('wfm') || '{}') || {}; } catch(e) {}
-  _wfmItems.forEach((_, i) => { total++; if (wfm[i]) done++; });
+  const total = PUNKTE.length, done = PUNKTE.filter(punktAn).length;
   return { total, done, pct: total ? Math.round(done / total * 100) : 0 };
 }
 
@@ -16564,64 +16665,134 @@ function bereitZeigen() {
   navTo('checklist', document.querySelector('.nav-link[data-id=checklist]'));
 }
 
-// Dieselbe Liste kann im Kapitel und auf der Checklisten-Seite stehen, beide zeigen immer denselben Stand
-function updateProgress(id) {
-  const items = lists[id];
-  const done = items.filter((_, i) => _clAn(id, i)).length;
-  document.querySelectorAll('.cl-block[data-liste="' + id + '"]').forEach(block => {
-    block.querySelectorAll('.check-item').forEach((div, i) => {
-      const an = _clAn(id, i);
-      div.classList.toggle('done', an);
-      div.setAttribute('aria-checked', an ? 'true' : 'false');
-      div.querySelector('.check-box').textContent = an ? '✓' : '';
-    });
-    block.querySelector('.cl-count').textContent = `${done} von ${items.length} erledigt`;
-    block.querySelector('.cl-progress-bar').style.width = Math.round(done / items.length * 100) + '%';
-  });
-  updateTotalProgress();
+// ── EINZELNE ZEILE, in den Kapiteln und in der Sammelliste gleich ──
+function _zeile(k, html) {
+  const div = document.createElement('div');
+  div.className = 'check-item';
+  div.setAttribute('data-punkt', k);
+  div.setAttribute('role', 'checkbox');
+  div.tabIndex = 0;
+  div.innerHTML = `<div class="check-box"></div><div class="check-text">${html}</div>`;
+  div.addEventListener('click', () => punktUm(k));
+  div.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); punktUm(k); } });
+  return div;
+}
+function _zeileZeigen(div) {
+  const an = punktAn(div.getAttribute('data-punkt'));
+  div.classList.toggle('done', an);
+  div.setAttribute('aria-checked', an ? 'true' : 'false');
+  div.querySelector('.check-box').textContent = an ? '✓' : '';
+  return an;
 }
 
-function _clBauen(el, id, titel) {
-  const items = lists[id];
-  el.classList.add('cl-block');
-  el.setAttribute('data-liste', id);
-  el.innerHTML = (titel ? `<div class="cl-titel">Checkliste ${titel}</div>` : '')
-    + '<div class="cl-progress-wrap"><div class="cl-kopf"><span class="cl-count"></span><span class="cl-gesamt"></span>'
-    + '<button type="button" class="cl-reset">Zurücksetzen</button></div>'
-    + '<div class="cl-progress-bar-bg"><div class="cl-progress-bar"></div></div></div><div class="cl-liste"></div>';
-  el.querySelector('.cl-reset').addEventListener('click', () => resetList(id));
-  const liste = el.querySelector('.cl-liste');
-  items.forEach((text, i) => {
-    const div = document.createElement('div');
-    div.className = 'check-item';
-    div.setAttribute('role', 'checkbox');
-    div.tabIndex = 0;
-    div.innerHTML = `<div class="check-box"></div><div class="check-text">${text}</div>`;
-    const um = () => {
-      try { _store.setItem('v3_' + id + '_' + i, _clAn(id, i) ? '0' : '1'); } catch(e) {}
-      updateProgress(id);
-      bereitMelden();
-    };
-    div.addEventListener('click', um);
-    div.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); um(); } });
-    liste.appendChild(div);
-  });
-  updateProgress(id);
-}
-
-function renderChecklists() {
-  Object.keys(lists).forEach(id => {
-    const el = document.getElementById(id);
-    if (el) _clBauen(el, id, '');
-  });
-  updateTotalProgress();
+// ── CHECKLISTE IM KAPITEL ──
+function _clZeigen(block) {
+  const zeilen = Array.from(block.querySelectorAll('.check-item'));
+  const done = zeilen.filter(_zeileZeigen).length;
+  block.querySelector('.cl-count').textContent = `${done} von ${zeilen.length} erledigt`;
+  block.querySelector('.cl-progress-bar').style.width = Math.round(done / zeilen.length * 100) + '%';
 }
 
 function renderAllInlineChecklists() {
   Object.entries({ 'icl-bob': 'cl2', 'icl-medizin': 'cl4', 'icl-energie': 'cl6', 'icl-wasser': 'cl8', 'icl-fahrzeug': 'cl7', 'icl-sicherheit': 'cl13' }).forEach(([box, id]) => {
     const el = document.getElementById(box);
-    if (el) _clBauen(el, id, CL_NAMEN[id]);
+    if (!el) return;
+    el.classList.add('cl-block');
+    el.setAttribute('data-liste', id);
+    el.innerHTML = `<div class="cl-titel">Checkliste ${CL_NAMEN[id]}</div>`
+      + '<div class="cl-progress-wrap"><div class="cl-kopf"><span class="cl-count"></span><span class="cl-gesamt"></span>'
+      + '<button type="button" class="cl-reset">Zurücksetzen</button></div>'
+      + '<div class="cl-progress-bar-bg"><div class="cl-progress-bar"></div></div></div><div class="cl-liste"></div>';
+    el.querySelector('.cl-reset').addEventListener('click', () => resetList(id));
+    lists[id].forEach((text, i) => el.querySelector('.cl-liste').appendChild(_zeile(id + '_' + i, text)));
+    _clZeigen(el);
   });
+}
+
+// ── SAMMELLISTE: alle Punkte aller Listen, mit Filter ──
+let _sammelFilter = 'alle', _sammelZeit = null;
+
+function _punktText(k) {
+  if (k[0] === 'c') { const [id, i] = k.split('_'); return lists[id][i]; }
+  if (k[0] === 'w') return _wfmItems[_feld(k)].name;
+  const cb = document.querySelector(`[data-pack="${k}"],[data-mikro="${k}"]`);
+  return cb.closest('.pack-row').querySelector('.pack-main').innerHTML;
+}
+function _punktListe(k) {
+  const n = { cl1: 'Essen und Vorrat', cl2: 'Bug-Out-Bag', cl4: 'Medizin', cl5: 'Kommunikation', cl6: 'Dokumente', cl8: 'Wasser', cl9: 'Navigation', cl10: 'Hygiene', cl11: 'Fluchtwege', cl12: 'Heizung' };
+  return { p: 'Standard-Rucksack', m: 'Mikronährstoffe', w: 'Was fehlt mir noch?' }[k[0]] || n[k.split('_')[0]];
+}
+
+function renderChecklists() {
+  const el = document.getElementById('sammelliste');
+  if (!el) return;
+  el.innerHTML = '';
+  THEMEN.forEach(([name, ziel, punkte]) => {
+    const d = document.createElement('details');
+    d.className = 'sl-thema';
+    d.open = true;
+    d.innerHTML = `<summary><span class="sl-name">${name}</span><span class="cl-count"></span></summary><div class="cl-liste"></div>`
+      + `<a class="sl-link" href="#${ziel}">Zum Kapitel</a>`;
+    d.querySelector('.sl-link').addEventListener('click', e => {
+      e.preventDefault();
+      const sec = document.getElementById(ziel).closest('section');
+      navTo(ziel, document.querySelector('.nav-link[data-id="' + sec.id + '"]'));
+    });
+    punkte.forEach(k => {
+      const auch = [...new Set((_gruppe[k] || []).filter(x => x !== k).map(_punktListe))].filter(n => n !== name && n);
+      d.querySelector('.cl-liste').appendChild(_zeile(k, _punktText(k) + (auch.length ? `<span class="sl-auch">Zählt auch für ${auch.join(', ')}</span>` : '')));
+    });
+    el.appendChild(d);
+  });
+  sammelZeigen(true);
+}
+
+// Nach einem Haken bleibt die Zeile kurz stehen, bevor der Filter sie ausblendet
+function sammelZeigen(sofort) {
+  const el = document.getElementById('sammelliste');
+  if (!el || !el.children.length) return;
+  let done = 0, total = 0;
+  el.querySelectorAll('.sl-thema').forEach(d => {
+    const z = Array.from(d.querySelectorAll('.check-item')), n = z.filter(_zeileZeigen).length;
+    done += n; total += z.length;
+    d.querySelector('.cl-count').textContent = `${n} von ${z.length}`;
+    d.classList.toggle('voll', n === z.length);
+  });
+  const zahl = { alle: total, offen: total - done, erledigt: done };
+  document.querySelectorAll('#sl-filter button[data-f]').forEach(b => {
+    const f = b.getAttribute('data-f');
+    b.querySelector('b').textContent = zahl[f];
+    b.setAttribute('aria-pressed', f === _sammelFilter ? 'true' : 'false');
+  });
+  clearTimeout(_sammelZeit);
+  if (sofort) _sammelFiltern(); else _sammelZeit = setTimeout(_sammelFiltern, 900);
+}
+function _sammelFiltern() {
+  let sichtbar = 0;
+  document.querySelectorAll('#sammelliste .sl-thema').forEach(d => {
+    let n = 0;
+    d.querySelectorAll('.check-item').forEach(z => {
+      const an = z.classList.contains('done');
+      z.hidden = (_sammelFilter === 'offen' && an) || (_sammelFilter === 'erledigt' && !an);
+      if (!z.hidden) n++;
+    });
+    d.hidden = !n;
+    sichtbar += n;
+  });
+  const leer = document.getElementById('sl-leer');
+  leer.hidden = sichtbar > 0;
+  leer.textContent = _sammelFilter === 'erledigt' ? 'Noch nichts abgehakt.' : 'Nichts mehr offen. Alles erledigt.';
+}
+function sammelFilter(f) { _sammelFilter = f; sammelZeigen(true); }
+function sammelKlappen(btn) {
+  const alle = Array.from(document.querySelectorAll('#sammelliste .sl-thema')), auf = !alle.some(d => d.open);
+  alle.forEach(d => { d.open = auf; });
+  btn.textContent = auf ? 'Alle einklappen' : 'Alle ausklappen';
+}
+function sammelReset() {
+  if (!confirm('Alle Häkchen in allen Listen löschen?')) return;
+  PUNKTE.forEach(k => punktSetzen(k, false));
+  punkteZeigen();
 }
 
 if (document.readyState === 'loading') {
@@ -16636,7 +16807,7 @@ function exportChecklist() {
   try {
     for (let i = 0; i < _store.length; i++) {
       const k = _store.key(i);
-      if (k && (k.startsWith('v3_') || PACK_LISTEN[k] || k === 'wfm')) data.items[k] = _store.getItem(k);
+      if (k && (k.startsWith('v3_') || Object.values(JSON_LAGER).includes(k))) data.items[k] = _store.getItem(k);
     }
   } catch(e) {}
   const total = Object.keys(data.items).length;
@@ -16662,12 +16833,9 @@ function importChecklist(event) {
       }
       let count = 0;
       Object.entries(data.items || {}).forEach(([k, v]) => {
-        if (k.startsWith('v3_') || PACK_LISTEN[k] || k === 'wfm') { try { _store.setItem(k, v); count++; } catch(err) {} }
+        if (k.startsWith('v3_') || Object.values(JSON_LAGER).includes(k)) { try { _store.setItem(k, v); count++; } catch(err) {} }
       });
-      renderChecklists();
-      renderAllInlineChecklists();
-      if (window.packLaden) packLaden();
-      wfmInit();
+      punkteZeigen();
       alert(count + ' Einträge geladen.');
     } catch(err) {
       alert('Fehler beim Lesen der Datei: ' + err.message);
@@ -16679,8 +16847,8 @@ function importChecklist(event) {
 
 function resetList(id) {
   if (!confirm('Alle Häkchen in dieser Liste zurücksetzen?')) return;
-  lists[id].forEach((_,i) => { try { _store.removeItem('v3_' + id + '_' + i); } catch(e) {} });
-  updateProgress(id);
+  lists[id].forEach((_, i) => punktSetzen(id + '_' + i, false));
+  punkteZeigen();
 }
 
 // ── SIDEBAR COLLAPSE (DESKTOP) ──
@@ -16863,34 +17031,13 @@ function openTool(sid) {
 
 // ── WAS FEHLT MIR NOCH? ──
 
-var _wfmDone = {};
 var _wfmShowOnlyMissing = false;
 
-function wfmInit() {
-  try {
-    var saved = _store.getItem('wfm');
-    if (saved) _wfmDone = JSON.parse(saved);
-  } catch(e) {}
-  wfmRender();
-}
-
-function wfmSave() {
-  try { _store.setItem('wfm', JSON.stringify(_wfmDone)); } catch(e) {}
-  updateTotalProgress();
-}
-
-function wfmToggle(idx) {
-  _wfmDone[idx] = !_wfmDone[idx];
-  wfmSave();
-  bereitMelden();
-  wfmRender();
-}
-
 function wfmReset() {
-  _wfmDone = {};
+  if (!confirm('Alle Häkchen in dieser Liste zurücksetzen?')) return;
   _wfmShowOnlyMissing = false;
-  wfmSave();
-  wfmRender();
+  _wfmItems.forEach(function(_, i) { punktSetzen('w' + i, false); });
+  punkteZeigen();
 }
 
 function wfmShowMissing() {
@@ -16911,7 +17058,7 @@ function wfmRender() {
   });
 
   var total = _wfmItems.length;
-  var done = Object.keys(_wfmDone).filter(function(k) { return _wfmDone[k]; }).length;
+  var done = _wfmItems.filter(function(_, i) { return punktAn('w' + i); }).length;
   var pct = Math.round(done / total * 100);
 
   // Update progress
@@ -16933,12 +17080,12 @@ function wfmRender() {
     catDiv.appendChild(catTitle);
 
     entries.forEach(function(entry) {
-      var isDone = !!_wfmDone[entry.idx];
+      var isDone = punktAn('w' + entry.idx);
       if (_wfmShowOnlyMissing && isDone) return;
 
       var row = document.createElement('div');
       row.className = 'wfm-item' + (isDone ? ' done' : '');
-      row.onclick = (function(i) { return function() { wfmToggle(i); }; })(entry.idx);
+      row.onclick = (function(i) { return function() { punktUm('w' + i); }; })(entry.idx);
 
       var box = document.createElement('div');
       box.className = 'wfm-box';
@@ -16977,7 +17124,7 @@ function wfmRender() {
 document.addEventListener('click', function(e) {
   var btn = e.target.closest('[data-acc]');
   if (btn && btn.nextElementSibling && btn.nextElementSibling.id === 'was-fehlt') {
-    setTimeout(wfmInit, 50);
+    setTimeout(wfmRender, 50);
   }
 });var _kkDone = {};
 var _kkMonth = new Date().getMonth();
@@ -17794,7 +17941,7 @@ var NEW_DAYS = 45;
     if (sw && !document.getElementById('nav-new')) {
       var box = document.createElement('div');
       box.id = 'nav-new';
-      var html = '<div class="nav-new-title">Neu im Handbuch</div>';
+      var html = '<button type="button" class="nav-new-title" aria-expanded="false" onclick="this.setAttribute(\'aria-expanded\',this.parentNode.classList.toggle(\'open\'))">Neu im Handbuch<span class="nav-arrow">▶</span></button>';
       items.forEach(function (n) {
         html += '<a class="nav-link fav-link' + (readSet.has(n.id) ? ' read' : '') + '" data-fav-id="' + esc(n.id) + '" href="#' + esc(n.id) + '" onclick="favClick(\'' + esc(n.id) + '\');return false;" title="Neu seit ' + esc(n.ver) + '">' + esc(titleOf(n.id)) + '</a>';
       });
@@ -17936,15 +18083,14 @@ function _startRefresh() {
       var n = 0; cbs.forEach(function (cb) { if (cb.checked) n++; cb.closest('.pack-row').classList.toggle('done', cb.checked); });
       box.querySelector('.cl-count').textContent = n + ' von ' + cbs.length + ' ' + wort + (n === cbs.length ? '. ' + fertig : '');
       box.querySelector('.cl-progress-bar').style.width = 100 * n / cbs.length + '%';
-      if (typeof updateTotalProgress === 'function') updateTotalProgress();
     }
     function laden() {
       try { st = JSON.parse(lager.getItem(key) || '{}') || {}; } catch (e) { st = {}; }
-      cbs.forEach(function (cb) { cb.checked = !!st[cb.getAttribute(attr)]; });
+      cbs.forEach(function (cb) { var k = cb.getAttribute(attr); cb.checked = typeof punktAn === 'function' ? punktAn(k) : !!st[k]; });
       upd();
     }
     cbs.forEach(function (cb) {
-      cb.addEventListener('change', function () { st[cb.getAttribute(attr)] = cb.checked; try { lager.setItem(key, JSON.stringify(st)); } catch (e) {} upd(); if (typeof bereitMelden === 'function') bereitMelden(); });
+      cb.addEventListener('change', function () { if (typeof punktUm === 'function') { punktUm(cb.getAttribute(attr)); return; } st[cb.getAttribute(attr)] = cb.checked; try { lager.setItem(key, JSON.stringify(st)); } catch (e) {} upd(); });
     });
     laden();
     return laden;
@@ -17952,6 +18098,7 @@ function _startRefresh() {
   var a = liste('greif_pack72', '#pack-list .pack-cb', 'data-pack', 'pack-sum', 'gepackt', 'Rucksack steht.');
   var b = liste('greif_mikro', '#mikro-list .mikro-cb', 'data-mikro', 'mikro-sum', 'im Lager', 'Keine Lücke mehr.');
   window.packLaden = function () { a(); b(); };
+  if (typeof punkteZeigen === 'function') punkteZeigen();
 })();
 // ── V45.13: Handy-Leiste, Knöpfe beim Scrollen, NEU-Liste kürzen ──
 function mbarMenu() {
@@ -18002,18 +18149,6 @@ function _mbarSetTitle(id) {
         ticking = false;
       });
     }, { passive: true });
-    // NEU-Liste in der Seitenleiste am Handy auf 4 Einträge kürzen
-    var nn = document.getElementById('nav-new');
-    if (nn) {
-      var links = nn.querySelectorAll('.nav-link');
-      if (links.length > 4) {
-        nn.classList.add('collapsed');
-        var bt = document.createElement('button'); bt.id = 'nav-new-more'; bt.type = 'button';
-        bt.textContent = 'Alle ' + links.length + ' neuen Kapitel zeigen';
-        bt.addEventListener('click', function () { var c = nn.classList.toggle('collapsed'); bt.textContent = c ? 'Alle ' + links.length + ' neuen Kapitel zeigen' : 'Weniger zeigen'; });
-        nn.appendChild(bt);
-      }
-    }
     var cv0 = document.getElementById('cover'); window.__mbarCover = !!(cv0 && cv0.getBoundingClientRect().bottom > window.innerHeight * 0.5);
     _mbarSetTitle(window.__mbarCover ? 'cover' : (typeof _activeNavId !== 'undefined' ? _activeNavId : null));
   } catch (e) {}

@@ -612,7 +612,7 @@ function saveLastRead(id, title) {
 }
 
 // ── V45.29: Notfall-Übersicht als eigene Ansicht über allem ──
-var _nfFocus = null;
+var _nfFocus = null, _nfStelle = 0;
 function _nfShow(on) {
   var p = document.getElementById('notfall-triage'); if (!p) return;
   p.hidden = !on; document.body.classList.toggle('nf-open', on);
@@ -621,7 +621,7 @@ function _nfShow(on) {
 }
 function notfallAuf() {
   var p = document.getElementById('notfall-triage'); if (!p || !p.hidden) return;
-  _nfFocus = document.activeElement; _navFixCancel(); _nfShow(true);
+  _nfFocus = document.activeElement; _navFixCancel(); _nfStelle = window.scrollY; _nfShow(true);
   try { history.pushState({ nf: 1 }, ''); } catch (e) {}
 }
 function notfallZu() {
@@ -629,11 +629,19 @@ function notfallZu() {
   try { if (history.state && history.state.nf) history.back(); } catch (e) {}
 }
 function notfallGo(id) {
+  _nfStelle = 0;
   _nfFocus = null; _nfShow(false);
   try { if (history.state && history.state.nf) history.replaceState(null, ''); } catch (e) {}
   navTo(id, document.querySelector('.nav-link[data-id="' + id + '"]'));
 }
-window.addEventListener('popstate', function () { var p = document.getElementById('notfall-triage'); if (p && !p.hidden) _nfShow(false); });
+window.addEventListener('popstate', function () { var p = document.getElementById('notfall-triage'); if (p && !p.hidden) _nfShow(false); _nfHalten(); });
+// Der Browser springt beim Zurückgehen sonst an den Anfang des Kapitels, das in der Adresse steht
+function _nfHalten() {
+  if (!_nfStelle) return;
+  var y = _nfStelle; _nfStelle = 0;
+  var hin = function () { window.scrollTo({ top: y, behavior: 'instant' }); };
+  hin(); requestAnimationFrame(function () { hin(); requestAnimationFrame(hin); });
+}
 document.addEventListener('keydown', function (e) {
   var p = document.getElementById('notfall-triage'); if (!p || p.hidden) return;
   if (e.key === 'Escape') { e.stopPropagation(); notfallZu(); return; }
@@ -753,7 +761,7 @@ function navTo(id, link) {
     _navFixTarget(el, offset);
   }
   _activeNavId = id;
-  // history update removed (cross-origin safe);
+  adresseSetzen(id);
   document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
   if (link) {
     openGroupForSection(id);
@@ -763,6 +771,29 @@ function navTo(id, link) {
     }, 60);
   }
 }
+
+// ── ADRESSE IM BROWSER: zeigt immer das Kapitel, das gerade zu sehen ist ──
+// Ersetzt nur den Eintrag und legt keinen neuen an, damit „Zurück“ und die Notfall-Ansicht unverändert bleiben.
+let _adrZeit = null, _adrFrei = !location.hash;
+function adresseSetzen(id) {
+  _adrFrei = true;
+  const ziel = id === 'cover' ? '' : '#' + id;
+  if (location.hash === ziel) return;
+  try { history.replaceState(history.state, '', ziel || location.pathname + location.search); } catch(e) {}
+}
+function _adresseFolgen() {
+  if (!_adrFrei || document.body.classList.contains('nf-open')) return;
+  const linie = window.innerWidth <= 1024 ? 130 : 110;
+  const sec = _allSections.find(s => { const r = s.getBoundingClientRect(); return r.top <= linie && r.bottom > linie; });
+  if (!sec) return;
+  // Zeigt die Adresse schon auf eine Stelle in diesem Kapitel, bleibt sie so genau
+  const jetzt = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (jetzt && sec.contains(jetzt)) return;
+  adresseSetzen(sec.id);
+}
+window.addEventListener('scroll', () => { clearTimeout(_adrZeit); _adrZeit = setTimeout(_adresseFolgen, 250); }, { passive: true });
+// Beim Öffnen über einen Direktlink erst folgen, wenn wirklich gescrollt oder geklickt wird
+['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => window.addEventListener(e, () => { _adrFrei = true; }, { passive: true, once: true }));
 
 function navigateToHash() {
   const hash = window.location.hash.replace('#', '');
@@ -801,7 +832,7 @@ const lists = {
     "Trockenware in luftdichte Behälter umgefüllt",
     "Würze & Fette komplett",
     "Trinkwasser für vier Wochen gesichert (56 Liter pro Person)",
-    "Wasserfilter vorhanden: Sawyer Mini + GRAYL / Bachgold + Tabletten",
+    "Wasserfilter vorhanden (Sawyer Mini / GRAYL / Bachgold)",
     "Zeckenschutz vorhanden: Antibrumm Forte / DEET 50% + Zeckenzange",
     "Lagerort: kühl, dunkel, trocken identifiziert",
     "Alle Produkte mit Kaufdatum & MHD beschriftet",
@@ -948,14 +979,14 @@ var _wfmItems = [
   // Kategorie, Name, Priorität (1=kritisch/2=wichtig/3=sinnvoll), Link
   // WASSER
   {cat:'Wasser', name:'Trinkwasser: 28 Liter pro Person für zwei Wochen', prio:1, id:'wasservorrat'},
-  {cat:'Wasser', name:'Wasserfilter oder Reinigungstabletten', prio:1, id:'wasservorrat'},
+  {cat:'Wasser', name:'Wasserfilter', prio:1, id:'wasservorrat'},
   {cat:'Wasser', name:'Wasserbehälter (Kanister/Faltbeutel)', prio:2, id:'wasservorrat'},
   // NAHRUNG
   {cat:'Nahrung & Vorrat', name:'7-Tage Grundvorrat (Reis, Nudeln, Konserven)', prio:1, id:'nahrung-konzept'},
   {cat:'Nahrung & Vorrat', name:'28-Tage Vorrat', prio:2, id:'nahrung-konzept'},
   {cat:'Nahrung & Vorrat', name:'Campingkocher + Gaskartuschen', prio:1, id:'krisenkueche'},
   {cat:'Nahrung & Vorrat', name:'Manueller Dosenöffner', prio:1, id:'krisenkueche'},
-  {cat:'Nahrung & Vorrat', name:'Mehltage-Essensplan vorhanden', prio:2, id:'essensplan'},
+  {cat:'Nahrung & Vorrat', name:'Mehrtages-Essensplan vorhanden', prio:2, id:'essensplan'},
   // ENERGIE & LICHT
   {cat:'Energie & Licht', name:'Taschenlampe + Ersatzbatterien', prio:1, id:'energie-strom'},
   {cat:'Energie & Licht', name:'Powerstation oder Powerbank (10.000+ mAh)', prio:1, id:'energie-strom'},
@@ -990,29 +1021,90 @@ var _wfmItems = [
   {cat:'Wissen & Plan', name:'Nachbarn/Netzwerk für gegenseitige Hilfe', prio:2, id:'soziales-netzwerk'},
 ];
 
-// Alle Listen zählen zum Bereitschaftsgrad, auch Standard-Rucksack und Mikronährstoffe (eigene Speicher)
-const PACK_LISTEN = { greif_pack72: ['#pack-list .pack-cb', 'data-pack'], greif_mikro: ['#mikro-list .mikro-cb', 'data-mikro'] };
+// ── PUNKTE: ein Modell für alle Listen ──
+// Kennung cl2_6 = Checkliste, p05 = Standard-Rucksack, m01 = Mikronährstoffe, w1 = „Was fehlt mir noch?“
 const CL_NAMEN = { cl2: 'Bug-Out-Bag', cl4: 'Medizin', cl6: 'Energie und Dokumente', cl7: 'Fahrzeug', cl8: 'Wasservorrat', cl13: 'Defensivmittel (optional)' };
+const JSON_LAGER = { p: 'greif_pack72', m: 'greif_mikro', w: 'wfm' };
 
-function _clAn(id, i) {
-  try { return _store.getItem('v3_' + id + '_' + i) === '1'; } catch(e) { return false; }
+// Gleiche Sache in mehreren Listen: ein Haken gilt überall und zählt einmal.
+// Im Lager vorhanden und im Rucksack verstaut bleibt bewusst getrennt.
+const GLEICH = [
+  ['cl8_4', 'cl1_4', 'w1'], ['p05', 'cl2_6'], ['p10', 'cl2_5'], ['p27', 'cl2_12'], ['p20', 'cl2_10', 'cl10_0'],
+  ['cl9_2', 'cl5_6'], ['cl11_2', 'cl9_5', 'w22'], ['cl11_1', 'cl9_4', 'w31'], ['cl2_17', 'cl11_3', 'w23'],
+  ['cl6_2', 'w17'], ['cl6_4', 'w18'], ['cl6_3', 'w19'], ['cl6_6', 'w32'], ['cl5_0', 'w10'], ['cl5_1', 'w21'],
+  ['cl12_1', 'w12'], ['cl12_0', 'w27'], ['cl4_0', 'w16'], ['cl4_7', 'cl10_7']
+];
+const _gruppe = {};
+GLEICH.forEach(g => g.forEach(k => { _gruppe[k] = g; }));
+
+// Themen der Sammelliste. Doppelte Punkte stehen nur beim ersten Thema.
+const _cl = (id, von, bis) => lists[id].map((_, i) => id + '_' + i).slice(von, bis);
+const _dom = (sel, attr) => Array.from(document.querySelectorAll(sel)).map(e => e.getAttribute(attr));
+const _w = (...n) => n.map(i => 'w' + i);
+const THEMEN = [
+  ['Wasser', 'wasservorrat', [..._cl('cl8'), ..._w(0, 1, 2)]],
+  ['Essen und Vorrat', 'nahrung-konzept', [..._cl('cl1'), ..._w(3, 4, 5, 6, 7)]],
+  ['Mikronährstoffe', 'mikro-list', _dom('#mikro-list .mikro-cb', 'data-mikro')],
+  ['Standard-Rucksack', 'standard-rucksack', _dom('#pack-list .pack-cb', 'data-pack')],
+  ['Bug-Out-Bag', 'bug-out-bag', [..._cl('cl2'), ..._w(23, 24, 25, 26)]],
+  ['Chest Pack', 'chest-pack', _cl('cl3')],
+  ['Medizin', 'medizin-erstehilfe', [..._cl('cl4'), ..._w(13, 14, 15, 16)]],
+  ['Hygiene und Kleidung', 'kleidung-ausruestung', _cl('cl10')],
+  ['Kommunikation und Warnung', 'kommunikation-krise', [..._cl('cl5'), ..._w(10, 20, 21)]],
+  ['Energie, Licht und Dokumente', 'energie-strom', [..._cl('cl6'), ..._w(8, 9, 11, 17, 18, 19, 32)]],
+  ['Heizung, Wärme und Brandschutz', 'heizung-waerme', [..._cl('cl12'), ..._w(12, 27, 28, 29)]],
+  ['Fahrzeug', 'fahrzeug-krise', _cl('cl7')],
+  ['Fluchtwege und Familienplan', 'familiennotfallplan', [..._cl('cl11'), ..._cl('cl9'), ..._w(22, 30, 31)]],
+  ['Defensivmittel (optional)', 'freie-waffen', _cl('cl13')]
+];
+const PUNKTE = [];
+(function () {
+  const da = new Set();
+  THEMEN.forEach(t => {
+    t[2] = t[2].filter(k => {
+      if (da.has(k)) return false;
+      (_gruppe[k] || [k]).forEach(x => da.add(x));
+      PUNKTE.push(k);
+      return true;
+    });
+  });
+})();
+
+function _lager(k) {
+  try { return JSON.parse(_store.getItem(JSON_LAGER[k[0]]) || '{}') || {}; } catch(e) { return {}; }
+}
+function _feld(k) { return k[0] === 'w' ? k.slice(1) : k; }
+function _roh(k) {
+  if (k[0] === 'c') { try { return _store.getItem('v3_' + k) === '1'; } catch(e) { return false; } }
+  return !!_lager(k)[_feld(k)];
+}
+function punktAn(k) { return (_gruppe[k] || [k]).some(_roh); }
+function punktSetzen(k, an) {
+  (_gruppe[k] || [k]).forEach(x => {
+    try {
+      if (x[0] === 'c') { _store.setItem('v3_' + x, an ? '1' : '0'); return; }
+      const st = _lager(x);
+      st[_feld(x)] = an;
+      _store.setItem(JSON_LAGER[x[0]], JSON.stringify(st));
+    } catch(e) {}
+  });
+}
+// Alle Ansichten auf denselben Stand bringen
+function punkteZeigen() {
+  document.querySelectorAll('.cl-block[data-liste]').forEach(b => _clZeigen(b));
+  if (window.packLaden) packLaden();
+  wfmRender();
+  sammelZeigen();
+  updateTotalProgress();
+}
+function punktUm(k) {
+  punktSetzen(k, !punktAn(k));
+  punkteZeigen();
+  bereitMelden();
 }
 
 function bereitschaft() {
-  let total = 0, done = 0;
-  Object.entries(lists).forEach(([id, items]) => {
-    total += items.length;
-    done += items.filter((_, i) => _clAn(id, i)).length;
-  });
-  Object.entries(PACK_LISTEN).forEach(([key, [sel, attr]]) => {
-    let st = {};
-    try { st = JSON.parse(_store.getItem(key) || '{}') || {}; } catch(e) {}
-    document.querySelectorAll(sel).forEach(cb => { total++; if (st[cb.getAttribute(attr)]) done++; });
-  });
-  // „Was fehlt mir noch?“ auf der Startseite
-  let wfm = {};
-  try { wfm = JSON.parse(_store.getItem('wfm') || '{}') || {}; } catch(e) {}
-  _wfmItems.forEach((_, i) => { total++; if (wfm[i]) done++; });
+  const total = PUNKTE.length, done = PUNKTE.filter(punktAn).length;
   return { total, done, pct: total ? Math.round(done / total * 100) : 0 };
 }
 
@@ -1059,64 +1151,134 @@ function bereitZeigen() {
   navTo('checklist', document.querySelector('.nav-link[data-id=checklist]'));
 }
 
-// Dieselbe Liste kann im Kapitel und auf der Checklisten-Seite stehen, beide zeigen immer denselben Stand
-function updateProgress(id) {
-  const items = lists[id];
-  const done = items.filter((_, i) => _clAn(id, i)).length;
-  document.querySelectorAll('.cl-block[data-liste="' + id + '"]').forEach(block => {
-    block.querySelectorAll('.check-item').forEach((div, i) => {
-      const an = _clAn(id, i);
-      div.classList.toggle('done', an);
-      div.setAttribute('aria-checked', an ? 'true' : 'false');
-      div.querySelector('.check-box').textContent = an ? '✓' : '';
-    });
-    block.querySelector('.cl-count').textContent = `${done} von ${items.length} erledigt`;
-    block.querySelector('.cl-progress-bar').style.width = Math.round(done / items.length * 100) + '%';
-  });
-  updateTotalProgress();
+// ── EINZELNE ZEILE, in den Kapiteln und in der Sammelliste gleich ──
+function _zeile(k, html) {
+  const div = document.createElement('div');
+  div.className = 'check-item';
+  div.setAttribute('data-punkt', k);
+  div.setAttribute('role', 'checkbox');
+  div.tabIndex = 0;
+  div.innerHTML = `<div class="check-box"></div><div class="check-text">${html}</div>`;
+  div.addEventListener('click', () => punktUm(k));
+  div.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); punktUm(k); } });
+  return div;
+}
+function _zeileZeigen(div) {
+  const an = punktAn(div.getAttribute('data-punkt'));
+  div.classList.toggle('done', an);
+  div.setAttribute('aria-checked', an ? 'true' : 'false');
+  div.querySelector('.check-box').textContent = an ? '✓' : '';
+  return an;
 }
 
-function _clBauen(el, id, titel) {
-  const items = lists[id];
-  el.classList.add('cl-block');
-  el.setAttribute('data-liste', id);
-  el.innerHTML = (titel ? `<div class="cl-titel">Checkliste ${titel}</div>` : '')
-    + '<div class="cl-progress-wrap"><div class="cl-kopf"><span class="cl-count"></span><span class="cl-gesamt"></span>'
-    + '<button type="button" class="cl-reset">Zurücksetzen</button></div>'
-    + '<div class="cl-progress-bar-bg"><div class="cl-progress-bar"></div></div></div><div class="cl-liste"></div>';
-  el.querySelector('.cl-reset').addEventListener('click', () => resetList(id));
-  const liste = el.querySelector('.cl-liste');
-  items.forEach((text, i) => {
-    const div = document.createElement('div');
-    div.className = 'check-item';
-    div.setAttribute('role', 'checkbox');
-    div.tabIndex = 0;
-    div.innerHTML = `<div class="check-box"></div><div class="check-text">${text}</div>`;
-    const um = () => {
-      try { _store.setItem('v3_' + id + '_' + i, _clAn(id, i) ? '0' : '1'); } catch(e) {}
-      updateProgress(id);
-      bereitMelden();
-    };
-    div.addEventListener('click', um);
-    div.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); um(); } });
-    liste.appendChild(div);
-  });
-  updateProgress(id);
-}
-
-function renderChecklists() {
-  Object.keys(lists).forEach(id => {
-    const el = document.getElementById(id);
-    if (el) _clBauen(el, id, '');
-  });
-  updateTotalProgress();
+// ── CHECKLISTE IM KAPITEL ──
+function _clZeigen(block) {
+  const zeilen = Array.from(block.querySelectorAll('.check-item'));
+  const done = zeilen.filter(_zeileZeigen).length;
+  block.querySelector('.cl-count').textContent = `${done} von ${zeilen.length} erledigt`;
+  block.querySelector('.cl-progress-bar').style.width = Math.round(done / zeilen.length * 100) + '%';
 }
 
 function renderAllInlineChecklists() {
   Object.entries({ 'icl-bob': 'cl2', 'icl-medizin': 'cl4', 'icl-energie': 'cl6', 'icl-wasser': 'cl8', 'icl-fahrzeug': 'cl7', 'icl-sicherheit': 'cl13' }).forEach(([box, id]) => {
     const el = document.getElementById(box);
-    if (el) _clBauen(el, id, CL_NAMEN[id]);
+    if (!el) return;
+    el.classList.add('cl-block');
+    el.setAttribute('data-liste', id);
+    el.innerHTML = `<div class="cl-titel">Checkliste ${CL_NAMEN[id]}</div>`
+      + '<div class="cl-progress-wrap"><div class="cl-kopf"><span class="cl-count"></span><span class="cl-gesamt"></span>'
+      + '<button type="button" class="cl-reset">Zurücksetzen</button></div>'
+      + '<div class="cl-progress-bar-bg"><div class="cl-progress-bar"></div></div></div><div class="cl-liste"></div>';
+    el.querySelector('.cl-reset').addEventListener('click', () => resetList(id));
+    lists[id].forEach((text, i) => el.querySelector('.cl-liste').appendChild(_zeile(id + '_' + i, text)));
+    _clZeigen(el);
   });
+}
+
+// ── SAMMELLISTE: alle Punkte aller Listen, mit Filter ──
+let _sammelFilter = 'alle', _sammelZeit = null;
+
+function _punktText(k) {
+  if (k[0] === 'c') { const [id, i] = k.split('_'); return lists[id][i]; }
+  if (k[0] === 'w') return _wfmItems[_feld(k)].name;
+  const cb = document.querySelector(`[data-pack="${k}"],[data-mikro="${k}"]`);
+  return cb.closest('.pack-row').querySelector('.pack-main').innerHTML;
+}
+function _punktListe(k) {
+  const n = { cl1: 'Essen und Vorrat', cl2: 'Bug-Out-Bag', cl4: 'Medizin', cl5: 'Kommunikation', cl6: 'Dokumente', cl8: 'Wasser', cl9: 'Navigation', cl10: 'Hygiene', cl11: 'Fluchtwege', cl12: 'Heizung' };
+  return { p: 'Standard-Rucksack', m: 'Mikronährstoffe', w: 'Was fehlt mir noch?' }[k[0]] || n[k.split('_')[0]];
+}
+
+function renderChecklists() {
+  const el = document.getElementById('sammelliste');
+  if (!el) return;
+  el.innerHTML = '';
+  THEMEN.forEach(([name, ziel, punkte]) => {
+    const d = document.createElement('details');
+    d.className = 'sl-thema';
+    d.open = true;
+    d.innerHTML = `<summary><span class="sl-name">${name}</span><span class="cl-count"></span></summary><div class="cl-liste"></div>`
+      + `<a class="sl-link" href="#${ziel}">Zum Kapitel</a>`;
+    d.querySelector('.sl-link').addEventListener('click', e => {
+      e.preventDefault();
+      const sec = document.getElementById(ziel).closest('section');
+      navTo(ziel, document.querySelector('.nav-link[data-id="' + sec.id + '"]'));
+    });
+    punkte.forEach(k => {
+      const auch = [...new Set((_gruppe[k] || []).filter(x => x !== k).map(_punktListe))].filter(n => n !== name && n);
+      d.querySelector('.cl-liste').appendChild(_zeile(k, _punktText(k) + (auch.length ? `<span class="sl-auch">Zählt auch für ${auch.join(', ')}</span>` : '')));
+    });
+    el.appendChild(d);
+  });
+  sammelZeigen(true);
+}
+
+// Nach einem Haken bleibt die Zeile kurz stehen, bevor der Filter sie ausblendet
+function sammelZeigen(sofort) {
+  const el = document.getElementById('sammelliste');
+  if (!el || !el.children.length) return;
+  let done = 0, total = 0;
+  el.querySelectorAll('.sl-thema').forEach(d => {
+    const z = Array.from(d.querySelectorAll('.check-item')), n = z.filter(_zeileZeigen).length;
+    done += n; total += z.length;
+    d.querySelector('.cl-count').textContent = `${n} von ${z.length}`;
+    d.classList.toggle('voll', n === z.length);
+  });
+  const zahl = { alle: total, offen: total - done, erledigt: done };
+  document.querySelectorAll('#sl-filter button[data-f]').forEach(b => {
+    const f = b.getAttribute('data-f');
+    b.querySelector('b').textContent = zahl[f];
+    b.setAttribute('aria-pressed', f === _sammelFilter ? 'true' : 'false');
+  });
+  clearTimeout(_sammelZeit);
+  if (sofort) _sammelFiltern(); else _sammelZeit = setTimeout(_sammelFiltern, 900);
+}
+function _sammelFiltern() {
+  let sichtbar = 0;
+  document.querySelectorAll('#sammelliste .sl-thema').forEach(d => {
+    let n = 0;
+    d.querySelectorAll('.check-item').forEach(z => {
+      const an = z.classList.contains('done');
+      z.hidden = (_sammelFilter === 'offen' && an) || (_sammelFilter === 'erledigt' && !an);
+      if (!z.hidden) n++;
+    });
+    d.hidden = !n;
+    sichtbar += n;
+  });
+  const leer = document.getElementById('sl-leer');
+  leer.hidden = sichtbar > 0;
+  leer.textContent = _sammelFilter === 'erledigt' ? 'Noch nichts abgehakt.' : 'Nichts mehr offen. Alles erledigt.';
+}
+function sammelFilter(f) { _sammelFilter = f; sammelZeigen(true); }
+function sammelKlappen(btn) {
+  const alle = Array.from(document.querySelectorAll('#sammelliste .sl-thema')), auf = !alle.some(d => d.open);
+  alle.forEach(d => { d.open = auf; });
+  btn.textContent = auf ? 'Alle einklappen' : 'Alle ausklappen';
+}
+function sammelReset() {
+  if (!confirm('Alle Häkchen in allen Listen löschen?')) return;
+  PUNKTE.forEach(k => punktSetzen(k, false));
+  punkteZeigen();
 }
 
 if (document.readyState === 'loading') {
@@ -1131,7 +1293,7 @@ function exportChecklist() {
   try {
     for (let i = 0; i < _store.length; i++) {
       const k = _store.key(i);
-      if (k && (k.startsWith('v3_') || PACK_LISTEN[k] || k === 'wfm')) data.items[k] = _store.getItem(k);
+      if (k && (k.startsWith('v3_') || Object.values(JSON_LAGER).includes(k))) data.items[k] = _store.getItem(k);
     }
   } catch(e) {}
   const total = Object.keys(data.items).length;
@@ -1157,12 +1319,9 @@ function importChecklist(event) {
       }
       let count = 0;
       Object.entries(data.items || {}).forEach(([k, v]) => {
-        if (k.startsWith('v3_') || PACK_LISTEN[k] || k === 'wfm') { try { _store.setItem(k, v); count++; } catch(err) {} }
+        if (k.startsWith('v3_') || Object.values(JSON_LAGER).includes(k)) { try { _store.setItem(k, v); count++; } catch(err) {} }
       });
-      renderChecklists();
-      renderAllInlineChecklists();
-      if (window.packLaden) packLaden();
-      wfmInit();
+      punkteZeigen();
       alert(count + ' Einträge geladen.');
     } catch(err) {
       alert('Fehler beim Lesen der Datei: ' + err.message);
@@ -1174,8 +1333,8 @@ function importChecklist(event) {
 
 function resetList(id) {
   if (!confirm('Alle Häkchen in dieser Liste zurücksetzen?')) return;
-  lists[id].forEach((_,i) => { try { _store.removeItem('v3_' + id + '_' + i); } catch(e) {} });
-  updateProgress(id);
+  lists[id].forEach((_, i) => punktSetzen(id + '_' + i, false));
+  punkteZeigen();
 }
 
 // ── SIDEBAR COLLAPSE (DESKTOP) ──
@@ -1358,34 +1517,13 @@ function openTool(sid) {
 
 // ── WAS FEHLT MIR NOCH? ──
 
-var _wfmDone = {};
 var _wfmShowOnlyMissing = false;
 
-function wfmInit() {
-  try {
-    var saved = _store.getItem('wfm');
-    if (saved) _wfmDone = JSON.parse(saved);
-  } catch(e) {}
-  wfmRender();
-}
-
-function wfmSave() {
-  try { _store.setItem('wfm', JSON.stringify(_wfmDone)); } catch(e) {}
-  updateTotalProgress();
-}
-
-function wfmToggle(idx) {
-  _wfmDone[idx] = !_wfmDone[idx];
-  wfmSave();
-  bereitMelden();
-  wfmRender();
-}
-
 function wfmReset() {
-  _wfmDone = {};
+  if (!confirm('Alle Häkchen in dieser Liste zurücksetzen?')) return;
   _wfmShowOnlyMissing = false;
-  wfmSave();
-  wfmRender();
+  _wfmItems.forEach(function(_, i) { punktSetzen('w' + i, false); });
+  punkteZeigen();
 }
 
 function wfmShowMissing() {
@@ -1406,7 +1544,7 @@ function wfmRender() {
   });
 
   var total = _wfmItems.length;
-  var done = Object.keys(_wfmDone).filter(function(k) { return _wfmDone[k]; }).length;
+  var done = _wfmItems.filter(function(_, i) { return punktAn('w' + i); }).length;
   var pct = Math.round(done / total * 100);
 
   // Update progress
@@ -1428,12 +1566,12 @@ function wfmRender() {
     catDiv.appendChild(catTitle);
 
     entries.forEach(function(entry) {
-      var isDone = !!_wfmDone[entry.idx];
+      var isDone = punktAn('w' + entry.idx);
       if (_wfmShowOnlyMissing && isDone) return;
 
       var row = document.createElement('div');
       row.className = 'wfm-item' + (isDone ? ' done' : '');
-      row.onclick = (function(i) { return function() { wfmToggle(i); }; })(entry.idx);
+      row.onclick = (function(i) { return function() { punktUm('w' + i); }; })(entry.idx);
 
       var box = document.createElement('div');
       box.className = 'wfm-box';
@@ -1472,7 +1610,7 @@ function wfmRender() {
 document.addEventListener('click', function(e) {
   var btn = e.target.closest('[data-acc]');
   if (btn && btn.nextElementSibling && btn.nextElementSibling.id === 'was-fehlt') {
-    setTimeout(wfmInit, 50);
+    setTimeout(wfmRender, 50);
   }
 });var _kkDone = {};
 var _kkMonth = new Date().getMonth();

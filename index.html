@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GREIF XPEDITION Krisenhandbuch V45.52 -->
+<!-- GREIF XPEDITION Krisenhandbuch V45.53 -->
 <html lang="de"><head><script>!function(){try{var t=localStorage.getItem("theme");document.body&&t==="dark"&&document.body.classList.remove("light-mode")}catch(e){}}();</script><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,7 +37,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="stil.css?v=55474292a6">
+  <link rel="stylesheet" href="stil.css?v=3bbf338072">
 <script>
 (function(){
   try {
@@ -54,9 +54,29 @@
 <nav id="sidebar" aria-label="Hauptnavigation">
   <div id="sidebar-header">
     <a href="#cover" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" title="Zum Anfang" style="display:block;cursor:pointer;"><img src="logo.webp?v=c876766db1" alt="GREIF" width="732" height="188" style="width:100%;max-width:180px;height:auto;display:block;margin:4px 0 12px;"></a>
-    <div class="title" style="font-size:12px;color:#aaa;letter-spacing:1px;">Survival &amp; Krisenvorsorge V45.52</div>
+    <div class="title" style="font-size:12px;color:#aaa;letter-spacing:1px;">Survival &amp; Krisenvorsorge V45.53</div>
 
   </div>
+<div id="read-progress-wrap">
+  <a id="nav-bereit" href="#checklist" onclick="navTo('checklist',document.querySelector('.nav-link[data-id=checklist]'));return false;"><span class="nb-t"><span>Bereitschaftsgrad</span><b id="nav-bereit-pct">0%</b></span><span class="cl-progress-bar-bg"><span class="cl-progress-bar" id="nav-bereit-bar"></span></span></a>
+  <div id="read-progress-label">
+    <span id="read-progress-text" title="Gezählt werden Inhaltskapitel, ohne Start, Inhaltsverzeichnis, Quellen, Shops und Checklisten">0 von 98 Kapiteln gelesen</span>
+    <span id="read-progress-pct" style="color:var(--amber);font-weight:700;">0%</span>
+  </div>
+  <div id="read-progress-ring-wrap">
+    <svg id="read-progress-ring" viewBox="0 0 36 36" width="44" height="44">
+      <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--border)" stroke-width="2.5"/>
+      <circle id="read-progress-ring-fill" cx="18" cy="18" r="15.9" fill="none"
+        stroke="var(--amber)" stroke-width="2.5"
+        stroke-dasharray="100 100" stroke-dashoffset="25"
+        stroke-linecap="round"
+        style="transition:stroke-dasharray 0.6s cubic-bezier(0.4,0,0.2,1);transform:rotate(-90deg);transform-origin:50% 50%;"/>
+      <text id="read-progress-ring-pct" x="18" y="21.5" text-anchor="middle"
+        font-size="7" font-family="monospace" fill="var(--amber)" font-weight="700">0%</text>
+    </svg>
+    <div id="read-progress-bar-outer"><div id="read-progress-bar"></div></div>
+  </div>
+</div>
 
   <div style="padding:8px 12px 10px;border-bottom:1px solid var(--border);">
     <div style="display:flex;border:1px solid var(--border2);border-radius:4px;overflow:hidden;height:34px;">
@@ -80,27 +100,6 @@
     <input id="nav-search" type="text" placeholder="Durchsuchen... (Taste /)" aria-label="Kapitel und Inhalte durchsuchen" oninput="navSearch(this.value)" autocomplete="off" spellcheck="false">
   </div>
   <div id="nav-search-results"></div>
-<div id="read-progress-wrap">
-  <a id="nav-bereit" href="#checklist" onclick="navTo('checklist',document.querySelector('.nav-link[data-id=checklist]'));return false;"><span class="nb-t"><span>Bereitschaftsgrad</span><b id="nav-bereit-pct">0%</b></span><span class="cl-progress-bar-bg"><span class="cl-progress-bar" id="nav-bereit-bar"></span></span></a>
-  <div id="read-progress-label">
-    <span id="read-progress-text" title="Gezählt werden Inhaltskapitel, ohne Start, Inhaltsverzeichnis, Quellen, Shops und Checklisten">0 von 98 Kapiteln gelesen</span>
-    <span id="read-progress-pct" style="color:var(--amber);font-weight:700;">0%</span>
-  </div>
-  <div id="read-progress-ring-wrap">
-    <svg id="read-progress-ring" viewBox="0 0 36 36" width="44" height="44">
-      <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--border)" stroke-width="2.5"/>
-      <circle id="read-progress-ring-fill" cx="18" cy="18" r="15.9" fill="none"
-        stroke="var(--amber)" stroke-width="2.5"
-        stroke-dasharray="100 100" stroke-dashoffset="25"
-        stroke-linecap="round"
-        style="transition:stroke-dasharray 0.6s cubic-bezier(0.4,0,0.2,1);transform:rotate(-90deg);transform-origin:50% 50%;"/>
-      <text id="read-progress-ring-pct" x="18" y="21.5" text-anchor="middle"
-        font-size="7" font-family="monospace" fill="var(--amber)" font-weight="700">0%</text>
-    </svg>
-    <div id="read-progress-bar-outer"><div id="read-progress-bar"></div></div>
-  </div>
-</div>
-
 
   <a id="nav-start-link" class="nav-link" data-id="cover" onclick="navTo(&#39;cover&#39;,this);return false;" href="#cover">⌂ Übersicht &amp; Start</a>
   
@@ -386,7 +385,7 @@
   <div class="cover-title">KRISENVORSORGE</div>
   <div class="cover-divider"></div>
   <div class="cover-subtitle">GREIF XPEDITION Krisenhandbuch</div>
-  <details id="start-ueber" class="start-ueber-box"><summary>Über das Handbuch · V45.52 · Änderungen</summary>
+  <details id="start-ueber" class="start-ueber-box"><summary>Über das Handbuch · V45.53 · Änderungen</summary>
   <div class="cover-tagline" style="font-size:13px;letter-spacing:1px;color:var(--amber);font-weight:600;margin-bottom:6px;">Wahrscheinlich das umfangreichste kostenlose deutschsprachige Handbuch zu Survival &amp; Krisenvorsorge.</div>
 <div style="margin:20px 0 28px 0;padding:14px 18px;border-left:3px solid var(--amber);background:var(--bg2);font-family:var(--mono);font-size:12px;line-height:1.6;">
   <div style="color:var(--text2);">
@@ -403,7 +402,7 @@
 
   <div class="cover-update-notice" id="cover-notice">
     <span class="update-dot"></span>
-    <strong>V45.52</strong> (Dezember 2026) · Wissens-USB mit direkten Downloadlinks zu Kiwix, Wikipedia, BBK-Ratgeber, Checklisten und Erste-Hilfe-Anleitung. Das Handbuch gibt es dort als eine einzige Datei für den Stick. Größen der Wikipedia-Dateien und das Dateiformat für USB-Sticks korrigiert. Alle Checklisten zählen zum Bereitschaftsgrad, auch Standard-Rucksack, Mikronährstoffe und „Was fehlt mir noch?“. Der Stand ist immer sichtbar, am Handy in der Leiste oben, und erscheint nach jedem Haken. Jede Liste hat einen eigenen Zähler, Wasservorrat, Fahrzeug und Sicherheit zeigen die passende Liste. Startseite mit Logo ganz oben. Das Notfall-Band entfällt, der Notfall-Knopf unten rechts und in der Handy-Leiste genügt. Neuer einheitlicher Stil für Startseite, Kapitel und Navigation. Ruhige Überschriften und Tabellen, Navigation ohne Kapitelfarben, größere Schrift bei Kleintexten, am Handy bleibt alles Bedienbare als Knopf erkennbar. Jagdkapitel geprüft und korrigiert (Krankheiten vom Wild, Garen, Haltbarkeit, Kalorien, Angelregeln, Rechtslage), Bauanleitung für Schlingen entfernt, Rechtsstatus der JPX6 geklärt. Navigation klappt in schmalen Fenstern und auf Tablets wieder zu, sobald in den Text oder auf ein Kapitel geklickt wird. Kapitelköpfe neu gestaltet, als ruhige Box mit größerem Titel, Lesezeit und Stand in einer Zeile und einheitlichen Symbolen für Favorit, Link und Druck. Die Hauptseite ist um rund 370 KB kleiner, weil Gestaltung, Schriften, Skripte und Logo jetzt in eigenen Dateien liegen. Inhalt und Aussehen sind gleich, das Handbuch läuft weiter offline. Navigation bleibt in schmalen Fenstern und auf Tablets neben dem Text offen, bis sie geschlossen wird. Die 23 älteren Zeichnungen sind für das Handy neu angeordnet und haben dort deutlich größere Schrift. Einkochen korrigiert. Fast alles Gemüse braucht wie Fleisch und Fisch 121 °C unter Druck oder Säure, das normale Wasserbad reicht nicht (Botulismus). Gesundheitskapitel tragen den Hinweis, dass sie nicht ärztlich geprüft sind. Zehn Themen gibt es jetzt auch als eigene Seite zum Weiterleiten, darunter Wasservorrat, Notfallrucksack und Stromausfall. Der Link steht am Ende des jeweiligen Kapitels. 15 neue Zeichnungen, unter anderem zu Knochenbruch, Tourniquet, Verschlucken, Türsicherung, Schutzraum, Wasserfilter, Kompass und Gewitter.</div>
+    <strong>V45.53</strong> (Dezember 2026) · Checklisten als eine Sammelliste mit Filter für alles, Offenes und Erledigtes. Punkte aus mehreren Listen werden nur einmal abgehakt und zählen einmal, der Bereitschaftsgrad umfasst dadurch 168 Punkte. Die Adresse im Browser zeigt immer das aktuelle Kapitel. In der Navigation stehen Bereitschaftsgrad und Lesefortschritt ganz oben, „Neu im Handbuch“ ist zugeklappt. Wissens-USB mit direkten Downloadlinks zu Kiwix, Wikipedia, BBK-Ratgeber, Checklisten und Erste-Hilfe-Anleitung. Das Handbuch gibt es dort als eine einzige Datei für den Stick. Größen der Wikipedia-Dateien und das Dateiformat für USB-Sticks korrigiert. Alle Checklisten zählen zum Bereitschaftsgrad, auch Standard-Rucksack, Mikronährstoffe und „Was fehlt mir noch?“. Der Stand ist immer sichtbar, am Handy in der Leiste oben, und erscheint nach jedem Haken. Jede Liste hat einen eigenen Zähler, Wasservorrat, Fahrzeug und Sicherheit zeigen die passende Liste. Startseite mit Logo ganz oben. Das Notfall-Band entfällt, der Notfall-Knopf unten rechts und in der Handy-Leiste genügt. Neuer einheitlicher Stil für Startseite, Kapitel und Navigation. Ruhige Überschriften und Tabellen, Navigation ohne Kapitelfarben, größere Schrift bei Kleintexten, am Handy bleibt alles Bedienbare als Knopf erkennbar. Jagdkapitel geprüft und korrigiert (Krankheiten vom Wild, Garen, Haltbarkeit, Kalorien, Angelregeln, Rechtslage), Bauanleitung für Schlingen entfernt, Rechtsstatus der JPX6 geklärt. Navigation klappt in schmalen Fenstern und auf Tablets wieder zu, sobald in den Text oder auf ein Kapitel geklickt wird. Kapitelköpfe neu gestaltet, als ruhige Box mit größerem Titel, Lesezeit und Stand in einer Zeile und einheitlichen Symbolen für Favorit, Link und Druck. Die Hauptseite ist um rund 370 KB kleiner, weil Gestaltung, Schriften, Skripte und Logo jetzt in eigenen Dateien liegen. Inhalt und Aussehen sind gleich, das Handbuch läuft weiter offline. Navigation bleibt in schmalen Fenstern und auf Tablets neben dem Text offen, bis sie geschlossen wird. Die 23 älteren Zeichnungen sind für das Handy neu angeordnet und haben dort deutlich größere Schrift. Einkochen korrigiert. Fast alles Gemüse braucht wie Fleisch und Fisch 121 °C unter Druck oder Säure, das normale Wasserbad reicht nicht (Botulismus). Gesundheitskapitel tragen den Hinweis, dass sie nicht ärztlich geprüft sind. Zehn Themen gibt es jetzt auch als eigene Seite zum Weiterleiten, darunter Wasservorrat, Notfallrucksack und Stromausfall. Der Link steht am Ende des jeweiligen Kapitels. 15 neue Zeichnungen, unter anderem zu Knochenbruch, Tourniquet, Verschlucken, Türsicherung, Schutzraum, Wasserfilter, Kompass und Gewitter.</div>
 
   
   </div>
@@ -412,7 +411,7 @@
     <div class="cover-meta-row"><span class="cover-meta-label">Klassifizierung</span><span class="cover-meta-value">Persönlich / Weitergeben</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Ziel</span><span class="cover-meta-value">28 Tage Basisziel. Langzeit-Ebene für Spezialisten.</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Zeitbedarf</span><span class="cover-meta-value">Lesen ≈ 14 h. Plan: 1 h pro Abend über 2 Wochen. Volle Umsetzung über 2-3 Monate.</span></div>
-    <div class="cover-meta-row"><span class="cover-meta-label">Ausgabe</span><span class="cover-meta-value">V45.52 // GREIF XPEDITION Krisenhandbuch</span></div>
+    <div class="cover-meta-row"><span class="cover-meta-label">Ausgabe</span><span class="cover-meta-value">V45.53 // GREIF XPEDITION Krisenhandbuch</span></div>
     <div class="cover-meta-row" style="font-size:12px;color:var(--text2);"><span class="cover-meta-label">Preise</span><span class="cover-meta-value">Stand September 2026, täglich änderbar, vor Kauf prüfen. Nächste Prüfung: Jan 2027</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Enthält</span><span class="cover-meta-value">
 <span id="enthalt-summary">98 Kapitel: BOB, Nahrung, Wasser, Energie, Medizin, Sicherheit, Recht, Bushcraft, Hitzewelle, Naturgefahren, Krieg &amp; Unruhen, Gasausfall, Solarsturm, Lieferketten, KI-Desinformation, Digitale Identität... <a href="#" onclick="document.getElementById(&#39;enthalt-full&#39;).style.display=&#39;inline&#39;;document.getElementById(&#39;enthalt-summary&#39;).style.display=&#39;none&#39;;return false;" style="color:var(--amber);text-decoration:none;">[mehr ▾]</a></span>
@@ -1028,7 +1027,7 @@
 </div>
 <div class="inhalt-group-body">
 <div class="bullet-list">
-<div class="bullet-item"><span class="bullet-arrow">▸</span><span><a href="#checklist"><strong>Checklisten &amp; Bereitschaftsstatus</strong>: Alle Listen · Fortschritt · Export</a></span></div>
+<div class="bullet-item"><span class="bullet-arrow">▸</span><span><a href="#checklist"><strong>Checklisten &amp; Bereitschaftsstatus</strong>: Alles gesammelt · Filter · Fortschritt · Export</a></span></div>
 <div class="bullet-item"><span class="bullet-arrow">▸</span><span><a href="#quellen"><strong>Quellen &amp; Bücher</strong>: 30 kuratierte Quellen mit Kommentar</a></span></div>
 <div class="bullet-item"><span class="bullet-arrow">▸</span><span><a href="#shops"><strong>Shops &amp; Bezugsquellen</strong>: Geprüfte Händler · Deutschland · Europa</a></span></div>
 </div>
@@ -12208,6 +12207,7 @@
 <div class="table-wrap no-search"><table>
 <thead><tr><th>Version</th><th>Was geändert</th></tr></thead>
 <tbody>
+<tr><td>V45.53 (Dezember 2026)</td><td>Checklisten als eine Sammelliste mit Filter für alles, Offenes und Erledigtes. Punkte aus mehreren Listen werden nur einmal abgehakt und zählen einmal, der Bereitschaftsgrad umfasst dadurch 168 Punkte. Die Adresse im Browser zeigt immer das aktuelle Kapitel. In der Navigation stehen Bereitschaftsgrad und Lesefortschritt ganz oben, „Neu im Handbuch“ ist zugeklappt.</td></tr>
 <tr><td>V45.52 (Dezember 2026)</td><td>Wissens-USB mit direkten Downloadlinks zu Kiwix, Wikipedia, BBK-Ratgeber, Checklisten und Erste-Hilfe-Anleitung. Das Handbuch gibt es dort als eine einzige Datei für den Stick. Größen der Wikipedia-Dateien und das Dateiformat für USB-Sticks korrigiert.</td></tr>
 <tr><td>V45.51 (Dezember 2026)</td><td>Alle Checklisten zählen zum Bereitschaftsgrad, auch Standard-Rucksack, Mikronährstoffe und „Was fehlt mir noch?“. Der Stand ist immer sichtbar, am Handy in der Leiste oben, und erscheint nach jedem Haken. Jede Liste hat einen eigenen Zähler, Wasservorrat, Fahrzeug und Sicherheit zeigen die passende Liste.</td></tr>
 <tr><td>V45.50 (Dezember 2026)</td><td>Startseite mit Logo ganz oben. Das Notfall-Band entfällt, der Notfall-Knopf unten rechts und in der Handy-Leiste genügt.</td></tr>
@@ -12339,56 +12339,38 @@
 </section>
 
 <section id="checklist" class="chapter">
+  <div class="section-banner"><h2>Checklisten</h2><p>Alles gesammelt, zum Abhaken und Filtern</p><span class="kap-meta">1 Min Lesezeit · Stand Dezember 2026</span></div>
+
   <div id="total-progress-wrap" style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:16px 20px;margin-bottom:24px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <span style="font-size:13px;color:var(--text);font-weight:600;">Gesamt-Fortschritt</span>
-      <span id="total-count" style="font-size:12px;color:var(--amber);font-family:var(--mono);">0 / 192 erledigt (0%)</span>
+      <span style="font-size:13px;color:var(--text);font-weight:600;">Bereitschaftsgrad</span>
+      <span id="total-count" style="font-size:12px;color:var(--amber);font-family:var(--mono);">0 / 168 erledigt (0%)</span>
     </div>
     <div style="height:6px;background:var(--border2);border-radius:3px;">
       <div id="total-bar" style="height: 6px; background: var(--amber); border-radius: 3px; width: 0%; transition: width 0.4s;"></div>
     </div>
-    <div style="margin-top:8px;font-size:12px;color:var(--text3);font-family:var(--mono);">Alle Listen auf dieser Seite, dazu <a href="#standard-rucksack" onclick="navTo('standard-rucksack',null);return false;" style="color:var(--amber);">Standard-Rucksack</a>, <a href="#mikro-list" style="color:var(--amber);">Mikronährstoffe</a> und <a href="#was-fehlt" onclick="navTo('cover',null);openTool('was-fehlt');return false;" style="color:var(--amber);">Was fehlt mir noch?</a></div>
   </div>
-  <div class="section-banner"><h2>Checklisten. Bereitschaftsstatus</h2><p>Alle Systeme auf einen Blick, interaktiv abhaken</p><span class="kap-meta">1 Min Lesezeit · Stand September 2026</span></div>
+  <div id="sl-filter" role="group" aria-label="Checklisten filtern">
+    <button type="button" data-f="alle" aria-pressed="true" onclick="sammelFilter('alle')">Alle <b></b></button>
+    <button type="button" data-f="offen" aria-pressed="false" onclick="sammelFilter('offen')">Offen <b></b></button>
+    <button type="button" data-f="erledigt" aria-pressed="false" onclick="sammelFilter('erledigt')">Erledigt <b></b></button>
+    <button type="button" class="sl-klapp" onclick="sammelKlappen(this)">Alle einklappen</button>
+  </div>
+  <p id="sl-leer" class="body-text" hidden></p>
+  <div id="sammelliste"></div>
+  <p class="body-text sl-hinweis">Defensivmittel sind freiwillig. Niemand muss Waffen oder Defensivmittel besitzen.</p>
 
-  <div class="info-box" style="margin-bottom:0;">
-    <strong>Stand sichern und laden.</strong> Der Fortschritt wird im Browser gespeichert. Wer den Browser-Cache leert, das Dokument auf ein anderes Gerät überträgt oder eine neue Version lädt, verliert den Stand. Mit dem Export lässt sich der aktuelle Stand als kleine JSON-Datei speichern. Mit Import wird er wiederhergestellt. Kein Konto, keine Cloud, keine Verbindung nötig.
+  <div class="info-box" style="margin-top:32px;">
+    <strong>Stand sichern und laden.</strong> Der Fortschritt liegt nur in diesem Browser. Gelöschte Browserdaten oder ein anderes Gerät bedeuten einen leeren Stand. „Stand speichern“ legt ihn als kleine Datei ab, „Stand laden“ holt ihn zurück. Kein Konto, keine Cloud, keine Verbindung nötig.
     <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
       <button onclick="exportChecklist()" style="background:var(--amber);border:1px solid var(--amber);color:#1a1a1a;font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer;padding:8px 18px;border-radius:3px;letter-spacing:0.5px;">⬇ Stand speichern</button>
       <label style="background:var(--bg4);border:1px solid var(--border2);color:var(--text2);font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer;padding:8px 18px;border-radius:3px;letter-spacing:0.5px;display:inline-flex;align-items:center;gap:6px;">⬆ Stand laden<input type="file" accept=".json" onchange="importChecklist(event)" style="display:none;" aria-label="Datei auswählen"></label>
+      <button type="button" onclick="sammelReset()" class="sl-reset">Alles zurücksetzen</button>
     </div>
   </div>
-
-  <div class="subsection">Nahrungsvorrat &amp; Einlagerung</div>
-  <div id="cl1"></div>
-<div class="subsection">Bug-Out-Bag. Bereitschaftsstatus</div>
-  <div id="cl2"></div>
-<div class="subsection">Chest Pack. Täglicher Check</div>
-  <div id="cl3"></div>
-<div class="subsection">Medizin</div>
-  <div id="cl4"></div>
-<div class="subsection">Kommunikation</div>
-  <div id="cl5"></div>
-<div class="subsection">Energie &amp; Dokumente</div>
-  <div id="cl6"></div>
-<div class="subsection">Fahrzeug</div>
-  <div id="cl7"></div>
-<div class="subsection">Wasservorrat</div>
-  <div id="cl8"></div>
-<div class="subsection">Navigation</div>
-  <div id="cl9"></div>
-<div class="subsection">Hygiene &amp; Kleidung</div>
-  <div id="cl10"></div>
-<div class="subsection">Fluchtrouten</div>
-  <div id="cl11"></div>
-<div class="subsection">Heizung &amp; Wärme</div>
-  <div id="cl12"></div>
-<div class="subsection">Defensivmittel &amp; Waffen <span style="font-family:var(--mono);font-size:12px;letter-spacing:1px;opacity:0.7;">(OPTIONAL)</span></div>
-  <div class="info-box" style="margin-bottom:12px;">Niemand muss Waffen oder Defensivmittel besitzen. Diese Liste ist ausschließlich für die, die sich bewusst dafür entschieden haben. Messer, Beil und Säge sind Werkzeuge und stehen in der BOB-Checkliste.</div>
-  <div id="cl13"></div>
 </section>
 
-<script src="handbuch.js?v=8c44380f6a"></script>
+<script src="handbuch.js?v=25548d7793"></script>
 </main>
 <script>
 // ── PWA SERVICE WORKER REGISTRATION ──
@@ -12472,6 +12454,6 @@ window.addEventListener('DOMContentLoaded', updateInstallBtn);
   <button onclick="swReload()" style="background:var(--amber);border:none;color:#1a1a1a;font-family:monospace;font-size:11px;font-weight:700;cursor:pointer;padding:4px 14px;border-radius:3px;">Jetzt aktualisieren</button>
   <button onclick="document.getElementById('sw-update-banner').style.display='none'" style="background:transparent;border:1px solid rgba(200,230,160,0.4);color:#c8e6a0;font-family:monospace;font-size:11px;cursor:pointer;padding:4px 10px;border-radius:3px;">Später</button>
 </div>
-<script src="handbuch2.js?v=1ce163dcb9"></script>
+<script src="handbuch2.js?v=5ac3cd43aa"></script>
 </body></html
   >
