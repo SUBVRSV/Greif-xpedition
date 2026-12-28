@@ -1,7 +1,7 @@
 // GREIF XPEDITION Krisenhandbuch - Service Worker
-const CACHE = 'greif-V45.53';
+const CACHE = 'greif-V45.54';
 // Zum Handbuch gehörende Dateien mit Prüfsumme. Die Zeile schreibt schlank.py, nicht von Hand ändern.
-const DATEIEN = ["stil.css?v=3bbf338072", "handbuch.js?v=25548d7793", "handbuch2.js?v=5ac3cd43aa", "logo.webp?v=c876766db1", "icon.png?v=5f32ea5a1f", "manifest.json?v=851d827044"];
+const DATEIEN = ["stil.css?v=8021c27832", "handbuch.js?v=b3337e6aa5", "handbuch2.js?v=fd21bf4ca6", "logo.webp?v=c876766db1", "icon.png?v=5f32ea5a1f", "manifest.json?v=851d827044"];
 
 // Funktioniert auf der eigenen Domain und in einem Unterordner
 const BASE = self.location.pathname.replace(/sw\.js$/, '');

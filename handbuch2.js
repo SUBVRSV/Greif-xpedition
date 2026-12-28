@@ -9,7 +9,11 @@ updateOnlineStatus();
 (function() {
   var NOTE = 'Grobe Preisklassen, Stand September 2026.';
   document.querySelectorAll('.table-wrap').forEach(function(tw) {
-    if (tw.textContent.indexOf('EUR') < 0) return;
+    // Nur bei Produktpreisen: Preisspalte oder mehrere Zeilen mit ungefährem Preis. Bargeld- und Rechtstabellen bleiben ohne Hinweis.
+    if (tw.closest('#finanzen-dokumente, #finanzkrise, #versicherungen-krise, #recht-krisenfall, #mietrecht-krise, #arbeit-krise, #changelog, #quellen')) return;
+    var kopf = Array.prototype.some.call(tw.querySelectorAll('th'), function(h) { return /preis|kosten/i.test(h.textContent); });
+    var zeilen = Array.prototype.filter.call(tw.querySelectorAll('tbody tr'), function(r) { return /(etwa|ca\.|ab|unter|~)\s*[\d.,]+(\s*(-|–|bis)\s*[\d.,]+)?\s*EUR/.test(r.textContent); }).length;
+    if (tw.textContent.indexOf('EUR') < 0 || !(kopf || zeilen > 1)) return;
     if (tw.querySelector('.price-note')) return;
     var note = document.createElement('p');
     note.className = 'price-note';
@@ -22,15 +26,31 @@ updateOnlineStatus();
 var _kpgAnswers = {};
 
 // ── FAMILIENNOTFALLPLAN: Persistenz & Aktionen ──
+// Bis V45.53 gab es dieselben Angaben in zwei Feldern. Alte Einträge ziehen in das verbliebene Feld um, Abweichendes wird angehängt.
+var _FNP_ALT = { 'treff-a-ort': 'tab-a-ort', 'treff-a-gps': 'tab-a-gps', 'treff-b-ort': 'tab-b-ort', 'treff-b-gps': 'tab-b-gps', 'kontakt-name': 'tab-c-ort', 'kontakt-tel': 'tab-c-tel', 'koord-name': 'rolle-koord', 'koord-backup': 'rolle-stellv' };
+function _fnpDaten() {
+  var d = {};
+  try { d = JSON.parse(localStorage.getItem('greif_fnp') || '{}') || {}; } catch(e) {}
+  var um = false;
+  Object.keys(_FNP_ALT).forEach(function(alt) {
+    if (!(alt in d)) return;
+    var neu = _FNP_ALT[alt], a = (d[alt] || '').trim(), n = (d[neu] || '').trim();
+    if (a && n.indexOf(a) === -1) d[neu] = !n || a.indexOf(n) !== -1 ? a : n + ' / ' + a;
+    delete d[alt]; um = true;
+  });
+  if (um) try { localStorage.setItem('greif_fnp', JSON.stringify(d)); } catch(e) {}
+  return d;
+}
+window.fnpFuellen = function() {
+  var d = _fnpDaten();
+  document.querySelectorAll('.fnp-fld').forEach(function(inp) { inp.value = d[inp.getAttribute('data-fnp')] || ''; });
+};
 (function() {
   function fnpInit() {
     var inputs = document.querySelectorAll('.fnp-fld');
     if (!inputs.length) return;
-    var data = {};
-    try { data = JSON.parse(localStorage.getItem('greif_fnp') || '{}'); } catch(e) {}
+    fnpFuellen();
     inputs.forEach(function(inp) {
-      var key = inp.getAttribute('data-fnp');
-      if (data[key]) inp.value = data[key];
       inp.addEventListener('input', function() {
         try {
           var d = JSON.parse(localStorage.getItem('greif_fnp') || '{}');
@@ -42,7 +62,7 @@ var _kpgAnswers = {};
             st.classList.add('saved');
             clearTimeout(st._t);
             st._t = setTimeout(function() {
-              st.textContent = 'Eingaben werden automatisch gespeichert';
+              st.textContent = 'Eingaben werden in diesem Browser gespeichert';
               st.classList.remove('saved');
             }, 1600);
           }
@@ -96,33 +116,7 @@ window.fnpPrint = function() {
 };
 
 function _fnpBuildText() {
-  var labels = {
-    'tab-a-ort': 'Treffpunkt A -- Nah (Ort)',
-    'tab-a-gps': 'Treffpunkt A -- Nah (GPS)',
-    'tab-b-ort': 'Treffpunkt B -- Weit (Ort)',
-    'tab-b-gps': 'Treffpunkt B -- Weit (GPS)',
-    'tab-c-ort': 'Treffpunkt C -- Notfall (Ort)',
-    'tab-c-tel': 'Treffpunkt C -- Notfall (Tel)',
-    'rolle-koord': 'Rolle: Koordinator',
-    'rolle-stellv': 'Rolle: Stellvertreter',
-    'rolle-logistik': 'Rolle: Logistik',
-    'rolle-komm': 'Rolle: Kommunikation',
-    'rolle-care': 'Rolle: Care (Kinder/Ältere)',
-    'treff-a-ort': 'Treffpunkt A (Notfallkarte, Ort)',
-    'treff-a-gps': 'Treffpunkt A (Notfallkarte, GPS)',
-    'treff-b-ort': 'Treffpunkt B (Notfallkarte, Ort)',
-    'treff-b-gps': 'Treffpunkt B (Notfallkarte, GPS)',
-    'kontakt-name': 'Kontaktperson außerhalb (Name)',
-    'kontakt-tel': 'Kontaktperson außerhalb (Tel)',
-    'codewort': 'Codewort',
-    'pmr-kanal': 'PMR-Kanal',
-    'pmr-ctcss': 'PMR-CTCSS',
-    'koord-name': 'Koordinator',
-    'koord-backup': 'Backup-Koordinator',
-    'abhol': 'Abholberechtigung Schule/Kita'
-  };
-  var data = {};
-  try { data = JSON.parse(localStorage.getItem('greif_fnp') || '{}'); } catch(e) {}
+  var data = _fnpDaten();
   var lines = [
     'FAMILIENNOTFALLPLAN',
     '===================',
@@ -142,18 +136,10 @@ function _fnpBuildText() {
     'Care:            ' + (data['rolle-care'] || '(leer)'),
     '',
     '-- KOMMUNIKATION --',
-    'Kontaktperson außerhalb: ' + (data['kontakt-name'] || '(leer)') + (data['kontakt-tel'] ? '  Tel: ' + data['kontakt-tel'] : ''),
     'Codewort:                ' + (data['codewort'] || '(leer)'),
     'PMR-Kanal:               ' + (data['pmr-kanal'] || '(leer)') + (data['pmr-ctcss'] ? '  CTCSS: ' + data['pmr-ctcss'] : ''),
     '',
-    '-- KOORDINATION --',
-    'Koordinator (Notfallkarte): ' + (data['koord-name'] || '(leer)'),
-    'Backup:                     ' + (data['koord-backup'] || '(leer)'),
     'Abholberechtigung Schule/Kita: ' + (data['abhol'] || '(leer)'),
-    '',
-    '-- TREFFPUNKTE (zum Mitnehmen) --',
-    'A: ' + (data['treff-a-ort'] || '(leer)') + (data['treff-a-gps'] ? '   GPS: ' + data['treff-a-gps'] : ''),
-    'B: ' + (data['treff-b-ort'] || '(leer)') + (data['treff-b-gps'] ? '   GPS: ' + data['treff-b-gps'] : ''),
     '',
     '----',
     'Plan regelmäßig (mind. 1x/Jahr) überprüfen und mit allen besprechen.'
@@ -180,7 +166,7 @@ window.fnpDownload = function() {
     st.classList.add('saved');
     clearTimeout(st._t);
     st._t = setTimeout(function() {
-      st.textContent = 'Eingaben werden automatisch gespeichert';
+      st.textContent = 'Eingaben werden in diesem Browser gespeichert';
       st.classList.remove('saved');
     }, 3000);
   }
@@ -195,7 +181,7 @@ window.fnpExport = function() {
       st.classList.add('saved');
       clearTimeout(st._t);
       st._t = setTimeout(function() {
-        st.textContent = 'Eingaben werden automatisch gespeichert';
+        st.textContent = 'Eingaben werden in diesem Browser gespeichert';
         st.classList.remove('saved');
       }, 3000);
     }
@@ -242,18 +228,55 @@ var NEW_CHAPTERS = [
 ];
 // Geänderte Kapitel (inhaltlich aktualisiert, nicht neu): Marker AKT in Seitenleiste und Kapitelkopf
 var UPDATED_CHAPTERS = [
-  { id: 'offline-bibliothek', since: '2026-12-28', ver: 'V45.52' },
-  { id: 'anbau-konservierung', since: '2026-12-22', ver: 'V45.42' },
+  { id: 'chest-pack', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'tools-hacks', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'fluessigkeiten-bob', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'nahrung-konzept', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'einkaufsliste', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'feldkueche', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'haushalts-ressourcen', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'kommunikation-krise', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'energie-strom', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'technik-field', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'finanzen-dokumente', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'soziales-netzwerk', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'mobilitaet-krise', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'shelter-evakuierung', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'urban-wohnen', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'urban-mietwohnung', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'wohnung-absichern', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'sicherheit-lager', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'tiere-fruehwarnung', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'anbau-konservierung', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'heizung-waerme', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'saisonale-anpassung', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'naturgefahren', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'blackout-stufenplan', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'blackout-matrix', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'epidemiologie-krise', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'familiennotfallplan', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'alleinstehende-krise', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'gasausfall-szenario', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'solarsturm-szenario', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'haustier-krise', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'sanitaer-notfall', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'krisenkueche', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'schlaf-krise', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'offline-bibliothek', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'reparieren-krise', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'mietrecht-krise', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'warnmeldungen', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'gefahrenerkennung', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'infrastruktur-karte', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'staat-planung', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'typische-fehler', since: '2026-12-28', ver: 'V45.54' },
   { id: 'medizin-erstehilfe', since: '2026-12-22', ver: 'V45.40' },
   { id: 'medizin-ohne-arzt', since: '2026-12-22', ver: 'V45.40' },
-  { id: 'wohnung-absichern', since: '2026-12-22', ver: 'V45.40' },
   { id: 'abc-schutz', since: '2026-12-22', ver: 'V45.40' },
   { id: 'wasservorrat', since: '2026-12-22', ver: 'V45.40' },
   { id: 'navigation-krise', since: '2026-12-22', ver: 'V45.40' },
   { id: 'signalisierung', since: '2026-12-22', ver: 'V45.40' },
   { id: 'extremwetter-unterwegs', since: '2026-12-22', ver: 'V45.40' },
-  { id: 'sanitaer-notfall', since: '2026-12-22', ver: 'V45.40' },
-  { id: 'heizung-waerme', since: '2026-12-22', ver: 'V45.40' },
   { id: 'fahrzeug-krise', since: '2026-12-22', ver: 'V45.40' },
   { id: 'ausruestungspflege', since: '2026-12-22', ver: 'V45.40' },
   { id: 'freie-waffen', since: '2026-12-22', ver: 'V45.34' },
@@ -267,17 +290,11 @@ var UPDATED_CHAPTERS = [
   { id: 'selbstverteidigung', since: '2026-12-22', ver: 'V45.34' },
   { id: 'ernaehrungs-biochemie', since: '2026-12-20', ver: 'V45.28' },
   { id: 'krieg-unruhen', since: '2026-12-19', ver: 'V45.22' },
-  { id: 'sicherheit-lager', since: '2026-12-19', ver: 'V45.22' },
-  { id: 'familiennotfallplan', since: '2026-12-19', ver: 'V45.22' },
   { id: 'szenarien', since: '2026-12-22', ver: 'V45.32' },
-  { id: 'urban-mietwohnung', since: '2026-12-19', ver: 'V45.22' },
-  { id: 'mietrecht-krise', since: '2026-12-18', ver: 'V45.21' },
   { id: 'unruhen-ausschreitungen', since: '2026-12-18', ver: 'V45.21' },
   { id: 'versicherungen-krise', since: '2026-12-18', ver: 'V45.21' },
   { id: 'arbeit-krise', since: '2026-12-18', ver: 'V45.21' },
-  { id: 'alleinstehende-krise', since: '2026-12-18', ver: 'V45.21' },
   { id: 'digitale-vorbereitung', since: '2026-11-24', ver: 'V45.15' },
-  { id: 'finanzen-dokumente', since: '2026-11-24', ver: 'V45.15' },
   { id: 'hitzewelle',         since: '2026-11-24', ver: 'V45.15' },
   { id: 'kleidung-ausruestung', since: '2026-11-24', ver: 'V45.14' },
   { id: 'brand-notfall',      since: '2026-11-24', ver: 'V45.14' },
@@ -296,6 +313,9 @@ var NEW_DAYS = 45;
       var nl = document.querySelector('.nav-link[data-id="' + n.id + '"]');
       if (nl) { nl.classList.add('is-upd'); nl.title = 'Aktualisiert in ' + n.ver; }
       var h2 = document.querySelector('#' + n.id + ' .section-banner h2');
+      // Stand im Kapitelkopf mitziehen, damit neben „Aktualisiert“ kein älterer Monat steht
+      var km = document.querySelector('#' + n.id + ' .kap-meta');
+      if (km) km.textContent = km.textContent.replace(/Stand .*$/, 'Stand ' + new Date(t).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' }));
       if (h2 && !h2.querySelector('.new-badge')) h2.insertAdjacentHTML('beforeend', ' <span class="new-badge upd" title="Aktualisiert in ' + n.ver + '">Aktualisiert</span>');
     });
   } catch (e) {}
@@ -567,11 +587,13 @@ function _mbarSetTitle(id) {
     var id=decodeURIComponent(a.getAttribute('href').slice(1)); if(!id) return;
     var el=document.getElementById(id); if(!el) return;
     e.preventDefault();
+    if(typeof _sprungMerken==='function') _sprungMerken(id);
     var off=(window.innerWidth<=1024?60:32), top=el.getBoundingClientRect().top+window.scrollY-off;
     var far=Math.abs(top-window.scrollY)>window.innerHeight*3;
     try{openLand(el);}catch(x){}
     window.scrollTo({top:top,behavior:far?'instant':'smooth'});
     if(typeof _navFixTarget==='function') _navFixTarget(el,off);
+    if(typeof _titelZeigen==='function') _titelZeigen(id);
   });
   window._openLand=openLand;
   var _printOpened=[];

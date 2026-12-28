@@ -3138,3 +3138,17 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 :root body .dl:hover{background:var(--border)}}
 @media screen and (max-width:1024px){:root body .dl{min-height:40px}}
 @media print { #bereit-knopf, #bereit-meldung, [id^="icl-"] { display: none !important; } }
+
+/* V45.54: Suchfeld bleibt mit dem Bereitschaftsgrad oben in der Navigation */
+:root body #read-progress-wrap #nav-search-wrap{padding:12px 0 0;border:0}
+/* V45.54: Familienplan. Felder untereinander, am Handy jede Zeile als Block */
+.fnp-tab .fnp-fld{display:block;width:100%;min-width:0;box-sizing:border-box;margin:2px 0 8px}
+@media (max-width:700px){
+  .fnp-tab::after{display:none!important}
+  .fnp-tab table,.fnp-tab tbody,.fnp-tab tr,.fnp-tab td{display:block;width:auto;min-width:0}
+  .fnp-tab thead{display:none}
+  .fnp-tab tr{padding:10px 0;border-bottom:1px solid var(--border)}
+  .fnp-tab td{border:0!important;padding:3px 12px!important}
+  .fnp-tab td:first-child{font-weight:700}
+  .fnp-fld{font-size:16px!important}
+}

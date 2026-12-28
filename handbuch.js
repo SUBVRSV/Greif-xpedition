@@ -70,8 +70,15 @@ function doPrint() {
 function toggleInhalt(id) {
   const group = document.getElementById(id);
   if (!group) return;
-  group.classList.toggle('open');
+  const offen = group.classList.toggle('open');
+  const kopf = group.querySelector('.inhalt-group-header');
+  if (kopf) kopf.setAttribute('aria-expanded', String(offen));
 }
+document.querySelectorAll('.inhalt-group-header').forEach(h => {
+  h.tabIndex = 0; h.setAttribute('role', 'button');
+  h.setAttribute('aria-expanded', String(h.parentElement.classList.contains('open')));
+  h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.click(); } });
+});
 
 // Nur eine Gruppe offen halten: die des aktuellen Kapitels (null = alle zu)
 function _navOnlyGroup(groupId) {
@@ -301,9 +308,9 @@ function _updateActiveNav() {
 
 // Ausweichsuche (übernommen aus dem früheren Krisenberater): Fragen auf das stärkste Stichwort
 // zurückführen und Alltagswörter über Synonyme auf Handbuchbegriffe abbilden.
-var _navSearchDepth = 0;
-var _SEARCH_STOP = new Set("der die das den dem des ein eine einer eines einem einen und oder aber auch als am an auf aus bei bin bis bist da damit dann für hab habe haben hat hatte hier ich ihr im in ist ja kann kein keine man mit nach nicht noch nun nur ob oder sein sind so um uns unter vom von vor war was wenn wer wie wird wir wo zu zum zur über wegen muss soll sollte könnte welche welcher mich mir mein meine".split(" "));
+var _SEARCH_STOP = new Set("der die das den dem des ein eine einer eines einem einen und oder aber auch als am an auf aus bei bin bis bist da damit dann für hab habe haben hat hatte hier ich ihr im in ist ja kann kein keine man mit nach nicht noch nun nur ob oder sein sind so um uns unter vom von vor war was wenn wer wie wird wir wo zu zum zur über wegen muss soll sollte könnte welche welcher mich mir mein meine viel viele vielen brauche braucht brauchen brauch mache machen macht tun tue gibt geht gehen lange genug wann eigentlich etwas alles sich mehr sollen werden wird worden sind sei wieviel wirklich denn mal bitte diese dieser dieses jetzt".split(" "));
 var _SEARCH_SYN = {
+  klo:["toilette","sanitär"],wc:["toilette","sanitär"],toilette:["sanitär","hygiene"],toilettenpapier:["hygiene","sanitär"],klopapier:["hygiene","sanitär"],duschen:["hygiene","sanitär"],waschen:["hygiene"],handy:["mobilfunk","kommunikation","powerbank"],telefon:["kommunikation","mobilfunk"],internet:["kommunikation","offline"],radio:["kurbelradio","kommunikation"],licht:["taschenlampe","kerzen"],lampe:["taschenlampe","stirnlampe"],auto:["fahrzeug","tanken"],benzin:["tanken","treibstoff"],kochen:["kocher","feldküche"],frieren:["heizung","wärme"],kalt:["heizung","wärme"],gas:["gasausfall","gasaustritt"],oma:["senioren"],opa:["senioren"],rentner:["senioren"],pillen:["medikamente"],tabletten:["medikamente"],bluten:["blutung"],blutet:["blutung"],
   vollmacht:["vorsorgevollmacht","patientenverfügung","betreuung"],patientenverfügung:["vorsorgevollmacht","vollmacht"],notar:["vorsorgevollmacht","vollmacht"],betrug:["phishing","betrug","enkeltrick"],hitzschlag:["hitzewelle","hitze"],
   hochwasser:["naturgefahren","flut","überschwemmung","starkregen"],flut:["naturgefahren","hochwasser","überschwemmung"],
   stromausfall:["blackout","strom","energie"],blackout:["stromausfall","strom","energie"],
@@ -314,22 +321,128 @@ var _SEARCH_SYN = {
   geld:["finanzen","bargeld"],kind:["kinder","familie"],baby:["kinder","familie"],
   hund:["haustier","tiere"],katze:["haustier","tiere"],flucht:["evakuierung","shelter"],krawall:["unruhen","ausschreitungen"],krawalle:["unruhen","ausschreitungen"],krawallen:["unruhen","ausschreitungen"],ausschreitung:["unruhen","ausschreitungen"],unruhe:["unruhen","ausschreitungen"],proteste:["unruhen","ausschreitungen"],protesten:["unruhen","ausschreitungen"],demonstrationen:["unruhen","ausschreitungen"],randalierer:["unruhen","ausschreitungen"],aufstand:["unruhen","ausschreitungen"],randale:["unruhen","ausschreitungen"],ausschreitungen:["unruhen"],protest:["unruhen","ausschreitungen"],demonstration:["unruhen","ausschreitungen"],demo:["unruhen","ausschreitungen"],pfefferspray:["unruhen","reizgas"],tränengas:["unruhen","reizgas"],gedränge:["unruhen","menge"],massenpanik:["unruhen","menge"],luftgewehr:["druckluftwaffen","pcp"],luftdruckwaffe:["druckluftwaffen","pcp"],luftdruckwaffen:["druckluftwaffen","pcp"],druckluft:["druckluftwaffen","pcp"],pcp:["druckluftwaffen"],airgun:["druckluftwaffen","pcp"],diabolo:["druckluftwaffen","geschosse"],diabolos:["druckluftwaffen","geschosse"],joule:["druckluftwaffen","pcp"],luftpistole:["druckluftwaffen","pcp"],notfallrucksack:["standard","rucksack"],notgepäck:["standard","rucksack"],kaufliste:["standard","rucksack"],packliste:["standard","rucksack"],equipment:["standard","rucksack","ausrüstung"],anfänger:["standard","rucksack"],einsteiger:["standard","rucksack"],gehalt:["arbeitsrecht","betriebsrisiko","lohn"],lohn:["arbeitsrecht","betriebsrisiko"],arbeit:["arbeitsrecht","wegerisiko"],arbeitgeber:["arbeitsrecht","betriebsrisiko"],chef:["arbeitsrecht","arbeitgeber"],job:["arbeitsrecht","wegerisiko"],betrieb:["arbeitsrecht","betriebsrisiko"],übe:["probelauf","üben"],üben:["probelauf"],übung:["probelauf","üben"],testen:["probelauf","üben"],heimbeatmung:["medizintechnik","stromabhängige"],beatmung:["medizintechnik","heimbeatmung"],beatmungsgerät:["medizintechnik","heimbeatmung"],dialyse:["medizintechnik","stromabhängige"],sauerstoffkonzentrator:["medizintechnik","stromabhängige"],sauerstoffgerät:["medizintechnik","stromabhängige"],versicherung:["versicherungen","elementarschutz"],elementarschadenversicherung:["versicherungen","elementarschutz"],hausratversicherung:["versicherungen","elementarschutz"],waldbrände:["waldbrand"],sturzflut:["starkregen","waldbrand"],evakuieren:["evakuierung","shelter","flucht"]
 };
-var _searchTextCache = null;
-function _searchFallback(raw) {
-  try {
-    if (!_searchTextCache) {
-      var t = '';
-      document.querySelectorAll('section[id]').forEach(function (sec) { if (sec.id !== 'cover' && sec.id !== 'inhalt') t += ' ' + sec.textContent; });
-      _searchTextCache = t.toLowerCase();
+// ── SUCHE: alle Wörter zählen gemeinsam, Wortanfänge zuerst, kleine Tippfehler werden verziehen ──
+var _suchIndex = null, _suchWoerter = null;
+function _suchBauen() {
+  if (_suchIndex) return _suchIndex;
+  _suchIndex = [];
+  document.querySelectorAll('section[id]').forEach(function (sec) {
+    if (sec.id === 'cover' || sec.id === 'inhalt') return;
+    var h = sec.querySelector('.section-banner-title') || sec.querySelector('h2') || sec.querySelector('h3');
+    var title = h ? _titelText(h) : sec.id;
+    var nl = document.querySelector('#sidebar .nav-link[data-id="' + sec.id + '"]');
+    var label = nl ? nl.textContent.trim() : title, text = '', kopf = '';
+    sec.querySelectorAll('.body-text, .bullet-item, .eh-sofort li, .eh-sofort h4, td, th, .info-box, .tip-box, .warn-box, .warning-box, .subsection').forEach(function (el) {
+      if (el.closest('.no-search')) return; // Änderungsprotokoll nicht durchsuchen
+      text += ' ' + el.textContent;
+      if (el.classList.contains('subsection')) kopf += ' ' + el.textContent;
+    });
+    text = text.replace(/\s+/g, ' ');
+    _suchIndex.push({ id: sec.id, label: label, text: text, klein: text.toLowerCase(), kopf: kopf.toLowerCase(), titel: (title + ' ' + label + ' ' + sec.id.replace(/-/g, ' ')).toLowerCase() });
+  });
+  return _suchIndex;
+}
+// Zählt Fundstellen: [am Wortanfang, irgendwo im Wort]
+function _suchZahl(t, w) {
+  var a = 0, n = 0, p = t.indexOf(w);
+  while (p !== -1 && n < 60) { n++; if (p === 0 || !/[a-zäöüß0-9]/.test(t[p - 1])) a++; p = t.indexOf(w, p + w.length); }
+  return [a, n];
+}
+// Abstand zweier Wörter in Tippfehlern (vertauschte Nachbarn zählen als einer)
+function _tippAbstand(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return 9;
+  var v2 = [], v1 = [], v = [], i, j;
+  for (j = 0; j <= b.length; j++) v1[j] = j;
+  for (i = 1; i <= a.length; i++) {
+    v = [i]; var min = i;
+    for (j = 1; j <= b.length; j++) {
+      var g = a[i - 1] === b[j - 1] ? 0 : 1;
+      v[j] = Math.min(v1[j] + 1, v[j - 1] + 1, v1[j - 1] + g);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v[j] = Math.min(v[j], v2[j - 2] + 1);
+      if (v[j] < min) min = v[j];
     }
-    var words = raw.toLowerCase().split(/[^a-zäöüß0-9]+/).filter(function (w) { return w.length >= 3 && !_SEARCH_STOP.has(w); });
-    var cands = [];
-    words.forEach(function (w) { if (_SEARCH_SYN[w]) cands = cands.concat(_SEARCH_SYN[w]); });
-    cands = cands.concat(words.slice().sort(function (x, y) { return y.length - x.length; }));
-    words.forEach(function (w) { if (w.length > 5 && /(en|er|e|n|s)$/.test(w)) cands.push(w.replace(/(en|er|e|n|s)$/, '')); });
-    for (var i = 0; i < cands.length; i++) if (cands[i].length >= 3 && _searchTextCache.indexOf(cands[i]) !== -1) return cands[i];
-  } catch (e) {}
-  return '';
+    if (min > max) return 9;
+    v2 = v1; v1 = v;
+  }
+  return v1[b.length];
+}
+function _suchKorrektur(w) {
+  if (w.length < 4) return '';
+  if (!_suchWoerter) {
+    _suchWoerter = new Map();
+    _suchBauen().forEach(function (s) { (s.titel + ' ' + s.klein).split(/[^a-zäöüß]+/).forEach(function (x) { if (x.length > 3) _suchWoerter.set(x, (_suchWoerter.get(x) || 0) + 1); }); });
+    Object.keys(_SEARCH_SYN).forEach(function (x) { if (!_suchWoerter.has(x)) _suchWoerter.set(x, 1); });
+  }
+  var max = w.length > 7 ? 2 : 1, best = '', bw = 0;
+  _suchWoerter.forEach(function (n, x) {
+    var d = _tippAbstand(w, x, max); if (d > max) return;
+    var g = (3 - d) * 1000 + Math.min(n, 900) + (x[0] === w[0] ? 500 : 0);
+    if (g > bw) { bw = g; best = x; }
+  });
+  return best;
+}
+function _suchFormen(w) {
+  var f = [[w, 1]];
+  if (w.length > 5 && /(en|er|e|n|s)$/.test(w)) f.push([w.replace(/(en|er|e|n|s)$/, ''), 0.8]);
+  (_SEARCH_SYN[w] || []).forEach(function (x, i) { f.push([x, Math.max(0.6, 0.95 - i * 0.15)]); });
+  return f;
+}
+function _suche(raw) {
+  var q = raw.toLowerCase().replace(/\s+/g, ' ').trim(), idx = _suchBauen();
+  var alle = q.split(/[^a-zäöüß0-9]+/).filter(Boolean);
+  var woerter = alle.filter(function (w) { return w.length > 1 && !_SEARCH_STOP.has(w); });
+  if (!woerter.length) woerter = alle.slice(0, 3);
+  woerter = woerter.filter(function (w, i) { return woerter.indexOf(w) === i; }).slice(0, 8);
+  var korrigiert = false;
+  woerter = woerter.map(function (w) {
+    if (_SEARCH_SYN[w] || idx.some(function (s) { return s.klein.indexOf(w) !== -1 || s.titel.indexOf(w) !== -1; })) return w;
+    var k = _suchKorrektur(w); if (k) korrigiert = true;
+    return k || w;
+  });
+  var formen = woerter.map(_suchFormen), treffer = [];
+  idx.forEach(function (s) {
+    var punkte = 0, passt = 0, imTitel = false, marken = [], n = 0;
+    formen.forEach(function (fs) {
+      var best = 0, marke = '', zahl = 0;
+      fs.forEach(function (f) {
+        var w = f[0], p = 0, t = _suchZahl(s.titel, w);
+        if (t[0]) p = 100; else if (t[1]) p = w.length > 2 ? 60 : 0;
+        if (p) imTitel = true;
+        if (w.length > 2) {
+          var k = _suchZahl(s.kopf, w), x = _suchZahl(s.klein, w);
+          if (k[0]) p += 25;
+          p += x[0] ? 10 + Math.min(x[0], 25) : x[1] ? 3 : 0;
+          if (x[1] && (!marke || p * f[1] > best)) { marke = w; zahl = x[0] || x[1]; }
+        }
+        if (p * f[1] > best) best = p * f[1];
+      });
+      if (best) { passt++; punkte += best; n += zahl; if (marke) marken.push(marke); }
+    });
+    if (!passt) return;
+    if (alle.length > 1 && s.klein.indexOf(q) !== -1) punkte += 60;
+    if (alle.length > 1 && s.titel.indexOf(q) !== -1) punkte += 150;
+    if (alle.length > 1 && s.label.toLowerCase().indexOf(q) !== -1) punkte += 80;
+    treffer.push({ id: s.id, label: s.label, s: s, count: n, marken: marken, titel: imTitel, score: punkte + 80 * (passt - 1) });
+  });
+  treffer.sort(function (a, b) { return b.score - a.score; });
+  return { woerter: woerter, korrigiert: korrigiert, treffer: treffer };
+}
+// Textstelle, an der die meisten gesuchten Wörter beisammen stehen
+function _suchStelle(s, marken) {
+  var best = -1, bw = 0;
+  marken.forEach(function (m) {
+    var p = s.klein.indexOf(m), n = 0;
+    while (p !== -1 && n++ < 60) {
+      var um = s.klein.substring(Math.max(0, p - 60), p + 90), w = 0;
+      marken.forEach(function (x) { if (um.indexOf(x) !== -1) w += 10; });
+      if (p === 0 || !/[a-zäöüß0-9]/.test(s.klein[p - 1])) w += 3;
+      if (w > bw) { bw = w; best = p; }
+      p = s.klein.indexOf(m, p + m.length);
+    }
+  });
+  if (best < 0) return '';
+  var a = Math.max(0, best - 25), z = Math.min(s.text.length, best + 85);
+  return (a > 0 ? '...' : '') + s.text.substring(a, z).trim() + '...';
 }
 
 function navSearch(val) {
@@ -338,160 +451,45 @@ function navSearch(val) {
   if (!res) return;
   var raw = (val !== undefined ? val : (inputEl ? inputEl.value : '')).trim();
   if (!raw) { res.innerHTML = ''; res.classList.remove('active'); return; }
-  var q = raw.toLowerCase();
-  var esc = raw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  var hilite = new RegExp('(' + esc + ')', 'gi');
-
-  var titleHits = [];
-  var contentHits = [];
-
-  document.querySelectorAll('section[id]').forEach(function(sec) {
-    var id = sec.id;
-    if (id === 'cover' || id === 'inhalt') return;
-    var h = sec.querySelector('.section-banner-title') || sec.querySelector('h2') || sec.querySelector('h3');
-    var title = h ? _titelText(h) : id;
-    var navLink = document.querySelector('.nav-link[data-id="' + id + '"]');
-    var navText = navLink ? navLink.textContent.trim() : title;
-    var titleLower = title.toLowerCase();
-    var navLower = navText.toLowerCase();
-    var idLower = id.replace(/-/g, ' ');
-
-    var isTitleHit = titleLower.includes(q) || navLower.includes(q) || idLower.includes(q);
-    if (isTitleHit) {
-      var score = navLower.startsWith(q) || titleLower.startsWith(q) ? 100 : navLower.includes(q) ? 80 : titleLower.includes(q) ? 75 : 60;
-      titleHits.push({id:id, label:navText, score:score});
-      return;
-    }
-    if (q.length < 3) return;
-
-    var cleanText = '';
-    sec.querySelectorAll('.body-text, .bullet-item, .eh-sofort li, .eh-sofort h4, td, th, .info-box, .tip-box, .warn-box, .warning-box, .subsection').forEach(function(el) {
-      if (el.closest('.no-search')) return; // V45.21: Änderungsprotokoll nicht durchsuchen
-      cleanText += ' ' + el.textContent;
-    });
-    var cleanLower = cleanText.toLowerCase();
-    if (!cleanLower.includes(q)) return;
-
-    var count = 0, pos = 0;
-    while ((pos = cleanLower.indexOf(q, pos)) !== -1) { count++; pos++; }
-    var mp = cleanLower.indexOf(q);
-    var s0 = Math.max(0, mp - 20), s1 = Math.min(cleanText.length, mp + q.length + 55);
-    var snippet = (s0 > 0 ? '...' : '') + cleanText.substring(s0, s1).trim() + '...';
-    contentHits.push({id:id, label:navText, count:count, snippet:snippet});
-  });
-
-  titleHits.sort(function(a,b) { return b.score - a.score; });
-  contentHits.sort(function(a,b) { return b.count - a.count; });
-
-  if (!titleHits.length && !contentHits.length) {
-    var alt = _searchFallback(raw);
-    if (alt && alt !== q && !_navSearchDepth) {
-      _navSearchDepth = 1;
-      try { navSearch(alt); } finally { _navSearchDepth = 0; }
-      res.insertAdjacentHTML('afterbegin', '<div style="padding:8px 14px;color:var(--text2);font-size:12px;">Keine Treffer für „' + raw.replace(/[<>&"]/g, '') + '“. Ergebnisse für „' + alt + '“:</div>');
-      return;
-    }
+  var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var e = _suche(raw);
+  if (!e.treffer.length) {
     res.innerHTML = '<div style="padding:8px 14px;color:var(--text3);font-size:12px;">Keine Treffer im Handbuch. Besser klappt ein einzelnes Stichwort, etwa „Wasser“ oder „Stromausfall“.</div>';
     res.classList.add('active');
     return;
   }
-
-  function makeLink(r, showCount, snipHtml) {
-    return '<a class="search-result-item nav-search-hit" data-target="' + r.id + '"' + (showCount ? ' data-q="' + q.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"' : '') + ' href="#' + r.id + '">'
-      + '<span class="search-result-title">' + r.label.replace(hilite, '<mark style="background:rgba(200,146,10,0.4);color:var(--text);border-radius:2px;padding:0 2px;">$1</mark>')
-      + (showCount ? ' <span style="color:var(--text3);font-size:11px;">(' + r.count + 'x)</span>' : '')
-      + '</span>'
-      + (snipHtml ? '<span class="search-result-snippet">' + snipHtml + '</span>' : '')
-      + '</a>';
-  }
-
-
-  var html = '';
-  if (titleHits.length) {
-    html += '<div style="padding:6px 14px 3px;font-size:11px;letter-spacing:1px;color:var(--amber);font-weight:700;text-transform:uppercase;opacity:0.9;">▸ Kapitel</div>';
-    html += titleHits.slice(0,6).map(function(r) { return makeLink(r, false, ''); }).join('');
-  }
-  if (contentHits.length && q.length >= 3) {
-    html += '<div style="padding:6px 14px 3px;font-size:11px;letter-spacing:1px;color:var(--text2);font-weight:700;text-transform:uppercase;border-top:1px solid var(--border);margin-top:6px;opacity:0.8;">Auch erw\u00e4hnt in</div>';
-    html += contentHits.slice(0,4).map(function(r) {
-      var sh = r.snippet.replace(hilite, '<mark style="background:rgba(200,146,10,0.25);border-radius:2px;padding:0 1px;">$1</mark>');
-      return makeLink(r, true, sh);
+  function marke(t, w, staerke) {
+    if (!w.length) return esc(t);
+    var re = new RegExp('(' + w.map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
+    return t.split(re).map(function (x, i) {
+      return i % 2 ? '<mark style="background:rgba(200,146,10,' + staerke + ');color:inherit;border-radius:2px;padding:0 1px;">' + esc(x) + '</mark>' : esc(x);
     }).join('');
   }
-
+  function zeile(r, mitText) {
+    var w = r.marken.length ? r.marken : e.woerter;
+    return '<a class="search-result-item nav-search-hit" data-target="' + r.id + '"' + (mitText ? ' data-q="' + esc(w.join('|')) + '"' : '') + ' href="#' + r.id + '">'
+      + '<span class="search-result-title">' + marke(r.label, w, 0.4)
+      + (mitText ? ' <span style="color:var(--text3);font-size:11px;">(' + r.count + 'x)</span>' : '') + '</span>'
+      + (mitText ? '<span class="search-result-snippet">' + marke(_suchStelle(r.s, r.marken), w, 0.25) + '</span>' : '') + '</a>';
+  }
+  var titel = e.treffer.filter(function (r) { return r.titel; }).slice(0, 6);
+  var text = e.treffer.filter(function (r) { return !r.titel && r.marken.length; }).slice(0, 4);
+  var html = e.korrigiert ? '<div style="padding:8px 14px;color:var(--text2);font-size:12px;">Ergebnisse für „' + esc(e.woerter.join(' ')) + '“:</div>' : '';
+  if (titel.length) html += '<div style="padding:6px 14px 3px;font-size:11px;letter-spacing:1px;color:var(--amber);font-weight:700;text-transform:uppercase;opacity:0.9;">▸ Kapitel</div>' + titel.map(function (r) { return zeile(r, false); }).join('');
+  if (text.length) html += '<div style="padding:6px 14px 3px;font-size:11px;letter-spacing:1px;color:var(--text2);font-weight:700;text-transform:uppercase;border-top:1px solid var(--border);margin-top:6px;opacity:0.8;">Auch erwähnt in</div>' + text.map(function (r) { return zeile(r, true); }).join('');
   res.innerHTML = html;
   res.classList.add('active');
+  var sb = document.getElementById('sidebar'); if (sb && document.activeElement === inputEl) sb.scrollTop = 0;
 
-  // Click-Handler auf Links
-  res.querySelectorAll('.nav-search-hit').forEach(function(a) {
-    a.addEventListener('click', function(e) {
-      e.preventDefault();
-      var target = this.dataset.target;
+  res.querySelectorAll('.nav-search-hit').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
       var sbx = document.getElementById('sidebar'); if (sbx && window.innerWidth <= 1024) sbx.classList.remove('open');
-      searchGo(target, this.dataset.q);
+      searchGo(this.dataset.target, this.dataset.q);
       res.classList.remove('active');
       if (inputEl) inputEl.value = '';
     });
   });
-}
-
-function buildSearchIndex(q) {
-  var results = [];
-  document.querySelectorAll('section[id]').forEach(function(sec) {
-    var id = sec.id;
-    if (id === 'cover' || id === 'inhalt') return;
-    var h = sec.querySelector('.section-banner-title') || sec.querySelector('h2') || sec.querySelector('h3');
-    var title = h ? _titelText(h) : id;
-    var titleLower = title.toLowerCase();
-    // Sidebar-Link-Text als zusätzliches Suchfeld
-    var navLink = document.querySelector('.nav-link[data-id="' + id + '"]');
-    var navText = navLink ? navLink.textContent.trim().toLowerCase() : '';
-    // Section-ID selbst auch durchsuchen
-    var idLower = id.replace(/-/g, ' ').toLowerCase();
-
-    // Sauberen Text aus Section extrahieren: Tabellen-Inhalt, Body-Text, Bullet-Items
-    // Navigations-Elemente, Buttons und Script-Inhalte ausschliessen
-    var cleanText = '';
-    sec.querySelectorAll('.body-text, .bullet-item, .eh-sofort li, .eh-sofort h4, td, th, .info-box, .tip-box, .warn-box, .warning-box, .subsection').forEach(function(el) {
-      if (el.closest('.no-search')) return;
-      cleanText += ' ' + el.textContent;
-    });
-    cleanText = cleanText.replace(/\s+/g, ' ').trim();
-    var cleanLower = cleanText.toLowerCase();
-
-    var score = 0;
-    if (titleLower.startsWith(q)) score = 100;
-    else if (titleLower.includes(q)) score = 80;
-    else if (navText.startsWith(q)) score = 95;
-    else if (navText.includes(q)) score = 75;
-    else if (idLower.startsWith(q)) score = 70;
-    else if (idLower.includes(q)) score = 60;
-    else if (cleanLower.includes(q)) score = 40;
-    if (score === 0) return;
-
-    // Vorkommen zaehlen
-    var count = 0;
-    var pos = 0;
-    while ((pos = cleanLower.indexOf(q, pos)) !== -1) { count++; pos++; }
-    score += Math.min(count * 2, 20);
-
-    // Snippet: beste Textstelle rund um ersten Treffer, grosszuegiger Kontext
-    var snippet = '';
-    var matchPos = cleanLower.indexOf(q);
-    if (matchPos > -1) {
-      var start = Math.max(0, matchPos - 55);
-      var end = Math.min(cleanText.length, matchPos + q.length + 100);
-      while (start > 0 && cleanText[start] !== ' ') start--;
-      while (end < cleanText.length && cleanText[end] !== ' ') end++;
-      snippet = (start > 0 ? '...' : '') + cleanText.substring(start, end).trim() + (end < cleanText.length ? '...' : '');
-    } else if (titleLower.includes(q)) {
-      snippet = '';
-    }
-
-    results.push({id:id, title:title, snippet:snippet, score:score, count:count});
-  });
-  results.sort(function(a, b) { return b.score - a.score; });
-  return results;
 }
 
 function openGroupForSection(sectionId) {
@@ -621,7 +619,7 @@ function _nfShow(on) {
 }
 function notfallAuf() {
   var p = document.getElementById('notfall-triage'); if (!p || !p.hidden) return;
-  _nfFocus = document.activeElement; _navFixCancel(); _nfStelle = window.scrollY; _nfShow(true);
+  _nfFocus = document.activeElement; _navFixCancel(); _nfStelle = window.scrollY; _stelleMerken(); _nfShow(true);
   try { history.pushState({ nf: 1 }, ''); } catch (e) {}
 }
 function notfallZu() {
@@ -631,10 +629,15 @@ function notfallZu() {
 function notfallGo(id) {
   _nfStelle = 0;
   _nfFocus = null; _nfShow(false);
-  try { if (history.state && history.state.nf) history.replaceState(null, ''); } catch (e) {}
-  navTo(id, document.querySelector('.nav-link[data-id="' + id + '"]'));
+  try { if (history.state && history.state.nf) history.replaceState({ sprung: 1 }, ''); } catch (e) {}
+  navTo(id, document.querySelector('.nav-link[data-id="' + id + '"]'), true);
 }
-window.addEventListener('popstate', function () { var p = document.getElementById('notfall-triage'); if (p && !p.hidden) _nfShow(false); _nfHalten(); });
+window.addEventListener('popstate', function () {
+  var p = document.getElementById('notfall-triage'), offen = p && !p.hidden;
+  if (offen) { _nfShow(false); _nfHalten(); return; }
+  _nfStelle = 0;
+  if (!_stelleZeigen(history.state) && location.hash && !(history.state && history.state.nf)) navigateToHash();
+});
 // Der Browser springt beim Zurückgehen sonst an den Anfang des Kapitels, das in der Adresse steht
 function _nfHalten() {
   if (!_nfStelle) return;
@@ -679,24 +682,37 @@ function searchGo(id, q) {
   _hits = Array.prototype.slice.call(sec.querySelectorAll('mark.search-hl'));
   if (!_hits.length) return;
   document.getElementById('hit-bar').hidden = false; document.body.classList.add('hits-open');
-  _hitPos = 0; _hitShow(0);
+  // Bei mehreren Wörtern an der Stelle anfangen, an der die meisten davon beisammen stehen
+  var start = 0, viel = 0;
+  _hits.forEach(function (m, i) {
+    var b = m.closest('tr, li, p, .bullet-item, .info-box, .tip-box, .warn-box, .warning-box, .subsection'), t = b ? b.textContent.toLowerCase() : '';
+    var n = q.split('|').filter(function (x) { return t.indexOf(x) !== -1; }).length;
+    if (n > viel) { viel = n; start = i; }
+  });
+  _hitPos = start; _hitShow(start);
 }
 // Suchbegriff-Highlight beim Springen in Kapitel
 var _lastSearchQuery = '';
 function _applySearchHighlight(el, query) {
   if (!query || !el) return;
-  var q = query.toLowerCase(), nodes = [];
+  var terme = query.toLowerCase().split('|').filter(Boolean), nodes = [];
+  // Früheste Fundstelle eines der Wörter, bei Gleichstand das längere
+  function naechste(t) {
+    var p = -1, l = 0;
+    terme.forEach(function (x) { var i = t.indexOf(x); if (i !== -1 && (p === -1 || i < p || (i === p && x.length > l))) { p = i; l = x.length; } });
+    return p === -1 ? null : [p, l];
+  }
   var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
   while (walker.nextNode()) {
     var p = walker.currentNode.parentElement;
-    if (walker.currentNode.nodeValue.toLowerCase().indexOf(q) === -1) continue;
+    if (!naechste(walker.currentNode.nodeValue.toLowerCase())) continue;
     if (!p || p.closest('svg, script, style, button, select, .no-search, .section-banner, .chapter-nav-box, .chapter-prev-next')) continue;
     nodes.push(walker.currentNode);
   }
   nodes.forEach(function (node) {
     var pos;
-    while ((pos = node.nodeValue.toLowerCase().indexOf(q)) !== -1) {
-      var hit = node.splitText(pos), rest = hit.splitText(q.length), m = document.createElement('mark');
+    while ((pos = naechste(node.nodeValue.toLowerCase()))) {
+      var hit = node.splitText(pos[0]), rest = hit.splitText(pos[1]), m = document.createElement('mark');
       m.className = 'search-hl'; hit.parentNode.replaceChild(m, hit); m.appendChild(hit); node = rest;
     }
   });
@@ -732,7 +748,9 @@ function _navFixTarget(el, offset) {
   setTimeout(fix, 80);
 }
 
-function navTo(id, link) {
+function navTo(id, link, ohneEintrag) {
+  if (!ohneEintrag) _sprungMerken(id);
+  if (_hits.length) _hitsZu();
   // Save last read -- resolve readable title even when no link element
   try {
     var t = link ? link.textContent.trim() : null;
@@ -761,6 +779,7 @@ function navTo(id, link) {
     _navFixTarget(el, offset);
   }
   _activeNavId = id;
+  _titelZeigen(id);
   adresseSetzen(id);
   document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
   if (link) {
@@ -772,8 +791,41 @@ function navTo(id, link) {
   }
 }
 
+// ── ZURÜCK-TASTE: jeder bewusste Sprung legt einen Eintrag an, Zurück führt an die verlassene Stelle ──
+// Gemerkt wird das Kapitel und der Abstand zu seinem Anfang, weil Kapitelhöhen erst beim Anzeigen feststehen.
+function _stelleMerken() {
+  const linie = window.innerWidth <= 1024 ? 130 : 110;
+  const sec = _allSections.filter(s => s.getClientRects().length).find(s => s.getBoundingClientRect().bottom > linie);
+  if (!sec) return;
+  try { history.replaceState(Object.assign({}, history.state, { sek: sec.id, ab: Math.round(-sec.getBoundingClientRect().top) }), ''); } catch(e) {}
+}
+function _sprungMerken(id) {
+  _stelleMerken();
+  const ziel = document.getElementById(id);
+  if (ziel && location.hash === '#' + id && Math.abs(ziel.getBoundingClientRect().top) < 150) return;
+  try { history.pushState({ sprung: 1 }, '', id === 'cover' ? location.pathname + location.search : '#' + id); } catch(e) {}
+}
+function _stelleZeigen(st) {
+  const sec = st && st.sek && document.getElementById(st.sek);
+  if (!sec) return false;
+  if (_hits.length) _hitsZu();
+  _adrFrei = true;
+  const hin = () => window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY + st.ab, behavior: 'instant' });
+  hin(); requestAnimationFrame(hin);
+  _navFixTarget(sec, -st.ab);
+  _activeNavId = null;
+  setTimeout(_updateActiveNav, 60);
+  return true;
+}
+// Sprungmarken innerhalb eines Kapitels, bevor ihr eigener Klick den Bildschirm bewegt
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a.chapter-nav-link[onclick*="scrollIntoView"]');
+  const m = a && a.getAttribute('onclick').match(/getElementById\('([^']+)'\)/);
+  if (m) _sprungMerken(m[1]);
+}, true);
+
 // ── ADRESSE IM BROWSER: zeigt immer das Kapitel, das gerade zu sehen ist ──
-// Ersetzt nur den Eintrag und legt keinen neuen an, damit „Zurück“ und die Notfall-Ansicht unverändert bleiben.
+// Beim Scrollen wird nur der Eintrag ersetzt. Neue Einträge legt allein _sprungMerken an.
 let _adrZeit = null, _adrFrei = !location.hash;
 function adresseSetzen(id) {
   _adrFrei = true;
@@ -791,11 +843,20 @@ function _adresseFolgen() {
   if (jetzt && sec.contains(jetzt)) return;
   adresseSetzen(sec.id);
 }
-window.addEventListener('scroll', () => { clearTimeout(_adrZeit); _adrZeit = setTimeout(_adresseFolgen, 250); }, { passive: true });
+window.addEventListener('scroll', () => { clearTimeout(_adrZeit); _adrZeit = setTimeout(() => { _adresseFolgen(); if (_adrFrei && !document.body.classList.contains('nf-open')) _stelleMerken(); }, 250); }, { passive: true });
 // Beim Öffnen über einen Direktlink erst folgen, wenn wirklich gescrollt oder geklickt wird
 ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => window.addEventListener(e, () => { _adrFrei = true; }, { passive: true, once: true }));
 
+// Titel in der Leiste am Handy sofort setzen, auch bei Zielen mitten im Kapitel
+function _titelZeigen(id) {
+  const el = document.getElementById(id), sec = el && el.closest('section[id]');
+  if (!sec || typeof _mbarSetTitle !== 'function') return;
+  window.__mbarCover = sec.id === 'cover';
+  _mbarSetTitle(sec.id);
+}
+
 function navigateToHash() {
+  if (history.state && history.state.sek && _stelleZeigen(history.state)) return;
   const hash = window.location.hash.replace('#', '');
   if (!hash) return;
   const el = document.getElementById(hash);
@@ -805,6 +866,7 @@ function navigateToHash() {
   window.scrollTo({ top: top, behavior: 'instant' });
   _navFixTarget(el, offset);
   _activeNavId = hash;
+  _titelZeigen(hash);
   openGroupForSection(hash);
   document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
   const navLink = document.querySelector(`.nav-link[data-id="${hash}"]`);
@@ -1032,8 +1094,10 @@ const GLEICH = [
   ['cl8_4', 'cl1_4', 'w1'], ['p05', 'cl2_6'], ['p10', 'cl2_5'], ['p27', 'cl2_12'], ['p20', 'cl2_10', 'cl10_0'],
   ['cl9_2', 'cl5_6'], ['cl11_2', 'cl9_5', 'w22'], ['cl11_1', 'cl9_4', 'w31'], ['cl2_17', 'cl11_3', 'w23'],
   ['cl6_2', 'w17'], ['cl6_4', 'w18'], ['cl6_3', 'w19'], ['cl6_6', 'w32'], ['cl5_0', 'w10'], ['cl5_1', 'w21'],
-  ['cl12_1', 'w12'], ['cl12_0', 'w27'], ['cl4_0', 'w16'], ['cl4_7', 'cl10_7']
+  ['cl12_1', 'w12'], ['cl12_0', 'w27'], ['cl4_0', 'w16'], ['cl4_7', 'cl10_7'], ['cl1_9', 'w5'], ['cl1_11', 'w6']
 ];
+// Wasserstufen: 112 Liter schließen 56 ein, 56 schließen 28 ein. Wer die große Menge hat, hat auch die kleine.
+const STUFEN = ['cl8_0', 'cl1_3', 'w0'];
 const _gruppe = {};
 GLEICH.forEach(g => g.forEach(k => { _gruppe[k] = g; }));
 
@@ -1078,9 +1142,13 @@ function _roh(k) {
   if (k[0] === 'c') { try { return _store.getItem('v3_' + k) === '1'; } catch(e) { return false; } }
   return !!_lager(k)[_feld(k)];
 }
-function punktAn(k) { return (_gruppe[k] || [k]).some(_roh); }
+function punktAn(k) {
+  const i = STUFEN.indexOf(k);
+  return (i < 0 ? _gruppe[k] || [k] : STUFEN.slice(0, i + 1)).some(_roh);
+}
 function punktSetzen(k, an) {
-  (_gruppe[k] || [k]).forEach(x => {
+  const i = STUFEN.indexOf(k);
+  (i < 0 ? _gruppe[k] || [k] : an ? STUFEN.slice(i) : STUFEN.slice(0, i + 1)).forEach(x => {
     try {
       if (x[0] === 'c') { _store.setItem('v3_' + x, an ? '1' : '0'); return; }
       const st = _lager(x);
@@ -1288,16 +1356,19 @@ if (document.readyState === 'loading') {
   renderAllInlineChecklists();
 }
 
+const _sicherbar = k => k.startsWith('v3_') || Object.values(JSON_LAGER).includes(k);
 function exportChecklist() {
   const data = { version: 'greif-v3', exported: new Date().toISOString(), items: {} };
   try {
     for (let i = 0; i < _store.length; i++) {
       const k = _store.key(i);
-      if (k && (k.startsWith('v3_') || Object.values(JSON_LAGER).includes(k))) data.items[k] = _store.getItem(k);
+      if (k && _sicherbar(k)) data.items[k] = _store.getItem(k);
     }
+    const plan = localStorage.getItem('greif_fnp');
+    if (plan && plan !== '{}') data.items.greif_fnp = plan;
   } catch(e) {}
   const total = Object.keys(data.items).length;
-  if (total === 0) { alert('Noch keine Einträge abgehakt. Nichts zu speichern.'); return; }
+  if (total === 0) { alert('Noch nichts abgehakt und kein Familienplan ausgefüllt. Nichts zu speichern.'); return; }
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -1319,7 +1390,10 @@ function importChecklist(event) {
       }
       let count = 0;
       Object.entries(data.items || {}).forEach(([k, v]) => {
-        if (k.startsWith('v3_') || Object.values(JSON_LAGER).includes(k)) { try { _store.setItem(k, v); count++; } catch(err) {} }
+        try {
+          if (_sicherbar(k)) { _store.setItem(k, v); count++; }
+          else if (k === 'greif_fnp') { localStorage.setItem(k, v); count++; if (window.fnpFuellen) fnpFuellen(); }
+        } catch(err) {}
       });
       punkteZeigen();
       alert(count + ' Einträge geladen.');
@@ -1571,6 +1645,15 @@ function wfmRender() {
 
       var row = document.createElement('div');
       row.className = 'wfm-item' + (isDone ? ' done' : '');
+      row.tabIndex = 0;
+      row.setAttribute('role', 'checkbox');
+      row.setAttribute('aria-checked', String(isDone));
+      row.dataset.w = entry.idx;
+      row.onkeydown = function(e) {
+        if (e.target !== row || (e.key !== ' ' && e.key !== 'Enter')) return;
+        e.preventDefault(); row.click();
+        var neu = document.querySelector('.wfm-item[data-w="' + entry.idx + '"]'); if (neu) neu.focus();
+      };
       row.onclick = (function(i) { return function() { punktUm('w' + i); }; })(entry.idx);
 
       var box = document.createElement('div');
@@ -1590,8 +1673,9 @@ function wfmRender() {
       link.href = '#' + entry.item.id;
       link.textContent = '→';
       link.title = 'Zum Kapitel';
+      link.setAttribute('aria-label', 'Zum Kapitel ' + entry.item.name);
       link.onclick = function(e) {
-        e.stopPropagation();
+        e.preventDefault(); e.stopPropagation();
         navTo(entry.item.id, link);
       };
 
