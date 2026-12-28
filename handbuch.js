@@ -944,75 +944,179 @@ const lists = {
 };
 
 // ── RENDER CHECKLISTS ──
-function updateTotalProgress() {
+var _wfmItems = [
+  // Kategorie, Name, Priorität (1=kritisch/2=wichtig/3=sinnvoll), Link
+  // WASSER
+  {cat:'Wasser', name:'Trinkwasser: 28 Liter pro Person für zwei Wochen', prio:1, id:'wasservorrat'},
+  {cat:'Wasser', name:'Wasserfilter oder Reinigungstabletten', prio:1, id:'wasservorrat'},
+  {cat:'Wasser', name:'Wasserbehälter (Kanister/Faltbeutel)', prio:2, id:'wasservorrat'},
+  // NAHRUNG
+  {cat:'Nahrung & Vorrat', name:'7-Tage Grundvorrat (Reis, Nudeln, Konserven)', prio:1, id:'nahrung-konzept'},
+  {cat:'Nahrung & Vorrat', name:'28-Tage Vorrat', prio:2, id:'nahrung-konzept'},
+  {cat:'Nahrung & Vorrat', name:'Campingkocher + Gaskartuschen', prio:1, id:'krisenkueche'},
+  {cat:'Nahrung & Vorrat', name:'Manueller Dosenöffner', prio:1, id:'krisenkueche'},
+  {cat:'Nahrung & Vorrat', name:'Mehltage-Essensplan vorhanden', prio:2, id:'essensplan'},
+  // ENERGIE & LICHT
+  {cat:'Energie & Licht', name:'Taschenlampe + Ersatzbatterien', prio:1, id:'energie-strom'},
+  {cat:'Energie & Licht', name:'Powerstation oder Powerbank (10.000+ mAh)', prio:1, id:'energie-strom'},
+  {cat:'Energie & Licht', name:'Kurbelradio oder Batterieradio', prio:1, id:'kommunikation-krise'},
+  {cat:'Energie & Licht', name:'Kerzen und Feuerzeuge', prio:2, id:'energie-strom'},
+  {cat:'Energie & Licht', name:'CO-Melder', prio:1, id:'krisenkueche'},
+  // MEDIZIN
+  {cat:'Medizin', name:'Hausapotheke vollständig', prio:1, id:'medizin-erstehilfe'},
+  {cat:'Medizin', name:'Dauermedikamente: 3-Monats-Vorrat', prio:1, id:'medizin-erstehilfe'},
+  {cat:'Medizin', name:'Erste-Hilfe-Kurs absolviert', prio:2, id:'medizin-erstehilfe'},
+  {cat:'Medizin', name:'Verbandsmaterial (Tourniquet, Druckverband)', prio:2, id:'medizin-erstehilfe'},
+  // DOKUMENTE & FINANZEN
+  {cat:'Dokumente & Finanzen', name:'Wichtige Dokumente kopiert und sicher verwahrt', prio:1, id:'finanzen-dokumente'},
+  {cat:'Dokumente & Finanzen', name:'Bargeld zuhause (200 EUR pro Person, kleine Scheine)', prio:1, id:'finanzen-dokumente'},
+  {cat:'Dokumente & Finanzen', name:'Notfallkontakte analog aufgeschrieben', prio:1, id:'familiennotfallplan'},
+  // KOMMUNIKATION & WARNUNG
+  {cat:'Kommunikation & Warnung', name:'NINA-App installiert und eingerichtet', prio:1, id:'warnmeldungen'},
+  {cat:'Kommunikation & Warnung', name:'PMR-Funkgeräte vorhanden', prio:2, id:'kommunikation-krise'},
+  {cat:'Kommunikation & Warnung', name:'Sammelplatz mit Familie vereinbart', prio:1, id:'familiennotfallplan'},
+  // AUSRÜSTUNG & BOB
+  {cat:'Ausrüstung & BOB', name:'Bug-Out-Bag gepackt und griffbereit', prio:2, id:'bug-out-bag'},
+  {cat:'Ausrüstung & BOB', name:'Schlafsack und Isomatte', prio:2, id:'bug-out-bag'},
+  {cat:'Ausrüstung & BOB', name:'Messer (fest, rostfrei)', prio:2, id:'bug-out-bag'},
+  {cat:'Ausrüstung & BOB', name:'Regenponcho oder wasserdichte Jacke', prio:2, id:'kleidung-ausruestung'},
+  // WOHNEN & HEIZUNG
+  {cat:'Wohnen & Heizung', name:'Alternativer Heizplan für Blackout', prio:1, id:'heizung-waerme'},
+  {cat:'Wohnen & Heizung', name:'Wärmedecken oder Schlafsack für zuhause', prio:2, id:'heizung-waerme'},
+  {cat:'Wohnen & Heizung', name:'Rauchmelder funktionsfähig', prio:1, id:'brand-notfall'},
+  // WISSEN & PLAN
+  {cat:'Wissen & Plan', name:'Familiennotfallplan erstellt', prio:1, id:'familiennotfallplan'},
+  {cat:'Wissen & Plan', name:'Evakuierungsroute bekannt', prio:2, id:'shelter-evakuierung'},
+  {cat:'Wissen & Plan', name:'Nachbarn/Netzwerk für gegenseitige Hilfe', prio:2, id:'soziales-netzwerk'},
+];
+
+// Alle Listen zählen zum Bereitschaftsgrad, auch Standard-Rucksack und Mikronährstoffe (eigene Speicher)
+const PACK_LISTEN = { greif_pack72: ['#pack-list .pack-cb', 'data-pack'], greif_mikro: ['#mikro-list .mikro-cb', 'data-mikro'] };
+const CL_NAMEN = { cl2: 'Bug-Out-Bag', cl4: 'Medizin', cl6: 'Energie und Dokumente', cl7: 'Fahrzeug', cl8: 'Wasservorrat', cl13: 'Defensivmittel (optional)' };
+
+function _clAn(id, i) {
+  try { return _store.getItem('v3_' + id + '_' + i) === '1'; } catch(e) { return false; }
+}
+
+function bereitschaft() {
   let total = 0, done = 0;
   Object.entries(lists).forEach(([id, items]) => {
     total += items.length;
-    items.forEach((_,i) => {
-      try { if (_store.getItem(`v3_${id}_${i}`) === '1') done++; } catch(e) {}
-    });
+    done += items.filter((_, i) => _clAn(id, i)).length;
   });
-  const pct = total ? Math.round(done/total*100) : 0;
-  const el = document.getElementById('total-count');
-  const bar = document.getElementById('total-bar');
-  if (el) el.textContent = `${done} / ${total} erledigt (${pct}%)`;
-  if (bar) bar.style.width = pct + '%';
+  Object.entries(PACK_LISTEN).forEach(([key, [sel, attr]]) => {
+    let st = {};
+    try { st = JSON.parse(_store.getItem(key) || '{}') || {}; } catch(e) {}
+    document.querySelectorAll(sel).forEach(cb => { total++; if (st[cb.getAttribute(attr)]) done++; });
+  });
+  // „Was fehlt mir noch?“ auf der Startseite
+  let wfm = {};
+  try { wfm = JSON.parse(_store.getItem('wfm') || '{}') || {}; } catch(e) {}
+  _wfmItems.forEach((_, i) => { total++; if (wfm[i]) done++; });
+  return { total, done, pct: total ? Math.round(done / total * 100) : 0 };
 }
 
-function updateProgress(id, items) {
-  updateTotalProgress();
-  const el = document.getElementById(id);
-  if (!el) return;
-  // Suche wrap: direkt davor ODER im gleichen Container
-  let wrap = el.previousElementSibling;
-  if (!wrap || !wrap.classList.contains('cl-progress-wrap')) {
-    wrap = el.parentNode.querySelector('.cl-progress-wrap');
+// Kurze Meldung am unteren Rand nach jedem Haken, damit die Wirkung überall zu sehen ist
+let _meldZeit = null;
+function bereitMelden() {
+  let m = document.getElementById('bereit-meldung');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'bereit-meldung';
+    m.setAttribute('role', 'status');
+    m.innerHTML = '<div class="bm-t"><b></b><span></span></div><div class="cl-progress-bar-bg"><div class="cl-progress-bar"></div></div>';
+    document.body.appendChild(m);
+    m.querySelector('.cl-progress-bar').style.width = '0%';
+    m.getBoundingClientRect();
   }
-  if (!wrap) return;
-  const done = items.filter((_,i) => {
-    try { return _store.getItem(`v3_${id}_${i}`) === '1'; } catch(e) { return false; }
-  }).length;
-  const pct = items.length ? Math.round(done / items.length * 100) : 0;
-  wrap.querySelector('.cl-count').textContent = `${done} / ${items.length} erledigt`;
-  wrap.querySelector('.cl-progress-bar').style.width = pct + '%';
+  const b = bereitschaft();
+  m.querySelector('b').textContent = `Bereitschaftsgrad ${b.pct}%`;
+  m.querySelector('span').textContent = `${b.done} von ${b.total} Punkten`;
+  m.querySelector('.cl-progress-bar').style.width = (b.done / b.total * 100) + '%';
+  m.classList.add('an');
+  clearTimeout(_meldZeit);
+  _meldZeit = setTimeout(() => m.classList.remove('an'), 3000);
+}
+
+function updateTotalProgress() {
+  const b = bereitschaft();
+  const el = document.getElementById('total-count');
+  const bar = document.getElementById('total-bar');
+  if (el) el.textContent = `${b.done} / ${b.total} erledigt (${b.pct}%)`;
+  if (bar) bar.style.width = b.pct + '%';
+  document.querySelectorAll('.cl-gesamt').forEach(g => { g.textContent = `Bereitschaftsgrad ${b.pct}%`; });
+  const np = document.getElementById('nav-bereit-pct'), nb = document.getElementById('nav-bereit-bar');
+  if (np) np.textContent = b.pct + '%';
+  if (nb) nb.style.width = (b.done / b.total * 100) + '%';
+  document.querySelectorAll('.bereit-pct').forEach(e => {
+    e.textContent = b.pct + '%';
+    e.parentNode.setAttribute('aria-label', `Bereitschaftsgrad ${b.pct}%, Checklisten öffnen`);
+  });
+  updateReadinessBar();
+}
+
+function bereitZeigen() {
+  navTo('checklist', document.querySelector('.nav-link[data-id=checklist]'));
+}
+
+// Dieselbe Liste kann im Kapitel und auf der Checklisten-Seite stehen, beide zeigen immer denselben Stand
+function updateProgress(id) {
+  const items = lists[id];
+  const done = items.filter((_, i) => _clAn(id, i)).length;
+  document.querySelectorAll('.cl-block[data-liste="' + id + '"]').forEach(block => {
+    block.querySelectorAll('.check-item').forEach((div, i) => {
+      const an = _clAn(id, i);
+      div.classList.toggle('done', an);
+      div.setAttribute('aria-checked', an ? 'true' : 'false');
+      div.querySelector('.check-box').textContent = an ? '✓' : '';
+    });
+    block.querySelector('.cl-count').textContent = `${done} von ${items.length} erledigt`;
+    block.querySelector('.cl-progress-bar').style.width = Math.round(done / items.length * 100) + '%';
+  });
+  updateTotalProgress();
+}
+
+function _clBauen(el, id, titel) {
+  const items = lists[id];
+  el.classList.add('cl-block');
+  el.setAttribute('data-liste', id);
+  el.innerHTML = (titel ? `<div class="cl-titel">Checkliste ${titel}</div>` : '')
+    + '<div class="cl-progress-wrap"><div class="cl-kopf"><span class="cl-count"></span><span class="cl-gesamt"></span>'
+    + '<button type="button" class="cl-reset">Zurücksetzen</button></div>'
+    + '<div class="cl-progress-bar-bg"><div class="cl-progress-bar"></div></div></div><div class="cl-liste"></div>';
+  el.querySelector('.cl-reset').addEventListener('click', () => resetList(id));
+  const liste = el.querySelector('.cl-liste');
+  items.forEach((text, i) => {
+    const div = document.createElement('div');
+    div.className = 'check-item';
+    div.setAttribute('role', 'checkbox');
+    div.tabIndex = 0;
+    div.innerHTML = `<div class="check-box"></div><div class="check-text">${text}</div>`;
+    const um = () => {
+      try { _store.setItem('v3_' + id + '_' + i, _clAn(id, i) ? '0' : '1'); } catch(e) {}
+      updateProgress(id);
+      bereitMelden();
+    };
+    div.addEventListener('click', um);
+    div.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); um(); } });
+    liste.appendChild(div);
+  });
+  updateProgress(id);
 }
 
 function renderChecklists() {
-  Object.entries(lists).forEach(([id, items]) => {
+  Object.keys(lists).forEach(id => {
     const el = document.getElementById(id);
-    if (!el) return;
-
-    // Container immer leeren und neu aufbauen (verhindert statische Duplikate)
-    el.innerHTML = '';
-
-    // Progress-wrap: entfernen falls vorhanden, dann neu einfügen
-    const oldWrap = el.parentNode.querySelector('.cl-progress-wrap');
-    if (oldWrap) oldWrap.remove();
-    const progressEl = document.createElement('div');
-    progressEl.className = 'cl-progress-wrap';
-    progressEl.innerHTML = `<span class="cl-count">0 / ${items.length} erledigt</span><span class="cl-reset" onclick="resetList('${id}',${JSON.stringify(items)})">Zurücksetzen</span><div class="cl-progress-bar-bg"><div class="cl-progress-bar" style="width:0%"></div></div>`;
-    el.parentNode.insertBefore(progressEl, el);
-
-    items.forEach((text, i) => {
-      const key = `v3_${id}_${i}`;
-      let done = false;
-      try { done = _store.getItem(key) === '1'; } catch(e) {}
-      const div = document.createElement('div');
-      div.className = 'check-item' + (done ? ' done' : '');
-      div.innerHTML = `<div class="check-box">${done ? '✓' : ''}</div><div class="check-text">${text}</div>`;
-      div.addEventListener('click', function(e) {
-        const isDone = this.classList.toggle('done');
-        this.querySelector('.check-box').textContent = isDone ? '✓' : '';
-        try { _store.setItem(key, isDone ? '1' : '0'); } catch(e) {}
-        updateProgress(id, items);
-      });
-      el.appendChild(div);
-    });
-    updateProgress(id, items);
-    updateTotalProgress();
+    if (el) _clBauen(el, id, '');
   });
   updateTotalProgress();
-  updateReadinessBar();
+}
+
+function renderAllInlineChecklists() {
+  Object.entries({ 'icl-bob': 'cl2', 'icl-medizin': 'cl4', 'icl-energie': 'cl6', 'icl-wasser': 'cl8', 'icl-fahrzeug': 'cl7', 'icl-sicherheit': 'cl13' }).forEach(([box, id]) => {
+    const el = document.getElementById(box);
+    if (el) _clBauen(el, id, CL_NAMEN[id]);
+  });
 }
 
 if (document.readyState === 'loading') {
@@ -1022,76 +1126,12 @@ if (document.readyState === 'loading') {
   renderAllInlineChecklists();
 }
 
-function renderInlineChecklist(containerId, listId, itemIndices) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  const items = lists[listId];
-  if (!items) return;
-  el.innerHTML = '';
-  
-  // Header mit Fortschritt
-  const header = document.createElement('div');
-  header.className = 'inline-cl-header';
-  header.innerHTML = '<span class="inline-cl-title">Checkliste</span><span class="inline-cl-count" id="icl-count-' + containerId + '">...</span>';
-  el.appendChild(header);
-
-  itemIndices.forEach(i => {
-    if (i >= items.length) return;
-    const key = 'v3_' + listId + '_' + i;
-    let done = false;
-    try { done = _store.getItem(key) === '1'; } catch(e) {}
-    const div = document.createElement('div');
-    div.className = 'check-item inline-cl-item' + (done ? ' done' : '');
-    div.innerHTML = '<div class="check-box">' + (done ? '✓' : '') + '</div><div class="check-text">' + items[i] + '</div>';
-    div.addEventListener('click', function() {
-      const isDone = this.classList.toggle('done');
-      this.querySelector('.check-box').textContent = isDone ? '✓' : '';
-      try { _store.setItem(key, isDone ? '1' : '0'); } catch(e) {}
-      // Update main checklist if visible
-      updateProgress(listId, items);
-      updateTotalProgress();
-      updateInlineCount(containerId, listId, itemIndices);
-    });
-    el.appendChild(div);
-  });
-  updateInlineCount(containerId, listId, itemIndices);
-}
-
-function updateInlineCount(containerId, listId, itemIndices) {
-  const items = lists[listId];
-  if (!items) return;
-  const done = itemIndices.filter(i => {
-    try { return _store.getItem('v3_' + listId + '_' + i) === '1'; } catch(e) { return false; }
-  }).length;
-  const el = document.getElementById('icl-count-' + containerId);
-  if (el) el.textContent = done + ' / ' + itemIndices.length + ' erledigt';
-}
-
-function renderAllInlineChecklists() {
-  // cl1 Nahrung -> ch01 Nahrung-Konzept (items 0-3: Konserven, Trockenware, Würze, Wasser)
-  renderInlineChecklist('icl-nahrung', 'cl1', [0,1,2,3,4,6,7,8]);
-  // cl2 BOB -> ch08 BOB (items 0-7: Rucksack, Beil, Klingen, Zelt, Schlafsack, Matte, Filter, Akku)
-  renderInlineChecklist('icl-bob', 'cl2', [0,1,2,3,4,5,6,7,8,9]);
-  // cl4 Medizin -> l2-medizin
-  renderInlineChecklist('icl-medizin', 'cl4', [0,1,2,3,4,5,6,7,8,9,10]);
-  // cl6 Energie -> l2-energie
-  renderInlineChecklist('icl-energie', 'cl6', [0,1,2,3,4,5,6,7,8,9,10]);
-  // cl7 Wasser -> l3-wasser
-  renderInlineChecklist('icl-wasser', 'cl7', [0,1,2,3,4,5,6,7,8,9]);
-  // cl9 Heizung -> l3-heizung
-  renderInlineChecklist('icl-heizung', 'cl9', [0,1,2,3,4,5,6,7]);
-  // cl10 Sicherheit -> l3-sicherheit
-  renderInlineChecklist('icl-sicherheit', 'cl10', [0,1,2,3,4,5,6,7,8]);
-  // cl12 Fahrzeug -> l3-fahrzeug
-  renderInlineChecklist('icl-fahrzeug', 'cl12', [0,1,2,3,4,5,6,7,8,9]);
-}
-
 function exportChecklist() {
   const data = { version: 'greif-v3', exported: new Date().toISOString(), items: {} };
   try {
     for (let i = 0; i < _store.length; i++) {
       const k = _store.key(i);
-      if (k && k.startsWith('v3_')) data.items[k] = _store.getItem(k);
+      if (k && (k.startsWith('v3_') || PACK_LISTEN[k] || k === 'wfm')) data.items[k] = _store.getItem(k);
     }
   } catch(e) {}
   const total = Object.keys(data.items).length;
@@ -1117,10 +1157,12 @@ function importChecklist(event) {
       }
       let count = 0;
       Object.entries(data.items || {}).forEach(([k, v]) => {
-        if (k.startsWith('v3_')) { try { _store.setItem(k, v); count++; } catch(err) {} }
+        if (k.startsWith('v3_') || PACK_LISTEN[k] || k === 'wfm') { try { _store.setItem(k, v); count++; } catch(err) {} }
       });
       renderChecklists();
       renderAllInlineChecklists();
+      if (window.packLaden) packLaden();
+      wfmInit();
       alert(count + ' Einträge geladen.');
     } catch(err) {
       alert('Fehler beim Lesen der Datei: ' + err.message);
@@ -1130,15 +1172,10 @@ function importChecklist(event) {
   event.target.value = '';
 }
 
-function resetList(id, items) {
+function resetList(id) {
   if (!confirm('Alle Häkchen in dieser Liste zurücksetzen?')) return;
-  items.forEach((_,i) => { try { _store.removeItem(`v3_${id}_${i}`); } catch(e) {} });
-  const el = document.getElementById(id);
-  el.querySelectorAll('.check-item').forEach((div, i) => {
-    div.classList.remove('done');
-    div.querySelector('.check-box').textContent = '';
-  });
-  updateProgress(id, items);
+  lists[id].forEach((_,i) => { try { _store.removeItem('v3_' + id + '_' + i); } catch(e) {} });
+  updateProgress(id);
 }
 
 // ── SIDEBAR COLLAPSE (DESKTOP) ──
@@ -1270,14 +1307,7 @@ document.getElementById('main').addEventListener('click', () => {
 
 // ── BEREITSCHAFTSGRAD (Cover) ──
 function updateReadinessBar() {
-  let total = 0, done = 0;
-  Object.entries(lists).forEach(([id, items]) => {
-    total += items.length;
-    items.forEach((_,i) => {
-      try { if (_store.getItem('v3_' + id + '_' + i) === '1') done++; } catch(e) {}
-    });
-  });
-  const pct = total ? Math.round(done/total*100) : 0;
+  const { total, done, pct } = bereitschaft();
   const fill = document.getElementById('readiness-fill');
   const label = document.getElementById('readiness-pct');
   const sub = document.getElementById('readiness-label');
@@ -1296,13 +1326,6 @@ function updateReadinessBar() {
       : 'linear-gradient(90deg,#3a9a5a,#5aba7a)';
   }
 }
-// updateReadinessBar wird bereits nach Listen-Init aufgerufen
-document.addEventListener('click', function(e) {
-  if (e.target.closest && e.target.closest('.check-item')) setTimeout(updateReadinessBar, 50);
-});
-
-
-
 // Open specific tool in accordion and scroll to its HEADER (button)
 function openTool(sid) {
   if (sid === 'notfall-triage') { notfallAuf(); return; }
@@ -1334,51 +1357,6 @@ function openTool(sid) {
 })();
 
 // ── WAS FEHLT MIR NOCH? ──
-var _wfmItems = [
-  // Kategorie, Name, Priorität (1=kritisch/2=wichtig/3=sinnvoll), Link
-  // WASSER
-  {cat:'Wasser', name:'Trinkwasser: 28 Liter pro Person für zwei Wochen', prio:1, id:'wasservorrat'},
-  {cat:'Wasser', name:'Wasserfilter oder Reinigungstabletten', prio:1, id:'wasservorrat'},
-  {cat:'Wasser', name:'Wasserbehälter (Kanister/Faltbeutel)', prio:2, id:'wasservorrat'},
-  // NAHRUNG
-  {cat:'Nahrung & Vorrat', name:'7-Tage Grundvorrat (Reis, Nudeln, Konserven)', prio:1, id:'nahrung-konzept'},
-  {cat:'Nahrung & Vorrat', name:'28-Tage Vorrat', prio:2, id:'nahrung-konzept'},
-  {cat:'Nahrung & Vorrat', name:'Campingkocher + Gaskartuschen', prio:1, id:'krisenkueche'},
-  {cat:'Nahrung & Vorrat', name:'Manueller Dosenöffner', prio:1, id:'krisenkueche'},
-  {cat:'Nahrung & Vorrat', name:'Mehltage-Essensplan vorhanden', prio:2, id:'essensplan'},
-  // ENERGIE & LICHT
-  {cat:'Energie & Licht', name:'Taschenlampe + Ersatzbatterien', prio:1, id:'energie-strom'},
-  {cat:'Energie & Licht', name:'Powerstation oder Powerbank (10.000+ mAh)', prio:1, id:'energie-strom'},
-  {cat:'Energie & Licht', name:'Kurbelradio oder Batterieradio', prio:1, id:'kommunikation-krise'},
-  {cat:'Energie & Licht', name:'Kerzen und Feuerzeuge', prio:2, id:'energie-strom'},
-  {cat:'Energie & Licht', name:'CO-Melder', prio:1, id:'krisenkueche'},
-  // MEDIZIN
-  {cat:'Medizin', name:'Hausapotheke vollständig', prio:1, id:'medizin-erstehilfe'},
-  {cat:'Medizin', name:'Dauermedikamente: 3-Monats-Vorrat', prio:1, id:'medizin-erstehilfe'},
-  {cat:'Medizin', name:'Erste-Hilfe-Kurs absolviert', prio:2, id:'medizin-erstehilfe'},
-  {cat:'Medizin', name:'Verbandsmaterial (Tourniquet, Druckverband)', prio:2, id:'medizin-erstehilfe'},
-  // DOKUMENTE & FINANZEN
-  {cat:'Dokumente & Finanzen', name:'Wichtige Dokumente kopiert und sicher verwahrt', prio:1, id:'finanzen-dokumente'},
-  {cat:'Dokumente & Finanzen', name:'Bargeld zuhause (200 EUR pro Person, kleine Scheine)', prio:1, id:'finanzen-dokumente'},
-  {cat:'Dokumente & Finanzen', name:'Notfallkontakte analog aufgeschrieben', prio:1, id:'familiennotfallplan'},
-  // KOMMUNIKATION & WARNUNG
-  {cat:'Kommunikation & Warnung', name:'NINA-App installiert und eingerichtet', prio:1, id:'warnmeldungen'},
-  {cat:'Kommunikation & Warnung', name:'PMR-Funkgeräte vorhanden', prio:2, id:'kommunikation-krise'},
-  {cat:'Kommunikation & Warnung', name:'Sammelplatz mit Familie vereinbart', prio:1, id:'familiennotfallplan'},
-  // AUSRÜSTUNG & BOB
-  {cat:'Ausrüstung & BOB', name:'Bug-Out-Bag gepackt und griffbereit', prio:2, id:'bug-out-bag'},
-  {cat:'Ausrüstung & BOB', name:'Schlafsack und Isomatte', prio:2, id:'bug-out-bag'},
-  {cat:'Ausrüstung & BOB', name:'Messer (fest, rostfrei)', prio:2, id:'bug-out-bag'},
-  {cat:'Ausrüstung & BOB', name:'Regenponcho oder wasserdichte Jacke', prio:2, id:'kleidung-ausruestung'},
-  // WOHNEN & HEIZUNG
-  {cat:'Wohnen & Heizung', name:'Alternativer Heizplan für Blackout', prio:1, id:'heizung-waerme'},
-  {cat:'Wohnen & Heizung', name:'Wärmedecken oder Schlafsack für zuhause', prio:2, id:'heizung-waerme'},
-  {cat:'Wohnen & Heizung', name:'Rauchmelder funktionsfähig', prio:1, id:'brand-notfall'},
-  // WISSEN & PLAN
-  {cat:'Wissen & Plan', name:'Familiennotfallplan erstellt', prio:1, id:'familiennotfallplan'},
-  {cat:'Wissen & Plan', name:'Evakuierungsroute bekannt', prio:2, id:'shelter-evakuierung'},
-  {cat:'Wissen & Plan', name:'Nachbarn/Netzwerk für gegenseitige Hilfe', prio:2, id:'soziales-netzwerk'},
-];
 
 var _wfmDone = {};
 var _wfmShowOnlyMissing = false;
@@ -1393,11 +1371,13 @@ function wfmInit() {
 
 function wfmSave() {
   try { _store.setItem('wfm', JSON.stringify(_wfmDone)); } catch(e) {}
+  updateTotalProgress();
 }
 
 function wfmToggle(idx) {
   _wfmDone[idx] = !_wfmDone[idx];
   wfmSave();
+  bereitMelden();
   wfmRender();
 }
 

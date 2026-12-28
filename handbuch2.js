@@ -460,38 +460,32 @@ function _startRefresh() {
   } catch (e) {}
 })();
 // ── Standard-Rucksack: Haken lokal speichern ──
+// Gilt auch für die Mikronährstoffe. Läuft unverändert auf themen/notfallrucksack.html, dort ohne Bereitschaftsgrad.
 (function () {
-  try {
-    var KEY = 'greif_pack72', st = {};
-    try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
-    var cbs = document.querySelectorAll('#pack-list .pack-cb'), sum = document.getElementById('pack-sum');
+  var lager = typeof _store === 'undefined' ? localStorage : _store;
+  function liste(key, sel, attr, sumId, wort, fertig) {
+    var cbs = document.querySelectorAll(sel), box = document.getElementById(sumId), st = {};
+    if (!cbs.length || !box) return function () {};
     function upd() {
       var n = 0; cbs.forEach(function (cb) { if (cb.checked) n++; cb.closest('.pack-row').classList.toggle('done', cb.checked); });
-      if (sum) sum.textContent = n + ' von ' + cbs.length + ' gepackt' + (n === cbs.length && n ? '. Rucksack steht.' : '');
+      box.querySelector('.cl-count').textContent = n + ' von ' + cbs.length + ' ' + wort + (n === cbs.length ? '. ' + fertig : '');
+      box.querySelector('.cl-progress-bar').style.width = 100 * n / cbs.length + '%';
+      if (typeof updateTotalProgress === 'function') updateTotalProgress();
+    }
+    function laden() {
+      try { st = JSON.parse(lager.getItem(key) || '{}') || {}; } catch (e) { st = {}; }
+      cbs.forEach(function (cb) { cb.checked = !!st[cb.getAttribute(attr)]; });
+      upd();
     }
     cbs.forEach(function (cb) {
-      cb.checked = !!st[cb.getAttribute('data-pack')];
-      cb.addEventListener('change', function () { st[cb.getAttribute('data-pack')] = cb.checked; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} upd(); });
+      cb.addEventListener('change', function () { st[cb.getAttribute(attr)] = cb.checked; try { lager.setItem(key, JSON.stringify(st)); } catch (e) {} upd(); if (typeof bereitMelden === 'function') bereitMelden(); });
     });
-    upd();
-  } catch (e) {}
-})();
-// ── V45.28: Mikronährstoff-Checkliste, Haken lokal speichern ──
-(function () {
-  try {
-    var KEY = 'greif_mikro', st = {};
-    try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
-    var cbs = document.querySelectorAll('#mikro-list .mikro-cb'), sum = document.getElementById('mikro-sum');
-    function upd() {
-      var n = 0; cbs.forEach(function (cb) { if (cb.checked) n++; cb.closest('.pack-row').classList.toggle('done', cb.checked); });
-      if (sum) sum.textContent = n + ' von ' + cbs.length + ' im Lager' + (n === cbs.length && n ? '. Keine Lücke mehr.' : '');
-    }
-    cbs.forEach(function (cb) {
-      cb.checked = !!st[cb.getAttribute('data-mikro')];
-      cb.addEventListener('change', function () { st[cb.getAttribute('data-mikro')] = cb.checked; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} upd(); });
-    });
-    upd();
-  } catch (e) {}
+    laden();
+    return laden;
+  }
+  var a = liste('greif_pack72', '#pack-list .pack-cb', 'data-pack', 'pack-sum', 'gepackt', 'Rucksack steht.');
+  var b = liste('greif_mikro', '#mikro-list .mikro-cb', 'data-mikro', 'mikro-sum', 'im Lager', 'Keine Lücke mehr.');
+  window.packLaden = function () { a(); b(); };
 })();
 // ── V45.13: Handy-Leiste, Knöpfe beim Scrollen, NEU-Liste kürzen ──
 function mbarMenu() {

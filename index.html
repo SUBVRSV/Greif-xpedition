@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GREIF XPEDITION Krisenhandbuch V45.50 -->
+<!-- GREIF XPEDITION Krisenhandbuch V45.51 -->
 <html lang="de"><head><script>!function(){try{var t=localStorage.getItem("theme");document.body&&t==="dark"&&document.body.classList.remove("light-mode")}catch(e){}}();</script><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,7 +37,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="stil.css?v=53f6b93534">
+  <link rel="stylesheet" href="stil.css?v=9577d68f10">
 <script>
 (function(){
   try {
@@ -54,7 +54,7 @@
 <nav id="sidebar" aria-label="Hauptnavigation">
   <div id="sidebar-header">
     <a href="#cover" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" title="Zum Anfang" style="display:block;cursor:pointer;"><img src="logo.webp?v=c876766db1" alt="GREIF" width="732" height="188" style="width:100%;max-width:180px;height:auto;display:block;margin:4px 0 12px;"></a>
-    <div class="title" style="font-size:12px;color:#aaa;letter-spacing:1px;">Survival &amp; Krisenvorsorge V45.50</div>
+    <div class="title" style="font-size:12px;color:#aaa;letter-spacing:1px;">Survival &amp; Krisenvorsorge V45.51</div>
 
   </div>
 
@@ -81,6 +81,7 @@
   </div>
   <div id="nav-search-results"></div>
 <div id="read-progress-wrap">
+  <a id="nav-bereit" href="#checklist" onclick="navTo('checklist',document.querySelector('.nav-link[data-id=checklist]'));return false;"><span class="nb-t"><span>Bereitschaftsgrad</span><b id="nav-bereit-pct">0%</b></span><span class="cl-progress-bar-bg"><span class="cl-progress-bar" id="nav-bereit-bar"></span></span></a>
   <div id="read-progress-label">
     <span id="read-progress-text" title="Gezählt werden Inhaltskapitel, ohne Start, Inhaltsverzeichnis, Quellen, Shops und Checklisten">0 von 98 Kapiteln gelesen</span>
     <span id="read-progress-pct" style="color:var(--amber);font-weight:700;">0%</span>
@@ -311,9 +312,11 @@
 <div id="mbar" role="navigation" aria-label="Handbuch-Leiste">
   <button id="mbar-menu" type="button" aria-label="Menü öffnen" aria-controls="sidebar" onclick="mbarMenu()">☰</button>
   <button id="mbar-title" type="button" onclick="mbarMenu()" aria-label="Aktuelles Kapitel, Menü öffnen"><span id="mbar-kicker">GREIF</span><span id="mbar-name">Krisenhandbuch</span></button>
+  <button id="mbar-bereit" type="button" class="bereit-knopf" onclick="bereitZeigen()"><b class="bereit-pct">0%</b><span>bereit</span></button>
   <button id="mbar-notfall" type="button" onclick="notfallAuf()" aria-label="Notfall-Übersicht öffnen">Notfall</button>
   <button id="mbar-search" type="button" aria-label="Handbuch durchsuchen" onclick="mbarSearch()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
 </div>
+<button id="bereit-knopf" type="button" class="bereit-knopf" onclick="bereitZeigen()"><span>Bereitschaftsgrad</span><b class="bereit-pct">0%</b></button>
 <button id="menu-toggle" aria-label="Hauptmenü öffnen oder schließen" aria-controls="sidebar" onclick="document.getElementById(&#39;sidebar&#39;).classList.toggle(&#39;open&#39;)">☰</button>
 
 <div id="notfall-triage" role="dialog" aria-modal="true" aria-labelledby="nf-title" hidden>
@@ -383,7 +386,7 @@
   <div class="cover-title">KRISENVORSORGE</div>
   <div class="cover-divider"></div>
   <div class="cover-subtitle">GREIF XPEDITION Krisenhandbuch</div>
-  <details id="start-ueber" class="start-ueber-box"><summary>Über das Handbuch · V45.50 · Änderungen</summary>
+  <details id="start-ueber" class="start-ueber-box"><summary>Über das Handbuch · V45.51 · Änderungen</summary>
   <div class="cover-tagline" style="font-size:13px;letter-spacing:1px;color:var(--amber);font-weight:600;margin-bottom:6px;">Wahrscheinlich das umfangreichste kostenlose deutschsprachige Handbuch zu Survival &amp; Krisenvorsorge.</div>
 <div style="margin:20px 0 28px 0;padding:14px 18px;border-left:3px solid var(--amber);background:var(--bg2);font-family:var(--mono);font-size:12px;line-height:1.6;">
   <div style="color:var(--text2);">
@@ -400,7 +403,7 @@
 
   <div class="cover-update-notice" id="cover-notice">
     <span class="update-dot"></span>
-    <strong>V45.50</strong> (Dezember 2026) · Startseite mit Logo ganz oben. Das Notfall-Band entfällt, der Notfall-Knopf unten rechts und in der Handy-Leiste genügt. Neuer einheitlicher Stil für Startseite, Kapitel und Navigation. Ruhige Überschriften und Tabellen, Navigation ohne Kapitelfarben, größere Schrift bei Kleintexten, am Handy bleibt alles Bedienbare als Knopf erkennbar. Jagdkapitel geprüft und korrigiert (Krankheiten vom Wild, Garen, Haltbarkeit, Kalorien, Angelregeln, Rechtslage), Bauanleitung für Schlingen entfernt, Rechtsstatus der JPX6 geklärt. Navigation klappt in schmalen Fenstern und auf Tablets wieder zu, sobald in den Text oder auf ein Kapitel geklickt wird. Kapitelköpfe neu gestaltet, als ruhige Box mit größerem Titel, Lesezeit und Stand in einer Zeile und einheitlichen Symbolen für Favorit, Link und Druck. Die Hauptseite ist um rund 370 KB kleiner, weil Gestaltung, Schriften, Skripte und Logo jetzt in eigenen Dateien liegen. Inhalt und Aussehen sind gleich, das Handbuch läuft weiter offline. Navigation bleibt in schmalen Fenstern und auf Tablets neben dem Text offen, bis sie geschlossen wird. Die 23 älteren Zeichnungen sind für das Handy neu angeordnet und haben dort deutlich größere Schrift. Einkochen korrigiert. Fast alles Gemüse braucht wie Fleisch und Fisch 121 °C unter Druck oder Säure, das normale Wasserbad reicht nicht (Botulismus). Gesundheitskapitel tragen den Hinweis, dass sie nicht ärztlich geprüft sind. Zehn Themen gibt es jetzt auch als eigene Seite zum Weiterleiten, darunter Wasservorrat, Notfallrucksack und Stromausfall. Der Link steht am Ende des jeweiligen Kapitels. 15 neue Zeichnungen, unter anderem zu Knochenbruch, Tourniquet, Verschlucken, Türsicherung, Schutzraum, Wasserfilter, Kompass und Gewitter.</div>
+    <strong>V45.51</strong> (Dezember 2026) · Alle Checklisten zählen zum Bereitschaftsgrad, auch Standard-Rucksack, Mikronährstoffe und „Was fehlt mir noch?“. Der Stand ist immer sichtbar, am Handy in der Leiste oben, und erscheint nach jedem Haken. Jede Liste hat einen eigenen Zähler, Wasservorrat, Fahrzeug und Sicherheit zeigen die passende Liste. Startseite mit Logo ganz oben. Das Notfall-Band entfällt, der Notfall-Knopf unten rechts und in der Handy-Leiste genügt. Neuer einheitlicher Stil für Startseite, Kapitel und Navigation. Ruhige Überschriften und Tabellen, Navigation ohne Kapitelfarben, größere Schrift bei Kleintexten, am Handy bleibt alles Bedienbare als Knopf erkennbar. Jagdkapitel geprüft und korrigiert (Krankheiten vom Wild, Garen, Haltbarkeit, Kalorien, Angelregeln, Rechtslage), Bauanleitung für Schlingen entfernt, Rechtsstatus der JPX6 geklärt. Navigation klappt in schmalen Fenstern und auf Tablets wieder zu, sobald in den Text oder auf ein Kapitel geklickt wird. Kapitelköpfe neu gestaltet, als ruhige Box mit größerem Titel, Lesezeit und Stand in einer Zeile und einheitlichen Symbolen für Favorit, Link und Druck. Die Hauptseite ist um rund 370 KB kleiner, weil Gestaltung, Schriften, Skripte und Logo jetzt in eigenen Dateien liegen. Inhalt und Aussehen sind gleich, das Handbuch läuft weiter offline. Navigation bleibt in schmalen Fenstern und auf Tablets neben dem Text offen, bis sie geschlossen wird. Die 23 älteren Zeichnungen sind für das Handy neu angeordnet und haben dort deutlich größere Schrift. Einkochen korrigiert. Fast alles Gemüse braucht wie Fleisch und Fisch 121 °C unter Druck oder Säure, das normale Wasserbad reicht nicht (Botulismus). Gesundheitskapitel tragen den Hinweis, dass sie nicht ärztlich geprüft sind. Zehn Themen gibt es jetzt auch als eigene Seite zum Weiterleiten, darunter Wasservorrat, Notfallrucksack und Stromausfall. Der Link steht am Ende des jeweiligen Kapitels. 15 neue Zeichnungen, unter anderem zu Knochenbruch, Tourniquet, Verschlucken, Türsicherung, Schutzraum, Wasserfilter, Kompass und Gewitter.</div>
 
   
   </div>
@@ -409,7 +412,7 @@
     <div class="cover-meta-row"><span class="cover-meta-label">Klassifizierung</span><span class="cover-meta-value">Persönlich / Weitergeben</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Ziel</span><span class="cover-meta-value">28 Tage Basisziel. Langzeit-Ebene für Spezialisten.</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Zeitbedarf</span><span class="cover-meta-value">Lesen ≈ 14 h. Plan: 1 h pro Abend über 2 Wochen. Volle Umsetzung über 2-3 Monate.</span></div>
-    <div class="cover-meta-row"><span class="cover-meta-label">Ausgabe</span><span class="cover-meta-value">V45.50 // GREIF XPEDITION Krisenhandbuch</span></div>
+    <div class="cover-meta-row"><span class="cover-meta-label">Ausgabe</span><span class="cover-meta-value">V45.51 // GREIF XPEDITION Krisenhandbuch</span></div>
     <div class="cover-meta-row" style="font-size:12px;color:var(--text2);"><span class="cover-meta-label">Preise</span><span class="cover-meta-value">Stand September 2026, täglich änderbar, vor Kauf prüfen. Nächste Prüfung: Jan 2027</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Enthält</span><span class="cover-meta-value">
 <span id="enthalt-summary">98 Kapitel: BOB, Nahrung, Wasser, Energie, Medizin, Sicherheit, Recht, Bushcraft, Hitzewelle, Naturgefahren, Krieg &amp; Unruhen, Gasausfall, Solarsturm, Lieferketten, KI-Desinformation, Digitale Identität... <a href="#" onclick="document.getElementById(&#39;enthalt-full&#39;).style.display=&#39;inline&#39;;document.getElementById(&#39;enthalt-summary&#39;).style.display=&#39;none&#39;;return false;" style="color:var(--amber);text-decoration:none;">[mehr ▾]</a></span>
@@ -764,7 +767,7 @@
       <div id="wfm-wrap" style="font-family:var(--mono);">
         <div id="wfm-progress-wrap" style="margin-bottom:16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span style="font-size:12px;color:var(--text2);">BEREITSCHAFTSGRAD</span>
+            <span style="font-size:12px;color:var(--text2);">Davon vorhanden</span>
             <span id="wfm-pct" style="font-size:13px;font-weight:700;color:var(--amber);">0%</span>
           </div>
           <div style="height:6px;background:var(--bg3);border-radius:3px;">
@@ -1025,7 +1028,7 @@
 </div>
 <div class="inhalt-group-body">
 <div class="bullet-list">
-<div class="bullet-item"><span class="bullet-arrow">▸</span><span><a href="#checklist"><strong>Checklisten &amp; Bereitschaftsstatus</strong>: Alle 12 Listen · Fortschritt · Export</a></span></div>
+<div class="bullet-item"><span class="bullet-arrow">▸</span><span><a href="#checklist"><strong>Checklisten &amp; Bereitschaftsstatus</strong>: Alle Listen · Fortschritt · Export</a></span></div>
 <div class="bullet-item"><span class="bullet-arrow">▸</span><span><a href="#quellen"><strong>Quellen &amp; Bücher</strong>: 30 kuratierte Quellen mit Kommentar</a></span></div>
 <div class="bullet-item"><span class="bullet-arrow">▸</span><span><a href="#shops"><strong>Shops &amp; Bezugsquellen</strong>: Geprüfte Händler · Deutschland · Europa</a></span></div>
 </div>
@@ -1041,6 +1044,7 @@
   <p class="body-text">Eine Liste, keine Auswahl. Wer neu ist, braucht keinen Vergleich von zwölf Schlafsäcken, sondern einen Rucksack, der morgen fertig im Flur steht. Diese Liste folgt der Notgepäck-Empfehlung des Bundesamts für Bevölkerungsschutz (BBK) und ergänzt sie um fünf Kleinteile. Sie reicht für etwa 72 Stunden in einer Notunterkunft oder bei Verwandten. Wer danach tiefer einsteigen will, liest <a href="#bug-out-bag" onclick="navTo('bug-out-bag',null);return false;" style="color:var(--amber);">Bug-Out-Bag</a>.</p>
   <div class="info-box">SO IST DIE LISTE ZU LESEN: Hinter jedem Posten steht die Herkunft. „BBK" heißt, der Posten steht in der Notgepäck-Liste des Bundesamts. „BBK laut Stiftung Warentest" steht in der Zusammenfassung der Stiftung Warentest vom 05.02.2026. „GREIF" ist ein Zusatz dieses Handbuchs. Gewichte und Preise stammen aus den Tabellen dieses Handbuchs (Stand September 2026) und sind Richtwerte. Wo nichts steht, hat fast jeder den Gegenstand schon zu Hause. Die Haken werden auf diesem Gerät gespeichert.</div>
   <div id="pack-liste" class="subsection">Die Liste. 27 Posten.</div>
+  <div class="cl-progress-wrap" id="pack-sum"><div class="cl-kopf"><span class="cl-count">0 von 27 gepackt</span><span class="cl-gesamt"></span></div><div class="cl-progress-bar-bg"><div class="cl-progress-bar"></div></div></div>
   <div class="pack-list" id="pack-list">
     <div class="pack-group">Tragen</div>
     <div class="pack-row"><input type="checkbox" class="pack-cb" data-pack="p01" aria-label="Rucksack gepackt"><span class="pack-main"><strong>Rucksack</strong> <span class="pack-req">30 bis 45 Liter, Hüftgurt, gepolsterte Träger. Ein vorhandener Wander- oder Schulrucksack reicht für den Anfang. Die Literangabe ist eine Empfehlung dieses Handbuchs, das BBK nennt keine.</span></span><span class="pack-meta">vorhanden oder Preis variiert · BBK</span></div>
@@ -1077,7 +1081,6 @@
     <div class="pack-row"><input type="checkbox" class="pack-cb" data-pack="p26" aria-label="Trillerpfeife gepackt"><span class="pack-main"><strong>Trillerpfeife</strong> <span class="pack-req">Ohne Kugel, damit sie auch nass funktioniert</span></span><span class="pack-meta">0,01 kg · bis etwa 5 EUR · GREIF</span></div>
     <div class="pack-row"><input type="checkbox" class="pack-cb" data-pack="p27" aria-label="Große Müllbeutel, 5 Stück gepackt"><span class="pack-main"><strong>Große Müllbeutel, 5 Stück</strong> <span class="pack-req">Regenschutz, Schmutzwäsche, Abfall</span></span><span class="pack-meta">0,05 kg · bis etwa 5 EUR · GREIF</span></div>
   </div>
-  <div class="pack-sum" id="pack-sum">0 von 27 gepackt</div>
   <div class="tip-box">RICHTWERTE: Die 15 bepreisten Posten kosten zusammen etwa 244 bis 509 Euro, wenn man alles neu kauft. Sie wiegen zusammen rund 4,22 bis 4,72 kg. Dazu kommen Rucksack, Kleidung, Radio und Hygieneartikel. Das BBK nennt kein Höchstgewicht. Seine Regel ist, dass man es ohne fremde Hilfe längere Zeit tragen kann. Vorher ausprobieren (siehe <a href="#probelauf-ueben" onclick="navTo('probelauf-ueben',null);return false;" style="color:var(--amber);">Üben: der Probelauf</a>).</div>
   <figure class="fig fig-k" id="abb-rucksack-packen"><svg viewBox="0 0 480 400" role="img" aria-label="Rucksack im Schnitt mit Zonen für leichte, schwere und mittelschwere Ausrüstung"><defs></defs><g transform="translate(-78 -22) scale(1)"><path d="M120 40 q-30 20 -26 70 q4 60 -6 120 q-8 50 10 90" fill="none" stroke="#9a7454" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M132 60 q0 -20 24 -20 L282 40 q30 0 30 30 L318 340 q0 18 -20 18 L150 358 q-18 0 -18 -18 z" fill="#d8cfba" stroke="#1c1a16" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path><rect x="140" y="48" width="166" height="52" rx="10" fill="#c8d9a8" stroke="#1c1a16" stroke-width="1.6"></rect><rect x="140" y="106" width="84" height="170" rx="6" fill="#d98a5a" stroke="#1c1a16" stroke-width="1.6"></rect><rect x="230" y="106" width="76" height="170" rx="6" fill="#e8c458" stroke="#1c1a16" stroke-width="1.6"></rect><rect x="140" y="282" width="166" height="66" rx="10" fill="#9fc1d8" stroke="#1c1a16" stroke-width="1.6"></rect><circle cx="182" cy="144" r="7" fill="#1c1a16" stroke="#1c1a16" stroke-width="1"></circle></g><text x="145" y="58" class="fs" text-anchor="middle">Kleinkram</text><text x="104" y="160" class="fl" text-anchor="middle">schwer</text><text x="190" y="166" class="fl" text-anchor="middle">mittel</text><text x="145" y="298" class="fl" text-anchor="middle">leicht</text><text x="8" y="356" class="fs" text-anchor="start">Rücken</text><rect x="258" y="22" width="20" height="20" rx="3" fill="#c5d8a4" stroke="#1c1a16" stroke-width="1.6" /><text x="288" y="38" class="fl" text-anchor="start">Deckelfach</text><text x="288" y="57" class="fs" text-anchor="start">Karte, Lampe, Snack,</text><text x="288" y="73" class="fs" text-anchor="start">Regenschutz</text><rect x="258" y="98" width="20" height="20" rx="3" fill="#d98a5b" stroke="#1c1a16" stroke-width="1.6" /><text x="288" y="114" class="fl" text-anchor="start">Nah am Rücken</text><text x="288" y="133" class="fs" text-anchor="start">Wasser, Essen, Zelt,</text><text x="288" y="149" class="fs" text-anchor="start">auf Schulterhöhe</text><rect x="258" y="174" width="20" height="20" rx="3" fill="#e8c257" stroke="#1c1a16" stroke-width="1.6" /><text x="288" y="190" class="fl" text-anchor="start">Außen und oben</text><text x="288" y="209" class="fs" text-anchor="start">Mittelschweres</text><text x="288" y="225" class="fs" text-anchor="start">wie Kleidung</text><rect x="258" y="250" width="20" height="20" rx="3" fill="#9dc0d8" stroke="#1c1a16" stroke-width="1.6" /><text x="288" y="266" class="fl" text-anchor="start">Unten</text><text x="288" y="285" class="fs" text-anchor="start">Leichtes, Weiches</text><text x="288" y="301" class="fs" text-anchor="start">wie Schlafsack</text><circle cx="268" cy="326" r="6" fill="#1c1a16" stroke="none" stroke-width="0" /><text x="288" y="331" class="fl" text-anchor="start">Schwerpunkt</text><text x="240" y="386" class="fs" text-anchor="middle">Außen wenig festschnallen, Seiten gleich beladen</text></svg><figcaption><b>ABB. · RUCKSACK RICHTIG PACKEN</b><br>Der Schwerpunkt gehört nah an den Körper und etwa auf Schulterhöhe. Dann zieht der Rucksack nicht nach hinten und lässt sich stundenlang tragen. Unten Leichtes wie den Schlafsack, in die Mitte nah am Rücken das Schwere, außen und oben Mittelschweres, ins Deckelfach alles, was man unterwegs schnell braucht. Nach der Packanleitung des Herstellers Deuter.</figcaption></figure>
 
@@ -1292,7 +1295,7 @@
   </table></div>
   <div class="tip-box">FAUSTREGEL: Alles was im Notfall das Leben sichert → Marke. Alles was nur Komfort oder Organisation betrifft → gerne günstig.</div>
   <div class="warning-box">VERFÜGBARKEIT &amp; TIMING: Bei steigender Nachfrage, etwa bei geopolitischen Krisen, sind Wasserfilter, Schlafsäcke und Notfallausrüstung oft als Erstes ausverkauft oder massiv verteuert. Dieses Setup hat mehrere Jahre Aufbau und Testing erfordert. Früh, schrittweise und ohne Panik beginnen. Wer wartet bis es brennt, findet leere Regale.</div>
-  <div class="inline-cl-wrap"><div id="icl-bob"></div></div>
+  <div id="icl-bob"></div>
   <p style="font-size:11px;color:var(--text2);margin-top:8px;border-top:1px solid var(--border);padding-top:6px;">Siehe auch: <a href="#kleidung-ausruestung" onclick="navTo('kleidung-ausruestung',null);return false;" style="color:var(--amber);">Kleidung & Ausrüstung: Schichtprinzip & Marken</a></p>
   <p style="font-size:11px;color:var(--text2);margin-top:8px;border-top:1px solid var(--border);padding-top:6px;">Siehe auch: <a href="#fluessigkeiten-bob" onclick="navTo('fluessigkeiten-bob',null);return false;" style="color:var(--amber);">Flüssigkeiten & BOB: Wasserfilter & Kompaktsysteme</a></p>
 </section>
@@ -2495,7 +2498,7 @@
   </table></div>
   <div class="tip-box">FRIO WALLET: Die günstigste Lösung für Insulin ohne Strom. Beutel mit Kristallen, die durch Wasser aktiviert werden und durch Verdunstung kühlen. Hält 45 bis 75 Stunden bei bis zu 37°C Außentemperatur auf unter 26°C. Kostet 20 bis 40 EUR, wiegt 60g. Jeder Insulinabhängige sollte einen im BOB haben. <span class="praxis">✓ @greif_xpedition</span></div>
 
-  <div class="inline-cl-wrap"><div id="icl-medizin"></div></div>
+  <div id="icl-medizin"></div>
 
   <h3>Brandwunden &amp; Schussverletzungen</h3>
   <div class="subsection">Verbrennungsgrade erkennen. Schusswunden stabilisieren.</div>
@@ -3818,7 +3821,7 @@
 
   <div class="tip-box">TECHNISCHE GRUNDREGEL: Jedes Gerät im Kit braucht einen analogen Fallback. GPS-Uhr: analoge Uhr + Karte. Smartphone-Navigation: gedruckte Karte. Digitalfunk: PMR-Gerät. Nie in ein einziges technisches System vertrauen.</div>
 
-  <div class="inline-cl-wrap"><div id="icl-energie"></div></div>
+  <div id="icl-energie"></div>
   <p style="font-size:11px;color:var(--text2);margin-top:8px;border-top:1px solid var(--border);padding-top:6px;">Siehe auch: <a href="#energie-strom" onclick="navTo('energie-strom',null);return false;" style="color:var(--amber);">Energie & Strom: Autarke Versorgung</a></p>
   <p style="font-size:11px;color:var(--text2);margin-top:8px;border-top:1px solid var(--border);padding-top:6px;">Siehe auch: <a href="#kommunikation-krise" onclick="navTo('kommunikation-krise',null);return false;" style="color:var(--amber);">Kommunikation in der Krise</a></p>
   <p style="font-size:11px;color:var(--text2);margin-top:8px;border-top:1px solid var(--border);padding-top:6px;">Siehe auch: <a href="#digitale-vorbereitung" onclick="navTo('digitale-vorbereitung',null);return false;" style="color:var(--amber);">Digitale Vorbereitung</a></p>
@@ -4555,7 +4558,7 @@
       <tr><td>Tiefbrunnen (Rammbrunnen)</td><td>50 bis 500 Liter/Tag</td><td>Hoch</td><td>Stahlrohr (ca. 3cm Durchmesser) mit Spitze und Siebfilter per Rammschlag in den Boden treiben. Bis 10 Meter mit einfachem Werkzeug machbar. Handpumpe aufsetzen. Grundwasserkarten der eigenen Region vorab recherchieren (LGRB-Karte, kostenlos online). Investition ca. 200 bis 400 EUR Material.</td></tr>
     </tbody>
   </table></div>
-  <div class="inline-cl-wrap"><div id="icl-wasser"></div></div>
+  <div id="icl-wasser"></div>
   <p style="font-size:11px;color:var(--text2);margin-top:8px;border-top:1px solid var(--border);padding-top:6px;">Siehe auch: <a href="#wildnis-bushcraft" onclick="navTo('wildnis-bushcraft',null);return false;" style="color:var(--amber);">Wildnis &amp; Bushcraft: Wasser im Gelände finden und gewinnen</a> · <a href="#urban-mietwohnung" onclick="navTo('urban-mietwohnung',null);return false;" style="color:var(--amber);">Mietwohnung: Wasser in der Stadt</a> · <a href="#energie-strom" onclick="navTo('energie-strom',null);return false;" style="color:var(--amber);">Energie &amp; Strom</a></p>
   <!-- themenseite --><p class="themen-link" style="font-size:13px;color:var(--text2);margin-top:14px;">Zum Weiterleiten gibt es <a href="https://greif-xpedition.subvrsv.de/themen/wasservorrat.html" style="color:var(--amber);">Wie viel Wasser pro Person? Vorrat, Lagerung, Aufbereitung</a> als eigene Seite.</p><!-- /themenseite -->
 </section>
@@ -4669,7 +4672,7 @@
 
   <div class="tip-box">BOLLERWAGEN IM KOFFERRAUM: Ein zusammenklappbarer Bollerwagen (Profi-Ausführung mit Luftreifen, ca. 50–80 EUR) ermöglicht Transport von 50–100 kg Ausrüstung zu Fuß wenn das Fahrzeug ausfällt. Powerstation, Wasserkanister, Nahrungsvorrat sind allein nicht tragbar, mit Bollerwagen aber handhabbar. Einer der klügsten Kofferraum-Investitionen. <span class="praxis">✓ @greif_xpedition</span></div>
 
-  <div class="inline-cl-wrap"><div id="icl-fahrzeug"></div></div>
+  <div id="icl-fahrzeug"></div>
 
   <div class="subsection">Winter-Checkliste Fahrzeug (Oktober bis April)</div>
   <div class="bullet-list">
@@ -6027,7 +6030,7 @@
   <div class="info-box">POLIZEI EMPFEHLUNG: Die Polizeiliche Kriminalprävention empfiehlt: k-einbruch.de für kostenlose Beratung zu Sicherheitsprodukten. Produkte mit dem Gütesiegel "Einbruchhemmend nach DIN EN 1627 RC2" bieten nachgewiesenen Widerstand von mindestens 3 Minuten gegen Hebelwerkzeug.</div>
 
   <p style="font-size:11px;color:var(--text2);margin-top:8px;border-top:1px solid var(--border);padding-top:6px;">Siehe auch: <a href="#krieg-unruhen" onclick="navTo('krieg-unruhen',null);return false;" style="color:var(--amber);">Sozialer Zusammenbruch: Was gesellschaftlich passiert</a></p>
-  <div class="inline-cl-wrap"><div id="icl-sicherheit"></div></div>
+  <div id="icl-sicherheit"></div>
 </section>
 
 <section id="selbstverteidigung" class="chapter" data-tags="sicherheit">
@@ -11492,6 +11495,7 @@
 
   <div id="eb-vorrat" class="subsection">Der Mikronährstoff-Notfallvorrat. Zum Abhaken.</div>
   <div class="info-box">Die Mengen gelten für eine Person und ein Jahr. Die Haken werden auf diesem Gerät gespeichert und bleiben auch offline erhalten. Wo der Haken fehlt, entsteht die typische Lücke. Wer monatelang fast nur weißen Reis ohne Hülsenfrüchte isst, riskiert B1-Mangel. Ohne Fisch und ohne jodiertes Salz fehlt Jod. Preise sind Richtwerte, Stand September 2026.</div>
+  <div class="cl-progress-wrap" id="mikro-sum"><div class="cl-kopf"><span class="cl-count">0 von 13 im Lager</span><span class="cl-gesamt"></span></div><div class="cl-progress-bar-bg"><div class="cl-progress-bar"></div></div></div>
   <div class="pack-list" id="mikro-list">
     <div class="pack-group">Tabletten und Zusätze</div>
     <div class="pack-row"><input type="checkbox" class="mikro-cb pack-cb" data-mikro="m01" aria-label="Multivitamin vorhanden"><span class="pack-main"><strong>Multivitamin</strong> <span class="pack-req">Eine Tablette täglich. Deckt die meisten Vitamine und Mineralstoffe breit ab.</span></span><span class="pack-meta">365 Stück · bis etwa 20 EUR</span></div>
@@ -11510,7 +11514,6 @@
     <div class="pack-row"><input type="checkbox" class="mikro-cb pack-cb" data-mikro="m12" aria-label="Gusseisenpfanne vorhanden"><span class="pack-main"><strong>Gusseisenpfanne</strong> <span class="pack-req">Erhöht den Eisengehalt der Speisen messbar, am stärksten bei sauren, feuchten Gerichten wie Tomatensoße.</span></span><span class="pack-meta">einmalig</span></div>
     <div class="pack-row"><input type="checkbox" class="mikro-cb pack-cb" data-mikro="m13" aria-label="Getrocknete Brennnessel vorhanden"><span class="pack-main"><strong>Getrocknete Brennnessel</strong> <span class="pack-req">Für Tee und Suppe. Eisen, Vitamin C, Kalzium. Lässt sich im Sommer selbst sammeln und trocknen.</span></span><span class="pack-meta">nach Bedarf</span></div>
   </div>
-  <div class="pack-sum" id="mikro-sum">0 von 13 im Lager</div>
 
   <div class="subsection">Energiedichte im Mangel. Warum Fett überlebt.</div>
   <p class="body-text">Im Mangelszenario zählt jedes Gramm. Wer die Energiedichte von Lebensmitteln kennt, wählt besser: was am wenigsten wiegt und am meisten leistet. Das ist keine Diätfrage, sondern Überlebensstrategie.</p>
@@ -12205,6 +12208,7 @@
 <div class="table-wrap no-search"><table>
 <thead><tr><th>Version</th><th>Was geändert</th></tr></thead>
 <tbody>
+<tr><td>V45.51 (Dezember 2026)</td><td>Alle Checklisten zählen zum Bereitschaftsgrad, auch Standard-Rucksack, Mikronährstoffe und „Was fehlt mir noch?“. Der Stand ist immer sichtbar, am Handy in der Leiste oben, und erscheint nach jedem Haken. Jede Liste hat einen eigenen Zähler, Wasservorrat, Fahrzeug und Sicherheit zeigen die passende Liste.</td></tr>
 <tr><td>V45.50 (Dezember 2026)</td><td>Startseite mit Logo ganz oben. Das Notfall-Band entfällt, der Notfall-Knopf unten rechts und in der Handy-Leiste genügt.</td></tr>
 <tr><td>V45.49 (Dezember 2026)</td><td>Neuer einheitlicher Stil für Startseite, Kapitel und Navigation. Ruhige Überschriften und Tabellen, Navigation ohne Kapitelfarben, größere Schrift bei Kleintexten, am Handy bleibt alles Bedienbare als Knopf erkennbar.</td></tr>
 <tr><td>V45.48 (Dezember 2026)</td><td>Jagdkapitel geprüft und korrigiert (Krankheiten vom Wild, Garen, Haltbarkeit, Kalorien, Angelregeln, Rechtslage), Bauanleitung für Schlingen entfernt, Rechtsstatus der JPX6 geklärt.</td></tr>
@@ -12337,12 +12341,12 @@
   <div id="total-progress-wrap" style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:16px 20px;margin-bottom:24px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <span style="font-size:13px;color:var(--text);font-weight:600;">Gesamt-Fortschritt</span>
-      <span id="total-count" style="font-size:12px;color:var(--amber);font-family:var(--mono);">0 / 119 erledigt (0%)</span>
+      <span id="total-count" style="font-size:12px;color:var(--amber);font-family:var(--mono);">0 / 192 erledigt (0%)</span>
     </div>
     <div style="height:6px;background:var(--border2);border-radius:3px;">
       <div id="total-bar" style="height: 6px; background: var(--amber); border-radius: 3px; width: 0%; transition: width 0.4s;"></div>
     </div>
-    <div style="margin-top:8px;font-size:12px;color:var(--text3);font-family:var(--mono);">Alle 12 Checklisten zusammen</div>
+    <div style="margin-top:8px;font-size:12px;color:var(--text3);font-family:var(--mono);">Alle Listen auf dieser Seite, dazu <a href="#standard-rucksack" onclick="navTo('standard-rucksack',null);return false;" style="color:var(--amber);">Standard-Rucksack</a>, <a href="#mikro-list" style="color:var(--amber);">Mikronährstoffe</a> und <a href="#was-fehlt" onclick="navTo('cover',null);openTool('was-fehlt');return false;" style="color:var(--amber);">Was fehlt mir noch?</a></div>
   </div>
   <div class="section-banner"><h2>Checklisten. Bereitschaftsstatus</h2><p>Alle Systeme auf einen Blick, interaktiv abhaken</p><span class="kap-meta">1 Min Lesezeit · Stand September 2026</span></div>
 
@@ -12383,7 +12387,7 @@
   <div id="cl13"></div>
 </section>
 
-<script src="handbuch.js?v=586660eca5"></script>
+<script src="handbuch.js?v=8c44380f6a"></script>
 </main>
 <script>
 // ── PWA SERVICE WORKER REGISTRATION ──
@@ -12467,6 +12471,6 @@ window.addEventListener('DOMContentLoaded', updateInstallBtn);
   <button onclick="swReload()" style="background:var(--amber);border:none;color:#1a1a1a;font-family:monospace;font-size:11px;font-weight:700;cursor:pointer;padding:4px 14px;border-radius:3px;">Jetzt aktualisieren</button>
   <button onclick="document.getElementById('sw-update-banner').style.display='none'" style="background:transparent;border:1px solid rgba(200,230,160,0.4);color:#c8e6a0;font-family:monospace;font-size:11px;cursor:pointer;padding:4px 10px;border-radius:3px;">Später</button>
 </div>
-<script src="handbuch2.js?v=43bf93f406"></script>
+<script src="handbuch2.js?v=42f559b3a2"></script>
 </body></html
   >
