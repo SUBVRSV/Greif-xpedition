@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GREIF XPEDITION Krisenhandbuch V45.55 -->
+<!-- GREIF XPEDITION Krisenhandbuch V45.56 -->
 <html lang="de"><head><script>!function(){try{var t=localStorage.getItem("theme");document.body&&t==="dark"&&document.body.classList.remove("light-mode")}catch(e){}}();</script><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2950,6 +2950,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   :root body.light-mode #sidebar .nav-link.active{background:#e2d6bb}
   :root body .nav-link.read::before{color:var(--text3);left:8px}
   :root body .nav-link.is-new:not(.read)::after,:root body .nav-link.is-upd:not(.is-new)::after{content:'neu';background:none;border:0;color:var(--text3);font:500 12.5px var(--sans);letter-spacing:0}
+  :root body .nav-link.is-new:not(.read),:root body #sidebar .nav-link.is-new:not(.read){padding-right:46px}
   :root body .nav-link.is-upd:not(.is-new)::after{content:none}
   :root body #sidebar .nav-link.is-upd:not(.is-new){padding-right:10px}
   :root body #nav-start-link{border:0;font-weight:500}
@@ -3235,7 +3236,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 <nav id="sidebar" aria-label="Hauptnavigation">
   <div id="sidebar-header">
     <a href="#cover" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" title="Zum Anfang" style="display:block;cursor:pointer;"><img src="data:image/webp;base64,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" alt="GREIF" width="732" height="188" style="width:100%;max-width:180px;height:auto;display:block;margin:4px 0 12px;"></a>
-    <div class="title" style="font-size:12px;color:#aaa;letter-spacing:1px;">Survival &amp; Krisenvorsorge V45.55</div>
+    <div class="title" style="font-size:12px;color:#aaa;letter-spacing:1px;">Survival &amp; Krisenvorsorge V45.56</div>
 
   </div>
 <div id="read-progress-wrap">
@@ -3565,7 +3566,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="cover-title">KRISENVORSORGE</div>
   <div class="cover-divider"></div>
   <div class="cover-subtitle">GREIF XPEDITION Krisenhandbuch</div>
-  <details id="start-ueber" class="start-ueber-box"><summary>Über das Handbuch · V45.55 · Änderungen</summary>
+  <details id="start-ueber" class="start-ueber-box"><summary>Über das Handbuch · V45.56 · Änderungen</summary>
   <div class="cover-tagline" style="font-size:13px;letter-spacing:1px;color:var(--amber);font-weight:600;margin-bottom:6px;">Wahrscheinlich das umfangreichste kostenlose deutschsprachige Handbuch zu Survival &amp; Krisenvorsorge.</div>
 <div style="margin:20px 0 28px 0;padding:14px 18px;border-left:3px solid var(--amber);background:var(--bg2);font-family:var(--mono);font-size:12px;line-height:1.6;">
   <div style="color:var(--text2);">
@@ -3582,7 +3583,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
   <div class="cover-update-notice" id="cover-notice">
     <span class="update-dot"></span>
-    <strong>V45.55</strong> (Dezember 2026) · Fotos giftiger Pflanzen neben ihren essbaren Doppelgängern (Wildnis, Jagd), klein als Vorschau, Antippen öffnet groß. Merkmale bei Bärlauch, Maiglöckchen, Herbstzeitlose und Tollkirsche berichtigt. Gefährliche Stellen berichtigt, unter anderem Lawine, Eisdicke, Bleiche mit Säure, Atemluft im abgedichteten Raum und Vergiftung beim Haustier. Kocher mit Flamme gehören überall nur noch ins Freie. Die Zurück-Taste führt nach einem Sprung an die verlassene Stelle, die Suche versteht ganze Sätze und Tippfehler, das Suchfeld bleibt in der Navigation oben. Vorratsplaner rechnet mit 2 Liter Trink- und Kochwasser und zeigt das Hygienewasser getrennt. Familienplan ohne doppelte Felder, am Handy vollständig sichtbar und beim Speichern des Stands dabei. Dazu viele Zahlen, Radiofrequenzen und Schreibfehler. Checklisten als eine Sammelliste mit Filter für alles, Offenes und Erledigtes. Punkte aus mehreren Listen werden nur einmal abgehakt und zählen einmal, der Bereitschaftsgrad umfasst dadurch 168 Punkte. Die Adresse im Browser zeigt immer das aktuelle Kapitel. In der Navigation stehen Bereitschaftsgrad und Lesefortschritt ganz oben, „Neu im Handbuch“ ist zugeklappt. Wissens-USB mit direkten Downloadlinks zu Kiwix, Wikipedia, BBK-Ratgeber, Checklisten und Erste-Hilfe-Anleitung. Das Handbuch gibt es dort als eine einzige Datei für den Stick. Größen der Wikipedia-Dateien und das Dateiformat für USB-Sticks korrigiert. Alle Checklisten zählen zum Bereitschaftsgrad, auch Standard-Rucksack, Mikronährstoffe und „Was fehlt mir noch?“. Der Stand ist immer sichtbar, am Handy in der Leiste oben, und erscheint nach jedem Haken. Jede Liste hat einen eigenen Zähler, Wasservorrat, Fahrzeug und Sicherheit zeigen die passende Liste. Startseite mit Logo ganz oben. Das Notfall-Band entfällt, der Notfall-Knopf unten rechts und in der Handy-Leiste genügt. Neuer einheitlicher Stil für Startseite, Kapitel und Navigation. Ruhige Überschriften und Tabellen, Navigation ohne Kapitelfarben, größere Schrift bei Kleintexten, am Handy bleibt alles Bedienbare als Knopf erkennbar. Jagdkapitel geprüft und korrigiert (Krankheiten vom Wild, Garen, Haltbarkeit, Kalorien, Angelregeln, Rechtslage), Bauanleitung für Schlingen entfernt, Rechtsstatus der JPX6 geklärt. Navigation klappt in schmalen Fenstern und auf Tablets wieder zu, sobald in den Text oder auf ein Kapitel geklickt wird. Kapitelköpfe neu gestaltet, als ruhige Box mit größerem Titel, Lesezeit und Stand in einer Zeile und einheitlichen Symbolen für Favorit, Link und Druck. Die Hauptseite ist um rund 370 KB kleiner, weil Gestaltung, Schriften, Skripte und Logo jetzt in eigenen Dateien liegen. Inhalt und Aussehen sind gleich, das Handbuch läuft weiter offline. Navigation bleibt in schmalen Fenstern und auf Tablets neben dem Text offen, bis sie geschlossen wird. Die 23 älteren Zeichnungen sind für das Handy neu angeordnet und haben dort deutlich größere Schrift. Einkochen korrigiert. Fast alles Gemüse braucht wie Fleisch und Fisch 121 °C unter Druck oder Säure, das normale Wasserbad reicht nicht (Botulismus). Gesundheitskapitel tragen den Hinweis, dass sie nicht ärztlich geprüft sind. Zehn Themen gibt es jetzt auch als eigene Seite zum Weiterleiten, darunter Wasservorrat, Notfallrucksack und Stromausfall. Der Link steht am Ende des jeweiligen Kapitels. 15 neue Zeichnungen, unter anderem zu Knochenbruch, Tourniquet, Verschlucken, Türsicherung, Schutzraum, Wasserfilter, Kompass und Gewitter.</div>
+    <strong>V45.56</strong> (Dezember 2026) · 16 weitere gefährliche Stellen berichtigt, unter anderem Gastest mit Flamme vor Höhlen, FFP2-Masken bei Gasen, Türen bei Feuer, Bewusstlosigkeit und Dichtungen am Gaskocher. Falsche Angaben zu Berlin 2025, Kernkraftwerken, Schengen und Katastrophenrecht korrigiert, dazu viele Schreibfehler. Fotos giftiger Pflanzen neben ihren essbaren Doppelgängern (Wildnis, Jagd), klein als Vorschau, Antippen öffnet groß. Merkmale bei Bärlauch, Maiglöckchen, Herbstzeitlose und Tollkirsche berichtigt. Gefährliche Stellen berichtigt, unter anderem Lawine, Eisdicke, Bleiche mit Säure, Atemluft im abgedichteten Raum und Vergiftung beim Haustier. Kocher mit Flamme gehören überall nur noch ins Freie. Die Zurück-Taste führt nach einem Sprung an die verlassene Stelle, die Suche versteht ganze Sätze und Tippfehler, das Suchfeld bleibt in der Navigation oben. Vorratsplaner rechnet mit 2 Liter Trink- und Kochwasser und zeigt das Hygienewasser getrennt. Familienplan ohne doppelte Felder, am Handy vollständig sichtbar und beim Speichern des Stands dabei. Dazu viele Zahlen, Radiofrequenzen und Schreibfehler. Checklisten als eine Sammelliste mit Filter für alles, Offenes und Erledigtes. Punkte aus mehreren Listen werden nur einmal abgehakt und zählen einmal, der Bereitschaftsgrad umfasst dadurch 168 Punkte. Die Adresse im Browser zeigt immer das aktuelle Kapitel. In der Navigation stehen Bereitschaftsgrad und Lesefortschritt ganz oben, „Neu im Handbuch“ ist zugeklappt. Wissens-USB mit direkten Downloadlinks zu Kiwix, Wikipedia, BBK-Ratgeber, Checklisten und Erste-Hilfe-Anleitung. Das Handbuch gibt es dort als eine einzige Datei für den Stick. Größen der Wikipedia-Dateien und das Dateiformat für USB-Sticks korrigiert. Alle Checklisten zählen zum Bereitschaftsgrad, auch Standard-Rucksack, Mikronährstoffe und „Was fehlt mir noch?“. Der Stand ist immer sichtbar, am Handy in der Leiste oben, und erscheint nach jedem Haken. Jede Liste hat einen eigenen Zähler, Wasservorrat, Fahrzeug und Sicherheit zeigen die passende Liste. Startseite mit Logo ganz oben. Das Notfall-Band entfällt, der Notfall-Knopf unten rechts und in der Handy-Leiste genügt. Neuer einheitlicher Stil für Startseite, Kapitel und Navigation. Ruhige Überschriften und Tabellen, Navigation ohne Kapitelfarben, größere Schrift bei Kleintexten, am Handy bleibt alles Bedienbare als Knopf erkennbar. Jagdkapitel geprüft und korrigiert (Krankheiten vom Wild, Garen, Haltbarkeit, Kalorien, Angelregeln, Rechtslage), Bauanleitung für Schlingen entfernt, Rechtsstatus der JPX6 geklärt. Navigation klappt in schmalen Fenstern und auf Tablets wieder zu, sobald in den Text oder auf ein Kapitel geklickt wird. Kapitelköpfe neu gestaltet, als ruhige Box mit größerem Titel, Lesezeit und Stand in einer Zeile und einheitlichen Symbolen für Favorit, Link und Druck. Die Hauptseite ist um rund 370 KB kleiner, weil Gestaltung, Schriften, Skripte und Logo jetzt in eigenen Dateien liegen. Inhalt und Aussehen sind gleich, das Handbuch läuft weiter offline. Navigation bleibt in schmalen Fenstern und auf Tablets neben dem Text offen, bis sie geschlossen wird. Die 23 älteren Zeichnungen sind für das Handy neu angeordnet und haben dort deutlich größere Schrift. Einkochen korrigiert. Fast alles Gemüse braucht wie Fleisch und Fisch 121 °C unter Druck oder Säure, das normale Wasserbad reicht nicht (Botulismus). Gesundheitskapitel tragen den Hinweis, dass sie nicht ärztlich geprüft sind. Zehn Themen gibt es jetzt auch als eigene Seite zum Weiterleiten, darunter Wasservorrat, Notfallrucksack und Stromausfall. Der Link steht am Ende des jeweiligen Kapitels. 15 neue Zeichnungen, unter anderem zu Knochenbruch, Tourniquet, Verschlucken, Türsicherung, Schutzraum, Wasserfilter, Kompass und Gewitter.</div>
 
   
   </div>
@@ -3591,7 +3592,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <div class="cover-meta-row"><span class="cover-meta-label">Klassifizierung</span><span class="cover-meta-value">Persönlich / Weitergeben</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Ziel</span><span class="cover-meta-value">28 Tage Basisziel. Langzeit-Ebene für Spezialisten.</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Zeitbedarf</span><span class="cover-meta-value">Lesen ≈ 14 h. Plan: 1 h pro Abend über 2 Wochen. Volle Umsetzung über 2-3 Monate.</span></div>
-    <div class="cover-meta-row"><span class="cover-meta-label">Ausgabe</span><span class="cover-meta-value">V45.55 // GREIF XPEDITION Krisenhandbuch</span></div>
+    <div class="cover-meta-row"><span class="cover-meta-label">Ausgabe</span><span class="cover-meta-value">V45.56 // GREIF XPEDITION Krisenhandbuch</span></div>
     <div class="cover-meta-row" style="font-size:12px;color:var(--text2);"><span class="cover-meta-label">Preise</span><span class="cover-meta-value">Stand September 2026, täglich änderbar, vor Kauf prüfen. Nächste Prüfung: Jan 2027</span></div>
     <div class="cover-meta-row"><span class="cover-meta-label">Enthält</span><span class="cover-meta-value">
 <span id="enthalt-summary">98 Kapitel: BOB, Nahrung, Wasser, Energie, Medizin, Sicherheit, Recht, Bushcraft, Hitzewelle, Naturgefahren, Krieg &amp; Unruhen, Gasausfall, Solarsturm, Lieferketten, KI-Desinformation, Digitale Identität... <a href="#" onclick="document.getElementById(&#39;enthalt-full&#39;).style.display=&#39;inline&#39;;document.getElementById(&#39;enthalt-summary&#39;).style.display=&#39;none&#39;;return false;" style="color:var(--amber);text-decoration:none;">[mehr ▾]</a></span>
@@ -4488,7 +4489,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="info-box">SYSTEM: Helikon-Tex Chest Pack. Kompatibel mit MOLLE-System. Direkt an BOB-Schulterriemen befestigbar. Gewicht vollgepackt: ca. 1,5 kg.</div>
   <div class="subsection">Tragedoktrin</div>
   <div class="bullet-list">
-    <div class="bullet-item"><span class="bullet-arrow">▸</span><span>Der Chest Pack wird IMMER getragen, auch ohne BOB.</span></div>
+    <div class="bullet-item"><span class="bullet-arrow">▸</span><span>In der Krise wird der Chest Pack immer getragen, auch ohne BOB. Im öffentlichen Raum gehören feststehende Messer über 12 cm Klinge und Einhandmesser in ein verschlossenes Behältnis (§ 42a WaffG), in Waffenverbotszonen gilt noch mehr. Details in <a href="#recht-krisenfall" onclick="navTo('recht-krisenfall');return false;" style="color:var(--amber);">Recht im Krisenfall</a>.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span>Inhalt = sofortiger Zugriff ohne jede Verzögerung.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span>Beim Ablegen des BOB: Chest Pack verbleibt am Körper.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span>Regelmäßig auf Vollständigkeit prüfen, vor jedem Ausgang kontrollieren.</span></div>
@@ -4769,7 +4770,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <thead><tr><th style="width:240px">Problem</th><th>Lösung</th></tr></thead>
     <tbody>
       <tr><td><strong>Wasser schneller abkochen</strong></td><td>Deckel auf den Topf spart 30–40% Zeit und Brennstoff. Kleiner Topf kocht schneller als großer: bei kleinen Mengen auf kleines Behältnis umfüllen.</td></tr>
-      <tr><td><strong>Kein Topf vorhanden</strong></td><td>Alufolie mehrfach gefaltet als Notfalltopf: hält Wasser und kann direkt auf Flamme gestellt werden. Eine Blechdose oder Konservendose lässt sich als Kochgefäß direkt über dem Feuer nutzen. Stein mit Mulde erhitzen und Wasser hineingeben.</td></tr>
+      <tr><td><strong>Kein Topf vorhanden</strong></td><td>Alufolie mehrfach gefaltet als Notfalltopf: hält Wasser und kann direkt auf Flamme gestellt werden. Eine Blechdose oder Konservendose lässt sich als Kochgefäß direkt über dem Feuer nutzen. Keine Steine erhitzen, feuchte können platzen.</td></tr>
       <tr><td><strong>Gaskocher bei Kälte unter -5°C schwach</strong></td><td>Kartusche vor der Benutzung in Körpernähe wärmen. Oder die Kartusche umgekehrt nutzen (Flüssiggas statt Gasphase), wenn der Kocher das unterstützt. Isobutangas (statt normales Butan) funktioniert bis -10°C.</td></tr>
       <tr><td><strong>Kocher läuft, aber Essen verbrennt</strong></td><td>Stein unter den Topf stellen (Abstand zur Flamme). Wasser in den Topf, Essen in Beutel darin erhitzen (Bain-Marie). Nie direkt auf kleinste Flamme: ungleichmäßige Wärmeverteilung.</td></tr>
       <tr><td><strong>Getrocknetes Essen dauert zu lang zum Quellen</strong></td><td>Abends einweichen, morgens kochen. Spart Brennstoff und Zeit. Reis und Linsen quellen über Nacht auf, brauchen dann nur noch 5 Minuten Kochzeit statt 20–30.</td></tr>
@@ -4819,7 +4820,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <tbody>
       <tr><td><strong>Zähne putzen ohne Zahnpasta</strong></td><td>Birkenreisig: Ast abbeißen, Fasern werden zur Bürste. Natron auf dem Finger entfernt Plaque effektiv. Holzkohle (fein gemahlen) als schwarzes Scheuerpulver: bleicht und reinigt. Kauen von Fenchelsamen oder Pfefferminze: neutralisiert Geruch.</td></tr>
       <tr><td><strong>Hände waschen ohne Seife</strong></td><td>Sand + Wasser: mechanische Reinigung entfernt einen Teil der Keime auch ohne Seife. Asche und Wasser sind alkalisch und wirken ähnlich wie Seife. Birkenrinde-Saft wirkt antiseptisch. Das Wichtigste ist die Mechanik, nicht die Chemie.</td></tr>
-      <tr><td><strong>WC im Freien hygienisch</strong></td><td>Mindestens 60m von Wasserquellen, Wegen und Lagerstellen entfernt. Katzenloch 15–20cm tief graben, danach mit Erde abdecken. Toilettenpapier verbrennen wenn möglich, sonst tief eingraben. Die Hände danach mit Sand und Wasser reinigen, dann desinfizieren.</td></tr>
+      <tr><td><strong>WC im Freien hygienisch</strong></td><td>Mindestens 60m von Wasserquellen, Wegen und Lagerstellen entfernt. Katzenloch 15–20cm tief graben, danach mit Erde abdecken. Toilettenpapier mit eingraben oder im Beutel mitnehmen, nicht verbrennen (Waldbrandgefahr). Die Hände danach mit Sand und Wasser reinigen, dann desinfizieren.</td></tr>
       <tr><td><strong>Geruch im Lager neutralisieren</strong></td><td>Holzkohle in offener Dose: bindet Gerüche. Natron auf Oberflächen neutralisiert. Verdünnter Essig als Spray tötet Geruchsbakterien. Rauch vom Lagerfeuer ist ein natürliches Desinfektionsmittel und hält auch Insekten fern.</td></tr>
     </tbody>
   </table></div>
@@ -6044,7 +6045,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <tbody>
       <tr><td>Seifentücher (Soap sheets)</td><td>Dünne Blättchen mit Seife getränkt. Mit Wasser schäumen sie wie normale Seife auf. Kein Auslaufen, kein Gewicht.</td><td>100 Stück in einer Kreditkarten-Dose: passt in jede Hosentasche. Suchbegriff ist "soap sheets travel" oder "Seifenblättchen". Unter 3 EUR.</td></tr>
       <tr><td>Soapy Tücher (Seife + Tuch in einem)</td><td>Feuchttücher mit Seife vorgetränkt. Reinigen Hände, Gesicht und Körper ohne Wasser. Ideal wenn kein Wasser verfügbar.</td><td>"Soapy towels" oder "soap wipes": meist 10 Stück einzeln verpackt. Sehr kompakt. Unter 5 EUR für 50 Stück.</td></tr>
-      <tr><td>Komprimierte Mini-Handtücher</td><td>Tablettengroße gepresste Vliestücher. Mit wenig Wasser entfalten sie sich zu vollwertigen Handtüchern (20x20 bis 30x30 cm).</td><td>100 Stück passen in eine Streichholzschachtel. Vielseitig als Handtuch, Waschlappen, Reinigungstuch und Notfall-Toilettenpapier. Unter 5 EUR.</td></tr>
+      <tr><td>Komprimierte Mini-Handtücher</td><td>Tablettengroße gepresste Vliestücher. Mit wenig Wasser entfalten sie sich zu vollwertigen Handtüchern (20x20 bis 30x30 cm).</td><td>Passen in jede Tasche. Vielseitig als Handtuch, Waschlappen, Reinigungstuch und Notfall-Toilettenpapier. Unter 5 EUR.</td></tr>
       <tr><td>Mini-Sonnencreme (Stick oder Tube)</td><td>Sonnenbrand im Feld ist kein Komfortproblem: schwächt, schmerzt, erhöht Infektionsrisiko. SPF 30+ Minimum.</td><td>Sonnencreme-Sticks (wie Lippenstift-Format) bei Temu: unter 2 EUR, kein Auslaufen, sehr leicht. Für Gesicht und Nacken.</td></tr>
       <tr><td>Trockenshampoo (Mini-Dose)</td><td>Reinigt und erfrischt Haare ohne Wasser. Reduziert Fettigkeit, verbessert Wohlbefinden deutlich.</td><td>Mini-Dosen (50–75 ml) bei Temu oder Drogeriemärkten. Alternativ funktioniert Babypuder oder Maisstärke ähnlich und ist günstiger.</td></tr>
       <tr><td>Mini-Zahnbürsten-Tücher</td><td>Fingeraufsatz aus Vlies mit Minzgeschmack. Zähne reinigen ohne Zahnbürste und ohne Wasser. Für den absoluten Notfall.</td><td>"Finger toothbrush wipes" oder "Zahnreinigungstücher": 30 Stück unter 3 EUR. Kein Ersatz für echtes Zähneputzen, aber besser als nichts.</td></tr>
@@ -6497,7 +6498,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td><strong>OsmAnd</strong><br><span style="font-size:11px;color:var(--text2);">Android & iOS</span></td><td>Kostenlos (7 Karten gratis, dann ca. 10 EUR/Jahr unbegrenzt)</td><td>Sehr detailliert (OpenStreetMap-Basis). GPX-Tracks importieren. Wanderwege, Reitwege, Feldwege sichtbar. Offline-Navigation mit Sprachausgabe. Koordinaten-Anzeige UTM. Contour-Lines als Plugin.</td><td>App installieren. In den Einstellungen Karten herunterladen. Eigene Region plus angrenzende Bundesländer. 500 MB bis 2 GB je nach Region. Contour-Lines-Plugin aktivieren für Höhenlinien.</td></tr>
       <tr><td><strong>Maps.me</strong><br><span style="font-size:11px;color:var(--text2);">Android & iOS</span></td><td>Kostenlos</td><td>Einfacher und schneller als OsmAnd. Gut für städtische Navigation. Fußwege, Fahrradrouten. Weniger Detailoptionen.</td><td>App installieren. Land auswählen, Karte herunterladen. Automatisch aktuell halten wenn WLAN vorhanden.</td></tr>
       <tr><td><strong>Google Maps offline</strong><br><span style="font-size:11px;color:var(--text2);">Android & iOS</span></td><td>Kostenlos</td><td>Bekannte Oberfläche. Geschäfte, Öffnungszeiten, POIs. Eingeschränkte Offline-Navigation.</td><td>In Google Maps: Profilbild > Offline-Karten > Eigene Karte auswählen und herunterladen. Nur bestimmte Bereiche möglich, max. ca. 120km Radius.</td></tr>
-      <tr><td><strong>Garmin Explore App</strong><br><span style="font-size:11px;color:var(--text2);">Ergänzung zu Garmin-Geräten</span></td><td>Kostenlos (Basis)</td><td>Synchronisation mit Garmin-GPS-Geräten. Tracks, Waypoints, topogar. Karten.</td><td>Nur sinnvoll wenn Garmin-Gerät vorhanden. App als Backup und Sync-Tool verwenden.</td></tr>
+      <tr><td><strong>Garmin Explore App</strong><br><span style="font-size:11px;color:var(--text2);">Ergänzung zu Garmin-Geräten</span></td><td>Kostenlos (Basis)</td><td>Synchronisation mit Garmin-GPS-Geräten. Tracks, Waypoints, topografische Karten.</td><td>Nur sinnvoll wenn Garmin-Gerät vorhanden. App als Backup und Sync-Tool verwenden.</td></tr>
     </tbody>
   </table></div>
   <div class="info-box">EMPFEHLUNG OFFLINE-KARTE: OsmAnd für ernsthafte Nutzung. Jetzt einrichten und die eigene Region + 50km Radius + angrenzende Regionen herunterladen. Contour-Lines-Plugin aktivieren. GPX-Track der eigenen Ausweichroute importieren. Diese Vorbereitung ist in 20 Minuten erledigt und kann entscheidend sein wenn das Mobilfunknetz ausfällt.</div>
@@ -6509,7 +6510,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <tbody>
       <tr><td><strong>1</strong></td><td><strong>Karte für Region herunterladen:</strong> OsmAnd öffnen → Menü (links oben) → Karten & Ressourcen → eigene Region auswählen → Herunterladen. Für DACH sind Deutschland (nach Bundesland), Österreich und Schweiz separat wählbar.</td><td>Einmal herunterladen, dann ohne Internet nutzbar. Bundesland ca. 200-500 MB.</td></tr>
       <tr><td><strong>2</strong></td><td><strong>Contour Lines aktivieren:</strong> Menü → Plugins → Geländekarte aktivieren → Karte & Ressourcen → Contour Lines für die Region herunterladen. Jetzt sind Höhenlinien sichtbar.</td><td>Nur nötig wenn Geländenavigation geplant. Für Stadtnavigation nicht nötig.</td></tr>
-      <tr><td><strong>3</strong></td><td><strong>GPX-Track aufzeichnen:</strong> Menü → Mein OsmAnd → Aufzeichnung starten (oder über die Karte: rotes Aufnahme-Symbol). Dann einfach die Route gehen, fahren oder fahren. Track wird automatisch gespeichert.</td><td>Einmal die Ausweichroute in Ruhe abfahren/abgehen. Dauert so lang wie die Route selbst.</td></tr>
+      <tr><td><strong>3</strong></td><td><strong>GPX-Track aufzeichnen:</strong> Menü → Mein OsmAnd → Aufzeichnung starten (oder über die Karte: rotes Aufnahme-Symbol). Dann einfach die Route gehen, radeln oder fahren. Track wird automatisch gespeichert.</td><td>Einmal die Ausweichroute in Ruhe abfahren/abgehen. Dauert so lang wie die Route selbst.</td></tr>
       <tr><td><strong>4</strong></td><td><strong>Track speichern und benennen:</strong> Aufzeichnung stoppen → Speichern → Dateinamen vergeben (z.B. "Route-Heim-Fuss-A", "Evakuierung-Nord", "Treffpunkt-B"). Datum im Namen ist hilfreich.</td><td>Tracks bleiben lokal gespeichert. Kein Cloud-Upload nötig oder erwünscht.</td></tr>
       <tr><td><strong>5</strong></td><td><strong>Track anzeigen lassen:</strong> Menü → Meine Orte → Tracks → gespeicherten Track auswählen → Auf Karte anzeigen. Track ist jetzt als farbige Linie auf der Offline-Karte sichtbar.</td><td>Mehrere Tracks gleichzeitig anzeigbar. A-Route blau, B-Route rot z.B.</td></tr>
       <tr><td><strong>6</strong></td><td><strong>Wegpunkte setzen:</strong> Langer Tipp auf Karte → Wegpunkt hinzufügen. Treffpunkte A, B und C als Wegpunkte speichern. Werden als Sterne auf der Karte angezeigt.</td><td>Wegpunkte mit GPS-Koordinaten und Beschreibung versehen. Exportierbar als GPX.</td></tr>
@@ -6960,7 +6961,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       </tr>
       <tr>
         <td>Satellite Messenger (Garmin inReach)</td>
-        <td>SMS und GPS-Tracking über Satellit. Funktioniert wo kein Mobilnetz mehr ist. Notfall-SOS weltwei.</td>
+        <td>SMS und GPS-Tracking über Satellit. Funktioniert wo kein Mobilnetz mehr ist. Notfall-SOS weltweit.</td>
         <td>Teures Abo (~15–50 EUR/Monat), aber einzige Option bei totalem Netzausfall abseits der Zivilisation.</td>
       </tr>
     </tbody>
@@ -7318,7 +7319,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     </tbody>
   </table></div>
 
-  <div class="warn-box">REALISTISCH BLEIBEN: Diese Maßnahmen sind relevant wenn staatliche Kontrolle zum Problem wird, in Krisenregionen, bei Evakuierungen oder politischen Unruhen. Im normalen DACH-Alltag ist der praktische Nutzen gering. Wer sich legal verhalt und keine Fahndung gegenüber steht, wird von diesen Systemen statistisch kaum betroffen. Die größere Bedrohung im Alltag ist der eigene Datenfussabdruck bei Google, Meta und Co., nicht die Polizeikamera am Bahnhof.</div>
+  <div class="warn-box">REALISTISCH BLEIBEN: Diese Maßnahmen sind relevant wenn staatliche Kontrolle zum Problem wird, in Krisenregionen, bei Evakuierungen oder politischen Unruhen. Im normalen DACH-Alltag ist der praktische Nutzen gering. Wer sich legal verhält und keine Fahndung gegenüber steht, wird von diesen Systemen statistisch kaum betroffen. Die größere Bedrohung im Alltag ist der eigene Datenfußabdruck bei Google, Meta und Co., nicht die Polizeikamera am Bahnhof.</div>
 
   <div class="tip-box">WICHTIGSTE ERKENNTNIS: Das Handy ist das effektivste Tracking-Tool, deutlich mehr als Gesichtserkennung. Wer im Ernstfall anonym bleiben will, lässt das Handy zuhause oder setzt es in den Flugmodus. Alles andere ist nachrangig. <span class="praxis">✓ @greif_xpedition</span></div>
 
@@ -8852,14 +8853,14 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Sofortmaßnahme:</strong> Alle Fenster und Türen schließen. Radio an. Kellerräume meiden, denn Gase sinken ab. Innenzimmer höherer Stockwerke sind sicherer als EG oder Keller.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Abdichten in 15 Min:</strong> Vorgeschnittene Plastikfolie + Gaffer-Tape über Fensterrahmen kleben. Türspalt: feuchtes Tuch. Lüftungsschlitze: Klebeband. Einen Raum priorisieren, nicht alle gleichzeitig.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Wie lange hält abgedichteter Raum:</strong> Ein Raum mit 20 m² hat rund 50 m³ Luft und reicht zwei ruhenden Personen etwa 12 Stunden. Bei vier Personen sind es 6 Stunden. Das ist überschlagen, nicht amtlich. Bei Kopfschmerzen oder Benommenheit in ein anderes Zimmer wechseln. Keine Kerzen und keine Kocher.</span></div>
-    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Wenn Verlassen nötig:</strong> Nur auf offizielle Anweisung. FFP2-Maske. Augen schützen (Brille). Kurzer Weg direkt zum Fahrzeug. Die Richtung ist quer zur Windrichtung, nicht mit dem Wind.</span></div>
+    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Wenn Verlassen nötig:</strong> Nur auf offizielle Anweisung. Eine FFP2-Maske hält Staub und Tröpfchen ab, aber keine Gase. Augen schützen (Brille). Kurzer Weg direkt zum Fahrzeug. Die Richtung ist quer zur Windrichtung, nicht mit dem Wind.</span></div>
   </div>
 
   <div id="wa-waerme" class="subsection">Wärme halten wenn Heizung ausfällt.</div>
   <div class="bullet-list">
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Einen Raum priorisieren:</strong> Zimmer mit wenigsten Außenwänden und Fenstern. Türen zu allen anderen Räumen schließen. Körperwärme von 2+ Personen wärmt kleinen Raum messbar auf.</span></div>
-    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Fenster isolieren:</strong> Fenster verlieren 80% der Raumwärme. Schrumpffolie + Doppelklebeband erstellt Luftpolster, reduziert Verlust um ca. 50%.</span></div>
-    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Teelichtheizer:</strong> 2–4 Teelichter unter umgestülptem Tontopf erwärmen kleinen Raum um 2–5°C. CO-Warner zwingend. Campingkocher gehören nicht in die Wohnung. Nie einschlafen mit brennender Flamme drin.</span></div>
+    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Fenster isolieren:</strong> Über alte Fenster geht viel Wärme verloren. Schrumpffolie und Doppelklebeband schaffen ein Luftpolster, das den Verlust senkt.</span></div>
+    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Teelichtheizer:</strong> 2–4 Teelichter unter umgestülptem Tontopf geben nur wenig Wärme ab, ein Teelicht etwa 30 Watt. Brandgefahr, nur auf feuerfester Unterlage. CO-Warner zwingend. Campingkocher gehören nicht in die Wohnung. Nie einschlafen mit brennender Flamme drin.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Schwachstellen abdichten:</strong> Briefschlitz, Rollladenkasten, Kellertür mit Klebeband oder Tuch. 1h Arbeit, deutlich spürbarer Effekt auf die Raumtemperatur.</span></div>
   </div>
 
@@ -8880,7 +8881,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>Verdunkelungsrollos ohne Bohren</td><td>Alle Hauptfenster</td><td>bis etwa 30 EUR/Stk</td><td>Licht-Disziplin</td></tr>
       <tr><td>Fenster-Isolierfolie (Schrumpffolie)</td><td>2–3 Fenster</td><td>bis etwa 20 EUR</td><td>Wärmehaltung</td></tr>
       <tr><td>CO-Warner</td><td>1–2 Stück</td><td>bis etwa 40 EUR/Stk</td><td>Pflicht bei Kerzen oder Kocher innen</td></tr>
-      <tr><td>FFP2-Masken</td><td>10 Stück</td><td>bis etwa 10 EUR</td><td>ABC-Evakuierung</td></tr>
+      <tr><td>FFP2-Masken</td><td>10 Stück</td><td>bis etwa 10 EUR</td><td>Staub und Tröpfchen, nicht gegen Gase</td></tr>
     </tbody>
   </table></div>
 
@@ -9163,7 +9164,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="tip-box">ÜBUNG MACHT DEN MEISTER: Lagerstandortwahl und Aufbau sollte regelmäßig geübt werden. Camping, Wanderung, Outdoor-Nächte. Wer es noch nie gemacht hat, braucht im Ernstfall doppelt so lange.</div>
 
   <div class="subsection">Shelterbau. Notunterkunft ohne Zelt</div>
-  <p class="body-text">Wenn kein Zelt verfügbar ist oder das Gewicht gespart werden muss, ein improviserter Shelter aus Naturmaterialien kann Leben retten. Die 3er-Regel macht klar wie wichtig das ist: 3 Stunden in der Kälte ohne Schutz können tödlich sein.</p>
+  <p class="body-text">Wenn kein Zelt verfügbar ist oder das Gewicht gespart werden muss, ein improvisierter Shelter aus Naturmaterialien kann Leben retten. Die 3er-Regel macht klar wie wichtig das ist: 3 Stunden in der Kälte ohne Schutz können tödlich sein.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Shelter-Typ</th><th>Bauzeit</th><th>Material</th><th>Schutz</th><th>Geeignet für</th></tr></thead>
     <tbody>
@@ -9330,8 +9331,8 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="bullet-list">
   <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Ruhig und langsam bewegen:</strong> Keine abrupten Bewegungen. Hände sichtbar halten. Direkt und klar sprechen. Panik beim Gegenüber ist gefährlich, Ruhe überträgt sich.</span></div>
   <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Beobachten und merken:</strong> Anzahl Täter, Bewaffnung, Aussehen, Fluchtrouten, Schwachstellen. Mental dokumentieren. Das ist Information für später.</span></div>
-  <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Rapport aufbauen:</strong> Namen nennen lassen (Opfer werden schwerer verletzt wenn Täter ihren Namen kennen). Menschlichkeit zeigen. Über Familie sprechen. Das ist kein Weichsein, das ist Überlebenstaktik.</span></div>
-  <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Niemals zu einem zweiten Ort mitgehen:</strong> Statistisch sinkt die Überlebenschance drastisch wenn Opfer transportiert werden. "Zweiter Tatort" ist in der Kriminalistik der Punkt nach dem die Kontrolle der Täter maximal ist. Wird ein Transport gefordert, Flucht oder Widerstand jetzt, nicht später.</span></div>
+  <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Rapport aufbauen:</strong> Den eigenen Vornamen nennen. Menschlichkeit zeigen. Über Familie sprechen. Das ist kein Weichsein, das ist Überlebenstaktik.</span></div>
+  <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Niemals zu einem zweiten Ort mitgehen:</strong> An einem zweiten Ort haben die Täter mehr Kontrolle und es gibt weniger Zeugen. Wird ein Transport gefordert, Flucht oder Widerstand jetzt, nicht später.</span></div>
   <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Stockholm-Syndrom erkennen:</strong> Emotionale Bindung an Täter entsteht schon nach Stunden. Normale psychologische Schutzreaktion, aber gefährlich wenn sie Handlungsfähigkeit einschränkt. Bewusst dagegen arbeiten, Täter sind Täter, nicht Beschützer.</span></div>
   </div>
 
@@ -9359,9 +9360,9 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="table-wrap"><table>
   <thead><tr><th>Erkennungszeichen</th><th>Was es bedeutet</th><th>Konsequenz</th></tr></thead>
   <tbody>
-  <tr><td>Transport zu anderem Ort gefordert</td><td>Kontrolle soll maximiert werden. Statistisch dramatisch schlechtere Überlebenschance.</td><td>Wenn irgend möglich Widerstand leisten oder fliehen, jetzt, bevor der zweite Ort erreicht wird.</td></tr>
+  <tr><td>Transport zu anderem Ort gefordert</td><td>Kontrolle soll maximiert werden. Weniger Zeugen, weniger Fluchtwege.</td><td>Wenn irgend möglich Widerstand leisten oder fliehen, jetzt, bevor der zweite Ort erreicht wird.</td></tr>
   <tr><td>Hände gefesselt, Augen verbunden</td><td>Vorbereitung zur Kontrolle oder Hinrichtung. Handlungsfähigkeit wird systematisch eliminiert.</td><td>Widerstand leisten solange noch möglich, nach vollständiger Fesselung ist die Handlungsfähigkeit nahezu ausgeschaltet.</td></tr>
-  <tr><td>Täter vermummt / keine Identifikation möglich</td><td>Täter die ihr Gesicht nicht verbergen, haben keine Angst vor Wiedererkennung, was bedeutet, dass sie kein Interesse an Überlebenden haben.</td><td>Maximale Alarmbereitschaft herstellen und Flucht gegenüber Kooperation deutlich priorisieren.</td></tr>
+  <tr><td>Täter verbergen ihr Gesicht nicht</td><td>Kann heißen, dass sie keine Zeugen fürchten. Ein sicheres Zeichen ist es nicht, viele Räuber handeln unbedacht.</td><td>Maximale Alarmbereitschaft herstellen und Flucht gegenüber Kooperation deutlich priorisieren.</td></tr>
   <tr><td>Klare verbale Ankündigung</td><td>Der Täter kündigt explizit an, was er tun wird. Das ist selten, aber wenn es passiert, ist es eindeutig.</td><td>Sofort handeln, in dieser Situation ist Zögern gefährlicher als eine imperfekte Aktion.</td></tr>
   <tr><td>Opfer werden isoliert / getrennt</td><td>Die Trennung dient dazu, Zeugen zu eliminieren oder die Kontrolle auf mehrere Personen aufzuteilen.</td><td>Die Gruppe ist am stärksten bevor sie getrennt wird, koordiniertes Handeln jetzt hat die größte Wirkung.</td></tr>
   </tbody>
@@ -9482,7 +9483,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>Hagebutte</td><td>Rote ovale Frucht · Kelchblätter oben · an Wildrose mit Dornen</td><td>Keine gefährlichen Doppelgänger</td><td>Sept–Nov</td></tr>
       <tr><td>Holunderbeere</td><td>Schwarze Beeren in flacher Dolde · bekannter Holunderbaum</td><td style="color:var(--red)">Roh giftig! Nur gekocht essen</td><td>Aug–Okt</td></tr>
       <tr><td>Brombeere</td><td>Bekannte Frucht · Dornen · typische Blätter</td><td>Keine gefährlichen Doppelgänger</td><td>Juli–Sept</td></tr>
-      <tr><td>Schafgarbe</td><td>Fein gefiederte Blätter · weiße/rosa Dolde · würziger Geruch</td><td>Keine gefährlichen Doppelgänger</td><td>Mai–Okt</td></tr>
+      <tr><td>Schafgarbe</td><td>Fein gefiederte Blätter · weiße/rosa Scheindolde · würziger Geruch · zäher, behaarter Stängel</td><td>Gefleckter Schierling und andere giftige Doldenblütler (TÖDLICH): kahler, hohler Stängel, oft rot gefleckt</td><td>Mai–Okt</td></tr>
       <tr><td>Wegerich</td><td>Breit: ovale Blätter, parallele Nerven · Spitz: lanzettlich</td><td>Keine gefährlichen Doppelgänger</td><td>April–Okt</td></tr>
       <tr><td>Haselnuss</td><td>Bekannte Nuss · bewimpertes Hüllblatt</td><td>Keine gefährlichen Doppelgänger</td><td>Aug–Okt</td></tr>
     </tbody>
@@ -9685,8 +9686,8 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>Tau mit Tuch</td><td>Frühmorgens saugfähiges Tuch (Baumwolle, Merino) durch nasses Gras ziehen, auswringen.</td><td>ca. 0,3–0,5 L pro Stunde bei starkem Tau</td><td>Von sauberer Vegetation kaum Aufbereitung nötig, im Zweifel trotzdem.</td></tr>
       <tr><td>Tarp oder Folie als Sammler</td><td>Mit leichtem Gefälle aufspannen, Behälter an den tiefsten Punkt. Fängt Regen, Tau und Nebel.</td><td>Je nach Wetter viel</td><td>Erstes Wasser wegschütten (Staub von der Fläche).</td></tr>
       <tr><td>Transpirationsbeutel</td><td>Klaren Plastikbeutel über einen belaubten Ast stülpen und zubinden, in die Sonne. Abends leeren.</td><td>0,1–0,3 L pro Beutel und Tag</td><td>Laubbäume besser als Nadelbäume. Mehrere Beutel gleichzeitig.</td></tr>
-      <tr><td>Solar-Destillation (Erdgrube)</td><td>Grube ca. 60 cm tief und 1 m breit graben. Behälter in die Mitte stellen. Transparente Folie über die Grube spannen, Ränder mit Erde abdichten. Stein in die Mitte der Folie legen damit sie nach unten hängt. Sonne erhitzt feuchte Erde, Dampf kondensiert an Folie und tropft in Behälter.</td><td>0,5–1,5 L pro Tag</td><td>Funktioniert auch in scheinbar trockenem Boden. Besser bei feuchtem Untergrund. Organisches Material (Pflanzenreste, Grünzeug) in die Grube legen erhöht Ausbeute. Folie aus Rettungsfolie oder Mülltüte.</td></tr>
-      <tr><td>Improvisierten Destillator bauen</td><td>Topf mit Wasser (auch verschmutztes) über Feuer. Deckel umgekehrt aufsetzen. Dampf kondensiert an Deckel, tropft in umgekehrter Deckel-Delle und wird am Rand abgeleitet in Behälter. Alternativ einen Schlauch vom Topfdeckel in einen kühlen Behälter führen.</td><td>0,3–0,8 L pro Stunde</td><td>Braucht Feuer und Wasser als Ausgangsmaterial. Liefert sauberes Destillat auch aus schmutzigem, salzigem oder chemisch belastetem Wasser. Mineralarm, bei Langzeiteinsatz Salz supplementieren.</td></tr>
+      <tr><td>Solar-Destillation (Erdgrube)</td><td>Grube ca. 60 cm tief und 1 m breit graben. Behälter in die Mitte stellen. Transparente Folie über die Grube spannen, Ränder mit Erde abdichten. Stein in die Mitte der Folie legen damit sie nach unten hängt. Sonne erhitzt feuchte Erde, Dampf kondensiert an Folie und tropft in Behälter.</td><td>0,5–1,5 L pro Tag</td><td>Funktioniert auch in scheinbar trockenem Boden. Besser bei feuchtem Untergrund. Organisches Material (Pflanzenreste, Grünzeug) in die Grube legen erhöht Ausbeute. Die Folie muss klar sein, etwa Malerfolie. Rettungsdecke und schwarze Mülltüte lassen kaum Sonne durch.</td></tr>
+      <tr><td>Improvisierten Destillator bauen</td><td>Topf mit Wasser (auch verschmutztes) über Feuer. Deckel umgekehrt aufsetzen. Dampf kondensiert an Deckel, tropft in umgekehrter Deckel-Delle und wird am Rand abgeleitet in Behälter. Alternativ einen Schlauch vom Topfdeckel in einen kühlen Behälter führen.</td><td>0,3–0,8 L pro Stunde</td><td>Braucht Feuer und Wasser als Ausgangsmaterial. Entfernt Salz, Schwermetalle und Keime. Benzin, Lösungsmittel und andere flüchtige Stoffe können mit verdampfen, solches Wasser nicht verwenden. Mineralarm, bei Langzeiteinsatz Salz supplementieren.</td></tr>
       <tr><td>Birke anzapfen</td><td>Im März und April kleinen Einschnitt in den Stamm, Behälter darunter.</td><td>Mehrere Liter pro Tag möglich</td><td>Leicht süß, direkt trinkbar. Einschnitt danach verschließen.</td></tr>
     </tbody>
   </table></div>
@@ -9852,7 +9853,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="table-wrap"><table>
     <thead><tr><th>Material</th><th>Wofür</th><th>Empfehlung</th></tr></thead>
     <tbody>
-      <tr><td>Tarp (mind. 3x3m)</td><td>Dach. Größe bestimmt Schutz und Flexibilität.</td><td>DD Hammocks 3x3 oder MFH Ripstop. Seilen reichen 2,5x3m, für Winter 3x3m.</td></tr>
+      <tr><td>Tarp (mind. 3x3m)</td><td>Dach. Größe bestimmt Schutz und Flexibilität.</td><td>DD Hammocks 3x3 oder MFH Ripstop. Im Sommer reichen 2,5x3m, für Winter 3x3m.</td></tr>
       <tr><td>Paracord (2x 5-8m)</td><td>Firstleine zwischen Bäumen. Abspannleinen.</td><td>3mm Paracord. Nicht dicker, knotet sich besser.</td></tr>
       <tr><td>Heringe (4-6 Stück)</td><td>Ecken am Boden fixieren.</td><td>Stahlheringe. Im Winter länger (30cm) für Schnee.</td></tr>
       <tr><td>Steine oder Äste</td><td>Wenn kein Hering möglich (Fels, Eis).</td><td>Kieselstein-Trick: Stein in Ecke wickeln, Paracord drum. Hält jeden Wind.</td></tr>
@@ -9932,7 +9933,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>Zunder fängt nicht an</td><td>Zunder ist feucht, selbst wenn er trocken aussieht</td><td>Zunder immer in wasserdichtem Behälter lagern. Birkenrinde, Eschenrindenpulver, Schafwolle halten auch bei Nässe. Zunder vorab zuhause vorbereiten.</td></tr>
       <tr><td>Feuer geht sofort aus</td><td>Holz zu groß, Wechsel von Zunder zu Anmachholz misslungen</td><td>Übergang in winzigen Schritten: Streichholz-dünn, Bleistift-dünn, Finger-dünn, Daumen-dünn. Kein Schritt überspringen.</td></tr>
       <tr><td>Holz zu nass</td><td>Regen hat Holz durchgeweicht</td><td>Inneres Holz ist immer trockener. Äste spalten und Kern verwenden. Stehendes Totholz ist trockener als liegendes. Unter Bäumen und Felsen suchen.</td></tr>
-      <tr><td>Wind blast Feuer aus</td><td>Feuer zu exponiert, zu klein</td><td>Windschutz aus Steinen oder Holz. Feuer ins Erdloch bauen (Dakota-Feuer). Erst groß genug werden lassen bevor man aufhört zu schützen.</td></tr>
+      <tr><td>Wind bläst Feuer aus</td><td>Feuer zu exponiert, zu klein</td><td>Windschutz aus Steinen oder Holz. Feuer ins Erdloch bauen (Dakota-Feuer). Erst groß genug werden lassen bevor man aufhört zu schützen.</td></tr>
       <tr><td>Feuerzeug versagt (nass, kalt)</td><td>Butan-Feuerzeuge versagen unter -5 Grad und bei Nässe</td><td>Ferro-Stab als Backup: funktioniert immer, auch nass. Wachsstreichhölzer in Dose. Zippo mit Flintstein als drittes Backup.</td></tr>
     </tbody>
   </table></div>
@@ -9941,9 +9942,9 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="table-wrap"><table>
     <thead><tr><th>Material</th><th>Wo finden</th><th>Feuchtigkeitsresistenz</th><th>Bewertung</th></tr></thead>
     <tbody>
-      <tr><td><strong>Birkenrinde (außen)</strong></td><td>Birkenstämme. Enthalt Birkenteer = brennt auch nass.</td><td>Sehr hoch</td><td class="prio-krit">★★★ Beste Wahl</td></tr>
-      <tr><td><strong>Pilzbautz / Zunderschwamm</strong></td><td>Auf Buchenstamm. Braun, hart, schwammig innen.</td><td>Hoch wenn trocken gelagert</td><td class="prio-krit">★★★ Sehr gut</td></tr>
-      <tr><td><strong>Zunder-Box (vorbereitet)</strong></td><td>Selbst gemacht zuhause: Baumwollwatte mit Vaseline getränkt in Dose.</td><td>Sehr hoch (Vaseline schützt)</td><td class="prio-krit">★★★ Zuverlassig</td></tr>
+      <tr><td><strong>Birkenrinde (außen)</strong></td><td>Birkenstämme. Enthält Birkenteer = brennt auch nass.</td><td>Sehr hoch</td><td class="prio-krit">★★★ Beste Wahl</td></tr>
+      <tr><td><strong>Pilz / Zunderschwamm</strong></td><td>Auf Buchenstamm. Braun, hart, schwammig innen.</td><td>Hoch wenn trocken gelagert</td><td class="prio-krit">★★★ Sehr gut</td></tr>
+      <tr><td><strong>Zunder-Box (vorbereitet)</strong></td><td>Selbst gemacht zuhause: Baumwollwatte mit Vaseline getränkt in Dose.</td><td>Sehr hoch (Vaseline schützt)</td><td class="prio-krit">★★★ Zuverlässig</td></tr>
       <tr><td><strong>Kleines trockenes Gras / Schafwolle</strong></td><td>Unter Steinen, in Felsspalten, unter Baumkronen</td><td>Mittel</td><td class="prio-hoch">★★☆ Gut wenn trocken</td></tr>
       <tr><td><strong>Eschenrindenpulver (innere Rinde)</strong></td><td>Tote Eschen. Innere Rinde abschaben, zu Pulver reiben.</td><td>Mittel</td><td class="prio-hoch">★★☆ Gut</td></tr>
       <tr><td><strong>Harzknochen</strong></td><td>Alter Kiefernstumpf, harzgetränkt, gelblich. Brennt wie Wachs.</td><td>Sehr hoch</td><td class="prio-krit">★★★ Sehr gut</td></tr>
@@ -10376,7 +10377,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="table-wrap"><table>
     <thead><tr><th style="width:160px">Aspekt</th><th>Vorgehen / Prüfung</th><th>Risiko bei Nichtbeachtung</th></tr></thead>
     <tbody>
-      <tr><td>Gasansammlung</td><td>Vor Betreten: Kerze oder Feuerzeug an der Öffnung. Flamme schlägt nach unten oder erlischt: CO2 oder Methan im Inneren. Erst mit frischer Luft spülen (Lärm machen, warten, erneut prüfen).</td><td>Bewusstlosigkeit oder Tod durch Sauerstoffmangel innerhalb Minuten. Häufigste Höhlengefahr.</td></tr>
+      <tr><td>Gasansammlung</td><td>Stollen, Schächte, alte Keller und enge Höhlen ohne Luftzug nicht betreten. CO2 und Sauerstoffmangel sind nicht zu sehen und nicht zu riechen. Nie mit offener Flamme prüfen, Methan kann explodieren. Sicher prüft nur ein Gasmessgerät für Sauerstoff, CO2 und Methan.</td><td>Bewusstlosigkeit oder Tod durch Sauerstoffmangel innerhalb Minuten. Bei Schwindel oder Kopfschmerz sofort hinaus. Niemandem ohne Atemschutz hinterhergehen, 112 rufen.</td></tr>
       <tr><td>Tierbewohner</td><td>Vor Betreten Lärm machen. Auf Spuren wie Fell, Kot, Knochen, Geruch achten. Bären, Dachse, Füchse, Fledermäuse, Schlangen nutzen Höhlen als Winterquartier oder Bau.</td><td>Angriff bei überraschtem Tier. Fledermäuse können Tollwut übertragen (Biss vermeiden).</td></tr>
       <tr><td>Feuchtigkeit und Schimmel</td><td>Boden auf Nässe prüfen. Wände auf Tropfwasser. Schimmelgeruch deutet auf schlechte Luftzirkulation. Erhöhte Schlafposition (Paletten, Äste) erzwingen.</td><td>Dauernässe, Atemwegserkrankungen, Unterkühlung durch feuchte Kleidung.</td></tr>
       <tr><td>Einsturzgefahr</td><td>Decke und Wände auf Risse, lockere Steine, Abbruchkanten prüfen. Leicht klopfen, ein hohler Klang bedeutet instabil. Nur flache, breite Höhlen ohne tiefe Gänge für Laien geeignet.</td><td>Steinschlag, teilweiser oder vollständiger Einsturz.</td></tr>
@@ -11368,7 +11369,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     </tbody>
   </table></div>
   <div class="tip-box">PYROTECHNIK IST DIE DEUTSCHE BESONDERHEIT: In der Silvesternacht 2023/24 starben bundesweit drei junge Männer an Pyrotechnik, die sie selbst zündeten, und allein in Berlin wurden 54 Einsatzkräfte verletzt, 30 davon durch Pyrotechnik. Wer Silvester in einer Großstadt feiert, hält Abstand zu Gruppen mit Böllern und plant den Heimweg vor Mitternacht.</div>
-  <div class="tip-box">GEDRÄNGE IST AUCH OHNE GEWALT TÖDLICH: Bei der Loveparade 2010 in Duisburg kam es in einem Tunnel am Eingang zum Gelände zu einem Gedränge mit nach ersten Meldungen mindestens 15 Toten und rund 150 Verletzten. Ursache war ein Engpass am Eingang, nicht Gewalt. Wer in einer dichten Menge Unbehagen spürt, geht sofort, nicht erst, wenn es eng wird.</div>
+  <div class="tip-box">GEDRÄNGE IST AUCH OHNE GEWALT TÖDLICH: Bei der Loveparade 2010 in Duisburg kam es in einem Tunnel am Eingang zum Gelände zu einem Gedränge mit 21 Toten und Hunderten Verletzten. Ursache war ein Engpass am Eingang, nicht Gewalt. Wer in einer dichten Menge Unbehagen spürt, geht sofort, nicht erst, wenn es eng wird.</div>
 
   <div id="unruhen-recht" class="subsection">Recht. Was Teilnahme kosten kann.</div>
   <div class="table-wrap"><table>
@@ -11489,7 +11490,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>Unbekannte Gaswolke in der Nähe</td><td>Windrichtung bestimmen. Seitwärts (90° zur Windrichtung) aus Gefahrenzone. Dann in Gebäude.</td><td>Gegen den Wind fliehen: hält man sich in der Wolkenbahn. Wer mit dem Wind flieht, läuft in die Ausbreitung.</td></tr>
       <tr><td>In Gebäude mit Gasverdacht</td><td>Gebäude sofort verlassen. Mund/Nase bedecken. Keine Schalter betätigen (Funken).</td><td>Drinnen bleiben, Licht schalten, in den Keller ausweichen. Propan und andere schwere Gase sammeln sich unten.</td></tr>
       <tr><td>Kontakt mit unbekannter Substanz</td><td>Sofort mit viel Wasser spülen. Kleidung ausziehen und Doppeltüte. Notruf 112.</td><td>Verschmieren. Ins Innere des Gebäudes gehen ohne Dekontamination.</td></tr>
-      <tr><td>Reizgase (Chlor, Ammoniak)</td><td>Tief atmen vermeiden. FFP2/FFP3 Maske oder feuchtes Tuch. Augen mit Wasser spülen.</td><td>Panik und rennen: erhöht Atemfrequenz und Giftaufnahme.</td></tr>
+      <tr><td>Reizgase (Chlor, Ammoniak)</td><td>Sofort weg aus der Wolke, quer zum Wind, dann ins Gebäude und Fenster zu. FFP2 und FFP3 halten Gase nicht zurück, ein feuchtes Tuch höchstens kurz und wenig. Augen mit Wasser spülen. 112.</td><td>Panik und rennen: erhöht Atemfrequenz und Giftaufnahme.</td></tr>
     </tbody>
   </table></div>
 
@@ -11510,7 +11511,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="table-wrap"><table>
     <thead><tr><th>Artikel</th><th>Schutz gegen</th><th>Empfehlung</th></tr></thead>
     <tbody>
-      <tr><td>FFP2/FFP3 Masken</td><td>Biologisch (Viren, Bakterien), chemische Partikel, radioaktiver Staub</td><td>Mindestvorrat 20–30 Stück. FFP3 bei bekanntem ABC-Szenario bevorzugen.</td></tr>
+      <tr><td>FFP2/FFP3 Masken</td><td>Viren und Bakterien in Tröpfchen, Staub, radioaktiver Staub. Kein Schutz vor Gasen und Dämpfen.</td><td>Mindestvorrat 20–30 Stück. FFP3 bei bekanntem ABC-Szenario bevorzugen.</td></tr>
       <tr><td>Schutzbrille (dicht anliegend)</td><td>Chemische Spritzer, radioaktiver Staub, biologische Aerosole</td><td>Laborschutzbrille (keine normale Sportbrille). Im Haushalt vorhanden?</td></tr>
       <tr><td>Klebeband + Folie</td><td>Abdichten von Fenstern, Türen, Lüftungsschlitzen</td><td>2–3 Rollen Malerband und 10m2 Folie. Reicht für ein Zimmer.</td></tr>
       <tr><td>Geigerzähler / Dosimeter</td><td>Radioaktive Strahlung messen</td><td>Optional aber wertvoll. Einfache Modelle ab 50 EUR (z.B. RADEX ONE). Zeigt ob Außenbereich sicher.</td></tr>
@@ -11529,7 +11530,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
   <p class="body-text">Ein Blackout entsteht durch technisches Versagen. Ein Cyberangriff ist gezielte Sabotage. Der Unterschied klingt akademisch, ist es aber nicht: Beim Blackout arbeiten alle Behörden sofort an der Reparatur. Bei einem Cyberangriff auf kritische Infrastruktur ist unklar wer angreift, was genau betroffen ist, wie lange es dauert, und ob weitere Angriffe folgen. Das erzeugt eine andere Art von Unsicherheit.</p>
 
-  <div class="warning-box">REALITÄT: Im September 2025 gab es gezielte Cyberangriffe auf das Berliner Stromnetz. Im April 2025 legte ein Kaskadenausfall die Iberische Halbinsel lahm. Cyberangriffe auf Krankenhäuser, Wasserwerke und Energieversorger nehmen in Europa seit 2022 systematisch zu. Das ist kein Szenario mehr. Das ist Alltag geworden.</div>
+  <div class="warning-box">REALITÄT: Große Stromausfälle hatten in Europa zuletzt andere Ursachen. Im September 2025 fiel im Südosten Berlins nach Brandanschlägen auf zwei Strommasten der Strom für fast 50.000 Haushalte und Betriebe aus, im April 2025 auf der Iberischen Halbinsel durch ein Versagen im Netz. Die Folgen wären bei einem Cyberangriff dieselben.</div>
 
   <div class="subsection">Was beim Cyberangriff anders ist als beim klassischen Blackout.</div>
 
@@ -11687,7 +11688,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <tbody>
     <tr><td><strong>Kühlschrank geschlossen</strong></td><td>4 bis 6 Stunden</td><td>Türe nicht öffnen. Jede Öffnung kostet 30 Minuten.</td></tr>
     <tr><td><strong>Gefrierschrank voll</strong></td><td>24 bis 48 Stunden</td><td>Voller Gefrierschrank hält länger als halbleerer. Tiefkühlpizza verbrauchen, Brot einfrieren.</td></tr>
-    <tr><td><strong>Gefrierschrank halb</strong></td><td>12 bis 24 Stunden</td><td>Mit Zeitungspapier und Styropor-Böxen isolieren. Leere Flaschen mit Wasser füllen und einfrieren als Eispakete.</td></tr>
+    <tr><td><strong>Gefrierschrank halb</strong></td><td>12 bis 24 Stunden</td><td>Mit Zeitungspapier und Styropor-Boxen isolieren. Leere Flaschen mit Wasser füllen und einfrieren als Eispakete.</td></tr>
     <tr><td><strong>Kühltasche mit Kühlakkus</strong></td><td>8 bis 24 Stunden</td><td>Vorher mit Eiswürfeln aus Gefrierschrank befüllen.</td></tr>
     <tr><td><strong>Elektrischer Ofen / Herd</strong></td><td>0 Minuten</td><td>Komplett aus. Gaskocher als Backup, nur im Freien.</td></tr>
     <tr><td><strong>Gasherd mit Zündsicherung</strong></td><td>0 Minuten</td><td>Moderne Gasherde brauchen Strom für die Zündung. Mit Streichholz manuell zündbar.</td></tr>
@@ -11731,7 +11732,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="table-wrap"><table>
     <thead><tr><th>Gerät</th><th>Funktioniert noch</th><th>Tipp</th></tr></thead>
     <tbody>
-    <tr><td><strong>Festnetztelefon analog</strong></td><td>solange Leitung</td><td>Wird über Telefonleitung gespeist. Allerdings fast ausgestorben.</td></tr>
+    <tr><td><strong>Festnetztelefon analog</strong></td><td>solange Leitung</td><td>Wurde über die Telefonleitung gespeist. In Deutschland praktisch abgeschaltet, nicht darauf verlassen.</td></tr>
     <tr><td><strong>Festnetz über IP (VoIP)</strong></td><td>0 Minuten</td><td>Braucht Router und Strom. Modernes Telekom-Anschluss meist VoIP.</td></tr>
     <tr><td><strong>Mobilfunkmast</strong></td><td>2 bis 8 Stunden</td><td>Akkupuffer je nach Standort verschieden, manche Masten haben keinen.</td></tr>
     <tr><td><strong>Handy ohne Mobilfunk</strong></td><td>Akku-Laufzeit</td><td>Ohne Empfang nur als Taschenlampe / Offline-Karte nutzbar.</td></tr>
@@ -11962,7 +11963,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="table-wrap"><table>
     <thead><tr><th style="width:40px">Prio</th><th>Maßnahme</th><th>Wirkung</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Trinkwasser desinfizieren (Kochen oder Bleiche oder Filter)</td><td>Eliminiert fäkal-orale Übertragungswege vollständig</td></tr>
+      <tr><td>1</td><td>Trinkwasser abkochen oder desinfizieren. Hohlfaserfilter wie Sawyer halten Bakterien zurück, aber keine Viren.</td><td>Unterbricht den wichtigsten Übertragungsweg über das Wasser</td></tr>
       <tr><td>2</td><td>Latrine mind. 60 m von Wasserquelle, 50cm tief, mit Abdeckung</td><td>Verhindert Kontamination des Trinkwassers und Fliegenvermehrung</td></tr>
       <tr><td>3</td><td>Hände vor Essen und nach Toilette waschen</td><td>Unterbricht fäkal-oralen Übertragungsweg am häufigsten genutzten Punkt</td></tr>
       <tr><td>4</td><td>Kranke sofort isolieren und eigene Utensilien geben</td><td>Senkt Rₑ direkt durch Kontaktreduktion</td></tr>
@@ -12268,7 +12269,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
   <div class="subsection">Schengen-Zone, was Deutsche haben</div>
   <div class="bullet-list">
-    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Schengen-Vorteil:</strong> Deutsche können ohne Grenzkontrollen in 27 Schengen-Länder reisen. Im Krisenfall ist das ein enormer Vorteil, keine Visa, keine Wartezeiten an Innengrenzen (im Normalfall).</span></div>
+    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Schengen-Vorteil:</strong> Deutsche können ohne Grenzkontrollen in 28 weitere Schengen-Länder reisen. Im Krisenfall ist das ein enormer Vorteil, keine Visa, keine Wartezeiten an Innengrenzen (im Normalfall).</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Grenzkontrollen können wiedereingeführt werden:</strong> Im Krisenfall können Schengen-Länder temporär Grenzkontrollen einführen. Deutschland hat das bereits mehrfach getan (2015, 2024). Personalausweis oder Reisepass trotzdem dabei.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Außerhalb Schengen:</strong> Für Drittländer (Schweiz ist Schengen, UK nicht mehr) gelten eigene Regeln. Reisepass zwingend. Vorab prüfen.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Elefand. Krisenvorsorgeliste des Auswärtigen Amts:</strong> Kostenlose Registrierung unter elefand.diplo.de. Botschaft kann im Krisenfall Kontakt aufnehmen und Evakuierung koordinieren. Vorab registrieren.</span></div>
@@ -12978,7 +12979,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Kontaktliste mit tierfreundlichen Rückzugsorten.</strong> Freunde/Familie außerhalb des Krisengebiets die im Ernstfall Tiere aufnehmen würden. Vorher absprechen, nicht überraschen. Zusätzlich Tierpensionen und tierfreundliche Hotels in 50-150 km Umkreis (Booking-Filter "Haustiere erlaubt").</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Buddy-System mit Nachbarn.</strong> Was passiert, wenn die Evakuierung während der Arbeitszeit angeordnet wird? Ein Schlüsseldepot beim Nachbarn plus einfache Anleitung ("Katzen sind Nala und Simba, Transportboxen stehen im Flur, Notfallset im Schrank X") kann Tierleben retten.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Auto zuerst tanken, dann Tier holen.</strong> Steht eine Evakuierung fest, ist das Auto der begrenzende Faktor, nicht der Vierbeiner. Umgekehrt vergehen wertvolle Minuten.</span></div>
-    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Wenn Zurücklassen unvermeidlich ist:</strong> Tier nie angeleint zurücklassen. Türen einen Spalt öffnen, wenn Feuer oder Hochwasser droht, damit das Tier selbst fliehen kann. Notfallzettel an die Haustür mit Tierart, Anzahl und eigener Telefonnummer.</span></div>
+    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Wenn Zurücklassen unvermeidlich ist:</strong> Tier nie angeleint zurücklassen. Bei Hochwasser Türen zu höheren Räumen offen lassen. Bei Feuer die Wohnungstür zuziehen, das bremst Rauch und Flammen, und der Feuerwehr sofort sagen, wo das Tier ist. Notfallzettel an die Haustür mit Tierart, Anzahl und eigener Telefonnummer.</span></div>
   </div>
   <div class="warning-box">FAKT: Nach dem Ahrtal-Hochwasser 2021 mussten viele Tierheime der Region übervolle Kapazitäten stemmen, weil Halter ihre Tiere zurücklassen mussten. Wer im Vorfeld einen tierfreundlichen Rückzugsort organisiert hat, entlastet nicht nur sich selbst, sondern die ohnehin überlasteten Tierschutzstrukturen.</div>
 
@@ -13409,7 +13410,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>Zigaretten</td><td>Sehr hoch, stabil</td><td>Suchtgut. Auch Nichtraucher nehmen sie zum Weiterhandeln. Klein, teilbar, standardisiert.</td></tr>
       <tr><td>Alkohol (Hochprozentig)</td><td>Sehr hoch</td><td>Suchtgut + Desinfektion + medizinisch. Miniaturflaschen ideal zum Aufteilen.</td></tr>
       <tr><td>Kaffee</td><td>Hoch</td><td>Suchtgut, psychologisch wichtig für Normalitätsgefühl. Vakuumverpackt gut lagerbar.</td></tr>
-      <tr><td>Medikamente (OTC)</td><td>Sehr hoch</td><td>Schmerzmittel, Antibiotika (wenn vorhanden), Fiebermittel. Lebensnotwendig.</td></tr>
+      <tr><td>Medikamente (OTC)</td><td>Sehr hoch</td><td>Schmerzmittel, Fiebermittel, Elektrolyte für den eigenen Bedarf. Weitergabe von verschreibungspflichtigen Mitteln wie Antibiotika ist verboten und gefährlich.</td></tr>
       <tr><td>Batterien / Akkus</td><td>Hoch</td><td>Für Taschenlampen, Radios, Kommunikation. Schnell vergriffen.</td></tr>
       <tr><td>Feuerzeuge / Streichhölzer</td><td>Mittel-Hoch</td><td>Massenbedarf, günstig zu horten. 100 Feuerzeuge = kleines Vermögen in der Krise.</td></tr>
       <tr><td>Nahrung (Grundstoffe)</td><td>Mittel, steigend</td><td>Salz, Zucker, Mehl, Öl. In früher Krise weniger, in langer Krise zentral.</td></tr>
@@ -13443,7 +13444,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>Vertrauensnetzwerk aufbauen. Wiederholungsgeschäfte sind besser als Einzeltransaktionen.</td><td>Mit Fremden unbekannter Herkunft handeln ohne Vorsicht.</td></tr>
     </tbody>
   </table></div>
-  <div class="tip-box">BARTERING-VORRAT AUFBAUEN: 5 Stangen Zigaretten (auch als Nichtraucher), 10 Miniaturflaschen Hochprozentiges, 50 Feuerzeuge, 200 Batterien (AA/AAA), 20 Stück Kernseife. Kostet ca. 80-100 EUR. In einer echten Krise ist das ein bedeutendes Vermögen.</div>
+  <div class="tip-box">BARTERING-VORRAT AUFBAUEN: 10 Miniaturflaschen Hochprozentiges, 50 Feuerzeuge, 100 Batterien (AA/AAA), 20 Stück Kernseife. Kostet grob geschätzt 80 bis 120 EUR. Zigaretten tauschen sich gut, eine Stange kostet aber allein schon grob 80 EUR.</div>
 
   <h3>Edelmetalle als Krisenwährung</h3>
   <div class="subsection">Gold und Silber als physisches Wertaufbewahrungsmittel</div>
@@ -13619,7 +13620,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <thead><tr><th>Problem</th><th>Sofortmaßnahme</th><th>Erklärung</th></tr></thead>
     <tbody>
       <tr><td>Panik / Adrenalinschub</td><td>4-7-8-Atmung: 4 Sekunden einatmen, 7 halten, 8 ausatmen. 3x wiederholen.</td><td>Aktiviert Parasympathikus, bremst Stressreaktion. Funktioniert innerhalb von 60 Sekunden.</td></tr>
-      <tr><td>Entscheidungslähmung</td><td>5-4-3-2-1-Methode: 5 Dinge sehen, 4 hören, 3 fühlen, 2 riechen, 1 schmecken. Grounded werden.</td><td>Bringt den Verstand zurück ins Hier und Jetzt, aus der Spirale heraus.</td></tr>
+      <tr><td>Entscheidungslähmung</td><td>5-4-3-2-1-Methode: 5 Dinge sehen, 4 spüren, 3 hören, 2 riechen, 1 schmecken. Grounded werden.</td><td>Bringt den Verstand zurück ins Hier und Jetzt, aus der Spirale heraus.</td></tr>
       <tr><td>Hoffnungslosigkeit</td><td>Aufgabe in 3 kleinste nächste Schritte aufteilen. Nur den ersten Schritt machen.</td><td>Überwältigend große Probleme lähmen. Kleinstaufgaben reaktivieren Handlungsfähigkeit.</td></tr>
       <tr><td>Schlafmangel / Erschöpfung</td><td>20-Minuten-Schlaf (Power-Nap) wenn möglich. Feste Schlafzeiten auch in Krise einhalten.</td><td>Schlafentzug reduziert Entscheidungsqualität drastisch. Nichts ist es wert, mit kaputtem Geist entschieden zu werden.</td></tr>
       <tr><td>Informationsüberflutung</td><td>Informationsdiät: 2x täglich Lage prüfen (morgens, abends), dann Geräte weg.</td><td>Dauerhafte Krisennachrichten erzeugen chronischen Stress ohne Handlungsnutzen.</td></tr>
@@ -13674,10 +13675,10 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
   <div class="subsection">Phase 3. Erschöpfung und Realitätsanpassung. Stunde 3 bis 24.</div>
   <div class="bullet-list">
-    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Was passiert:</strong> Adrenalin lässt nach. Cortisol (Dauerstresskörmon) übernimmt. Körperliche und mentale Erschöpfung setzen ein. Die emotionale Realität der Situation wird greifbar: Trauer, Wut, Angst, Schuldgefühle.</span></div>
+    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Was passiert:</strong> Adrenalin lässt nach. Cortisol (Dauerstresshormon) übernimmt. Körperliche und mentale Erschöpfung setzen ein. Die emotionale Realität der Situation wird greifbar: Trauer, Wut, Angst, Schuldgefühle.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Typische Reaktionen:</strong> Weinen, Zittern, Starre nach Handlungsphasen. Gedanken wie "Hätte ich nur..." oder "Was wird jetzt...". Andere beschuldigen. Isolation wollen.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Was hilft:</strong> Diese Reaktionen sind normal und kein Zeichen von Schwäche. Zulassen, aber begrenzen, also 10 Minuten fühlen, dann zurück zur Aufgabe. Gruppe zusammenhalten. Essen und trinken auch wenn kein Hunger da ist.</span></div>
-    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Schlaf ist kritisch:</strong> Nach 18–20 Stunden ohne Schlaf entspricht die Urteilsfähigkeit einer Blutalkoholkonzentration von 0,5 Promille. Wer entscheidungen treffen muss, muss schlafen. Schichtbetrieb in der Gruppe erzwingen.</span></div>
+    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Schlaf ist kritisch:</strong> Nach 18–20 Stunden ohne Schlaf entspricht die Urteilsfähigkeit einer Blutalkoholkonzentration von 0,5 Promille. Wer Entscheidungen treffen muss, muss schlafen. Schichtbetrieb in der Gruppe erzwingen.</span></div>
   </div>
 
   <div class="subsection">Entscheidungslähmung. Warum man nicht handelt obwohl man es weiß.</div>
@@ -13703,16 +13704,14 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
   <div class="warning-box">DAS WICHTIGSTE: In den ersten 24 Stunden werden keine perfekten Entscheidungen getroffen. Von niemandem. Das Ziel ist nicht perfekt, sondern handlungsfähig. Wer sich bewegt, hat eine Chance. Wer wartet bis er sicher ist, wartet oft zu lang. <span class="praxis">✓ @greif_xpedition</span></div>
 
-<!-- HAUSTIERE -->
-
-. Eine Person in Panik kann eine ganze Gruppe destabilisieren. Wer das auffangen kann, ist in jeder Gruppe der wichtigste Mensch.</p>
-  <div class="info-box">STATISTIK: Studien zu Katastrophenreaktionen zeigen, dass ca. 10-15% der Menschen in Extremsituationen effektiv handeln, 75% erstarren oder folgen, 10-15% reagieren kontraproduktiv durch Panik. Wer die erstarrende Mehrheit aktivieren kann, verändert den Ausgang.</div>
+<p class="body-text">Eine Person in Panik kann eine ganze Gruppe destabilisieren. Wer das auffangen kann, ist in jeder Gruppe der wichtigste Mensch.</p>
+  <div class="info-box">WICHTIG: Viele Menschen erstarren im ersten Moment oder warten ab, was andere tun. Wer sie ruhig anspricht und ihnen eine Aufgabe gibt, verändert den Ausgang.</div>
 
   <div class="subsection">Panik bei einer anderen Person. Sofortmaßnahmen</div>
   <div class="table-wrap"><table>
     <thead><tr><th>Schritt</th><th>Konkret</th><th>Warum</th></tr></thead>
     <tbody>
-      <tr><td>1. Körperkontakt</td><td>Schulter anfassen. Fester, ruhiger Griff. Augenkontakt herstellen. Nicht loslassen.</td><td>Körperkontakt aktiviert Bindungssystem, übertrumpft Paniksystem.</td></tr>
+      <tr><td>1. Körperkontakt</td><td>Schulter anfassen. Fester, ruhiger Griff. Augenkontakt herstellen. Loslassen, wenn die Person das nicht will.</td><td>Körperkontakt aktiviert Bindungssystem, übertrumpft Paniksystem.</td></tr>
       <tr><td>2. Name + Befehl</td><td>"[Name]. Schau mich an. Atme mit mir." Einfach, direkt, laut genug.</td><td>Name aktiviert Identität. Befehl gibt Struktur in Orientierungslosigkeit.</td></tr>
       <tr><td>3. Gemeinsam atmen</td><td>Selbst laut und langsam atmen. Person imitiert das unwillkürlich. 4 Sekunden ein, 6 Sekunden aus.</td><td>Atemrhythmus-Synchronisation ist evolutionär tief verankert.</td></tr>
       <tr><td>4. Kleine Aufgabe</td><td>"Halt das für mich" / "Komm hier setz dich hin" / "Sag mir ob du verletzt bist."</td><td>Aufgabe gibt Kontrolle zurück. Kontrollgefühl bricht Panikschleife.</td></tr>
@@ -13762,7 +13761,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   </tbody>
   </table></div>
   <div class="info-box">ROUTINE ALS ANKER: Feste Essenszeiten, feste Wachen, feste Schlafzeiten, auch wenn sie sinnlos erscheinen, geben dem Gehirn Struktur und verhindern Dekompensation. Rituale (gemeinsames Essen, kurze Lagebesprechung) stabilisieren Gruppen mehr als jede Einzelmaßnahme.</div>
-  <div class="warn-box">KEINE GROßEN ENTSCHEIDUNGEN IN STD. 36-48: Statistisch fallen in dieser Phase die meisten katastrophalen Fehlentscheidungen, Aufgeben des sicheren Standorts, gefährliche Ausbruchsversuche, Vertrauensbrüche in der Gruppe. Wenn möglich, wichtige Entscheidungen auf Stunde 72+ verschieben.</div>
+  <div class="warn-box">KEINE GROßEN ENTSCHEIDUNGEN IN STD. 36-48: Müdigkeit und Verlust begünstigen in dieser Phase schwere Fehlentscheidungen, etwa Aufgeben des sicheren Standorts, gefährliche Ausbruchsversuche, Vertrauensbrüche in der Gruppe. Wenn möglich, wichtige Entscheidungen auf Stunde 72+ verschieben.</div>
 
   <h3>PTSD und Trauma-Nachsorge. Was nach der Krise kommt.</h3>
   <div class="subsection">Die Krise ist vorbei. Die Bilder nicht.</div>
@@ -13879,7 +13878,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="subsection">Was sonst noch zählt.</div>
   <div class="bullet-list">
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Schuhwerk einlaufen:</strong> Wer neue Schuhe kauft und nicht einläuft, bekommt nach 5 km Blasen. Zum Einlaufen 3x mit zunehmender Distanz tragen, bevor sie in den BOB kommen. Das klingt trivial. Es ist es nicht.</span></div>
-    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Hitze und Kälte trainieren:</strong> Körper an Temperaturextreme gewöhnen. Sommer: Sport in der Mittagshitze. Winter: kurze Einheiten bei Kälte ohne viel Kleidung. Thermoregulation ist trainierbar.</span></div>
+    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Hitze und Kälte trainieren:</strong> Körper an Temperaturextreme gewöhnen. Sommer: leichte Einheiten morgens oder abends, über ein bis zwei Wochen langsam steigern. Kein Sport in der Mittagshitze. Winter: kurze Einheiten bei Kälte ohne viel Kleidung. Thermoregulation ist trainierbar.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Schlafentzug simulieren:</strong> Einmal im Monat mit 5-6h Schlaf einen vollen Tag durcharbeiten. Kognitive Einbußen kennen und kompensieren lernen. Unangenehm, aber wertvoll.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Medizinische Einschränkungen realistisch bewerten:</strong> Rücken, Knie, Herz, wer eine Einschränkung hat, muss die eigene Mobilität realistisch einschätzen und den Plan anpassen. Fahrzeug wichtiger, Evakuierungsroute kürzer, mehr auf Netzwerk setzen.</span></div>
   </div>
@@ -14045,7 +14044,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>Rucksack-Schnalle bricht</td><td>Paracord als Improvisation für Brustgurt und Beckengurt. Ein Schnallen-Ersatzset kostet 3 EUR, wiegt nichts und rettet den Rucksack.</td><td>Ersatz-Schnallen oder Paracord</td><td class="prio-mittel">★☆☆ 10 Min</td></tr>
       <tr><td>Tarp-Öse reißt aus</td><td>Kieselstein + Paracord: Stein in Tarp einwickeln und Schnur darum, hält wie eine Öse. Klassischer Bushcraft-Trick.</td><td>Kieselstein + Paracord</td><td class="prio-mittel">★☆☆ 5 Min</td></tr>
       <tr><td>Zeltgestänge bricht</td><td>Gestänge-Reparaturhülse (Sleeve, dabei in jedem guten Zelt): drüberschieben und mit Klebeband sichern. Hält den Trip.</td><td>Gestänge-Hülse + Gaffa-Tape</td><td class="prio-mittel">★☆☆ 5 Min</td></tr>
-      <tr><td>Gaskocher-Dichtung defekt</td><td>O-Ring-Set universell (diverse Größen): wiegt 10g, kostet 2 EUR, repariert fast jeden Kocher. Dichtungsöl (Silikon) für Vorbeugung.</td><td>O-Ring-Set + Silikonöl</td><td class="prio-hoch">★★☆ 20 Min</td></tr>
+      <tr><td>Gaskocher-Dichtung defekt</td><td>Nur die Originaldichtung des Herstellers einsetzen, ein beliebiger O-Ring kann Gas austreten lassen. Danach im Freien ohne Flamme mit Seifenwasser prüfen. Bei Blasen den Kocher nicht benutzen.</td><td>Originaldichtung + Seifenwasser</td><td class="prio-hoch">★★☆ 20 Min</td></tr>
       <tr><td>Schlafsack verliert Daunen durch Riss</td><td>Tenacious Tape von innen und außen über Riss. Hält die Daunen und bleibt flexibel. Keine Naht nötig.</td><td>Tenacious Tape</td><td class="prio-mittel">★☆☆ 5 Min</td></tr>
     </tbody>
   </table></div>
@@ -14071,7 +14070,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>Gaffa-Tape 2m aufgewickelt (auf Bleistift)</td><td>Alles</td><td>30g</td><td>bis etwa 1 EUR</td><td class="prio-krit">★★★</td></tr>
       <tr><td>Sekundenkleber 2g</td><td>Sohle, harte Materialien, kleine Risse</td><td>5g</td><td>bis etwa 2 EUR</td><td class="prio-krit">★★★</td></tr>
       <tr><td>Ersatz-Schnallen (2 Stk. 25mm)</td><td>Rucksack, Ausrüstung</td><td>10g</td><td>bis etwa 2 EUR</td><td class="prio-hoch">★★☆</td></tr>
-      <tr><td>O-Ring-Set klein (Silikon)</td><td>Kocher, Ventile, Dichtungen</td><td>10g</td><td>bis etwa 2 EUR</td><td class="prio-hoch">★★☆</td></tr>
+      <tr><td>O-Ring-Set klein (Silikon)</td><td>Ventile, Dichtungen, nicht für Gaskocher (dort nur Originalteile)</td><td>10g</td><td>bis etwa 2 EUR</td><td class="prio-hoch">★★☆</td></tr>
       <tr><td>Gestänge-Reparaturhülse (8,5mm)</td><td>Zeltgestänge</td><td>10g</td><td>bis etwa 3 EUR</td><td class="prio-hoch">★★☆</td></tr>
     </tbody>
   </table></div>
@@ -14107,8 +14106,8 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="table-wrap"><table>
     <thead><tr><th>Maßnahme</th><th>Rechtsgrundlage</th><th>Praktische Bedeutung</th></tr></thead>
     <tbody>
-      <tr><td>Ausgangsbeschränkungen</td><td>Landeskatastrophenschutzgesetze. In Bayern: Art. 9 LKatSG.</td><td>Darf eingeschränkt werden. COVID war der Präzedenzfall.</td></tr>
-      <tr><td>Requisition / Enteignung auf Zeit</td><td>Bürgerliches Gesetzbuch §904, Katastrophenschutzgesetze</td><td>Behörden dürfen in Notlagen privates Eigentum nutzen (Fahrzeuge, Gebäude). Entschädigung nachträglich.</td></tr>
+      <tr><td>Ausgangsbeschränkungen</td><td>Katastrophenschutzgesetze der Länder. In Bayern erlaubt Art. 10 BayKSG, Gebiete zu sperren und zu räumen.</td><td>Darf eingeschränkt werden. COVID war der Präzedenzfall.</td></tr>
+      <tr><td>Requisition / Enteignung auf Zeit</td><td>Katastrophenschutzgesetze der Länder, in Bayern Art. 9 BayKSG</td><td>Behörden dürfen in Notlagen privates Eigentum nutzen (Fahrzeuge, Gebäude). Entschädigung nachträglich (Bayern: Art. 14 BayKSG).</td></tr>
       <tr><td>Versammlungsverbote</td><td>Versammlungsgesetz + Infektionsschutzgesetz</td><td>In Pandemien und Katastrophen legal einschränkbar.</td></tr>
       <tr><td>Grundrechtseinschränkungen</td><td>GG Art. 19 Abs. 1: Einschränkungen müssen verhältnismäßig sein</td><td>Behörden haben Spielraum, aber nicht unbegrenzt. Rechtsweg bleibt offen.</td></tr>
     </tbody>
@@ -14276,7 +14275,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>Offizielle Behörden-Accounts (BBK, BKA, Polizei)</td><td class="prio-hoch">★★☆ GUT</td><td>Verifizierbar. Aber Accounts können gehackt werden. Bei ungewöhnlichen Inhalten Zweitmeinung suchen.</td></tr>
       <tr><td>Nachrichtenagenturen (dpa, Reuters, AFP)</td><td class="prio-hoch">★★☆ GUT</td><td>Schnell, professionell, aber Fehler kommen vor. Meldungen ohne zweite Quelle mit Vorsicht behandeln.</td></tr>
       <tr><td>Social Media (Twitter/X, Telegram, Facebook)</td><td class="prio-mittel">★☆☆ NIEDRIG</td><td>Schnell, aber ungefiltert. Viel Panik, viele Gerüchte, gezielte Desinformation. Nur zur Orientierung, nie als einzige Quelle.</td></tr>
-      <tr><td>WhatsApp-Nachrichten, Weiterleitungen</td><td class="prio-mittel">★☆☆ SEHR NIEDRIG</td><td>Nicht verfiizierbar. Kettenreaktion von Weiterleiten ohne Prüfung. Im Zweifel nicht weiterleiten.</td></tr>
+      <tr><td>WhatsApp-Nachrichten, Weiterleitungen</td><td class="prio-mittel">★☆☆ SEHR NIEDRIG</td><td>Nicht verifizierbar. Kettenreaktion von Weiterleiten ohne Prüfung. Im Zweifel nicht weiterleiten.</td></tr>
     </tbody>
   </table></div>
 
@@ -14287,7 +14286,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>Extreme Dringlichkeit, "Sofort teilen"</td><td>Echte Behördenmeldungen bauen keinen sozialen Druck auf. "Schick das sofort weiter" ist ein Warnsignal.</td></tr>
       <tr><td>Kein konkreter Absender oder nicht verifizierbarer Absender</td><td>"Ein Freund bei der Polizei sagte..." ist keine Quelle. Name, Behörde, Quelle prüfen.</td></tr>
       <tr><td>Inhalt passt nicht zur Lage</td><td>Wenn alle Radiosender schweigen aber eine WhatsApp-Nachricht von "totaler Evakuierung" spricht: Zweifel angebracht.</td></tr>
-      <tr><td>Bilder und Videos ohne Kontext</td><td>Altes Videomaterial wird oft als "aktuell" geteilt. Datum und Ort prüfen. Google Reverse Image Search (auch offline mit gecachten Seiten).</td></tr>
+      <tr><td>Bilder und Videos ohne Kontext</td><td>Altes Videomaterial wird oft als "aktuell" geteilt. Datum und Ort prüfen. Google Bildersuche rückwärts nutzen, das geht nur mit Internet.</td></tr>
       <tr><td>Widerspruch zu offiziellen Kanälen</td><td>Wenn eine Meldung dem widerspricht was Deutschlandfunk sagt: den offiziellen Kanälen glauben bis Gegenteil bewiesen.</td></tr>
     </tbody>
   </table></div>
@@ -14297,7 +14296,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <thead><tr><th>Regel</th><th>Konkret</th></tr></thead>
     <tbody>
       <tr><td>Nicht sofort weiterleiten</td><td>Jede Weiterleitung multipliziert Fehlinformationen. Erst prüfen, dann teilen oder gar nicht teilen.</td></tr>
-      <tr><td>Wenige, gute Quellen</td><td>Zwei verlässliche Quellen konsistant besser als zwanzig widersprüchliche. Deutschlandfunk + NINA reicht oft.</td></tr>
+      <tr><td>Wenige, gute Quellen</td><td>Zwei verlässliche Quellen konsistent besser als zwanzig widersprüchliche. Deutschlandfunk + NINA reicht oft.</td></tr>
       <tr><td>Panikreaktion erkennen</td><td>Wenn man das Bedürfnis hat sofort zu handeln bevor man alles versteht: bewusst innehalten. Echte Krisen entwickeln sich meist über Stunden, nicht Sekunden.</td></tr>
       <tr><td>Andere beruhigen</td><td>Wer ruhig und informiert ist, hilft anderen. "Ich habe gerade Deutschlandfunk gehört, die sagen..." ist wertvoller als Panik bestätigen.</td></tr>
     </tbody>
@@ -14348,8 +14347,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <p class="body-text">Das wichtigste Werkzeug 2026 gegen geklonte Stimmen ist banal: ein vereinbartes Codewort. Wenn die angebliche Tochter anruft, in Panik, Geld braucht, das Codewort verlangen. Wer nicht antworten kann, ist nicht die Tochter. Das funktioniert besser als jede technische Erkennung.</p>
   <div class="tip-box">CODEWORT FESTLEGEN: Jetzt mit der Familie ein einfaches Codewort vereinbaren das im Familiennotfallplan steht. Eines das nicht in sozialen Medien auftaucht. "Birnenkuchen", "Brunnenrand", "Wachtelei", irgendein Wort, das auch unter Stress abrufbar bleibt. Bei jedem verdächtigen Anruf fragen "Sag mir das Codewort." Ende der Geschichte. <span class="praxis">✓ @greif_xpedition</span></div>
 
-  <p style="font-size:11px;color:var(--text2);margin-top:8px;border-top:1px solid var(--border);padding-top:6px;">Siehe auch: <a href="#familiennotfallplan" onclick="navTo('familiennotfallplan',null);return false;" style="color:var(--amber);">Familiennotfallplan: Codewort festlegen</a></p>
-  onclick="navTo('digitale-vorbereitung',null);return false;" style="color:var(--amber);">Digitale Vorbereitung: Anonymisierung & Datensicherung</a></p>
+  <p style="font-size:11px;color:var(--text2);margin-top:8px;border-top:1px solid var(--border);padding-top:6px;">Siehe auch: <a href="#familiennotfallplan" onclick="navTo('familiennotfallplan',null);return false;" style="color:var(--amber);">Familiennotfallplan: Codewort festlegen</a> · <a href="#digitale-vorbereitung" onclick="navTo('digitale-vorbereitung',null);return false;" style="color:var(--amber);">Digitale Vorbereitung: Anonymisierung & Datensicherung</a></p>
 </section>
 
 <section id="gefahrenerkennung" class="chapter" data-tags="sicherheit">
@@ -14373,14 +14371,14 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td><strong>Rauchmelder</strong></td><td>Rauch und Brandgase</td><td>Hoch: In der Krise brennt es häufiger (Kerzen, Kocher, Notfallheizung). In vielen Bundesländern Pflicht.</td><td>bis etwa 30 EUR</td><td class="prio-krit">★★★</td></tr>
       <tr><td><strong>Gasmelder (Kombimelder)</strong></td><td>Erdgas (Methan), Propan, Butan, CO</td><td>Hoch: Wer mit Gas kocht oder Campingkocher einsetzt. Gaslecks entstehen durch Schäden an Leitungen oder Ventilen.</td><td>bis etwa 60 EUR</td><td class="prio-hoch">★★☆</td></tr>
       <tr><td><strong>Geigerzähler (Einsteiger)</strong></td><td>Beta- und Gamma-Strahlung, Röntgen</td><td>Mittel: Im Kriegsfall oder nach nuklearem Unfall (Reaktor, schmutzige Bombe). Hilft Kontaminationszonen zu meiden. Puidibei NR-750 als günstige Empfehlung.</td><td>bis etwa 100 EUR</td><td class="prio-hoch">★★☆</td></tr>
-      <tr><td><strong>Wasserqualitätstester (TDS)</strong></td><td>Gelöste Feststoffe im Wasser (Mineralien, Salze, Schwermetalle indirekt)</td><td>Mittel: Zeigt ob Wasser aufbereitet werden muss. Gibt kein Bild über Keime, aber guten ersten Hinweis.</td><td>bis etwa 20 EUR</td><td class="prio-hoch">★★☆</td></tr>
+      <tr><td><strong>Wasserqualitätstester (TDS)</strong></td><td>Gelöste Feststoffe im Wasser (Mineralien, Salze, Schwermetalle indirekt)</td><td>Gering: Zeigt nur, wie viele Salze gelöst sind. Ob Wasser trinkbar ist, zeigt es nicht. Keime, Pestizide und Öl bleiben unsichtbar.</td><td>bis etwa 20 EUR</td><td class="prio-hoch">★★☆</td></tr>
       <tr><td><strong>Radon-Messgerät</strong></td><td>Radioaktives Radon-Gas (aus dem Boden, Keller)</td><td>Niedrig bis mittel: In manchen Regionen Deutschlands (Bayern, Sachsen, Schwarzwald) erhöhte Radon-Belastung. Langzeitrisiko, keine Krisensofortmaßnahme.</td><td>bis etwa 150 EUR</td><td class="prio-mittel">★☆☆</td></tr>
     </tbody>
   </table></div>
 
   <div id="gef-co" class="subsection">Kohlenmonoxid (CO). Das wichtigste Gerät das die meisten nicht haben.</div>
 
-  <div class="warning-box">Kohlenmonoxid tötet in Deutschland jährlich 300–400 Menschen. Es ist geruchlos, geschmacklos, farblos. Man merkt nichts bis man ohnmächtig wird. Jeder der in einer Krise Kerzen, Campingkocher, Holzöfen, Gasheizungen oder Generatoren betreibt: CO-Warner ist nicht optional.</div>
+  <div class="warning-box">Kohlenmonoxid ist tödlich, geruchlos, geschmacklos, farblos. Man merkt nichts bis man ohnmächtig wird. Jeder der in einer Krise Kerzen, Campingkocher, Holzöfen, Gasheizungen oder Generatoren betreibt: CO-Warner ist nicht optional.</div>
 
   <div class="bullet-list">
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Wann CO entsteht:</strong> Immer wenn etwas verbrennt und nicht genug Sauerstoff vorhanden ist. Ein Campingkocher in Wohnung oder Zelt ist lebensgefährlich. Kerzen im abgedichteten Raum sind bei längerem Betrieb gefährlich. Generator innen oder in Garage: extrem gefährlich. Ein Gasherd mit schlechter Lüftung ist gefährlich.</span></div>
@@ -14392,7 +14390,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 
   <div id="gef-geiger" class="subsection">Geigerzähler. Wann er Sinn macht und was er kann.</div>
 
-  <p class="body-text">Deutschland hat 3 Kernkraftwerke in der Abschaltphase und grenzt an Länder mit aktiven Anlagen (Frankreich, Tschechien, Niederlande). Im Kriegsfall sind Kernkraftwerke Ziele. Eine schmutzige Bombe (konventionelle Sprengung mit radioaktivem Material) ist realistischer als ein Atomangriff. Ein Geigerzähler hilft in allen diesen Szenarien: nicht zu fliehen wenn keine Gefahr ist, und zu fliehen wenn wirklich Gefahr besteht.</p>
+  <p class="body-text">In Deutschland läuft seit April 2023 kein Kernkraftwerk mehr, Nachbarländer betreiben weiter welche (Frankreich, Belgien, Niederlande, Schweiz, Tschechien). Im Kriegsfall sind Kernkraftwerke Ziele. Eine schmutzige Bombe (konventionelle Sprengung mit radioaktivem Material) ist realistischer als ein Atomangriff. Ein Geigerzähler hilft in allen diesen Szenarien: nicht zu fliehen wenn keine Gefahr ist, und zu fliehen wenn wirklich Gefahr besteht.</p>
 
   <div class="table-wrap"><table>
     <thead><tr><th style="width:200px">Gerät</th><th>Was es kann</th><th>Was es nicht kann</th><th>Preis</th></tr></thead>
@@ -14428,8 +14426,8 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div id="gef-wasser" class="subsection">Wasserqualität prüfen. Was ein TDS-Meter zeigt.</div>
 
   <div class="bullet-list">
-    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Was TDS misst:</strong> Total Dissolved Solids: Alle gelösten Feststoffe im Wasser (Mineralien, Salze, Schwermetalle indirekt). Zeigt nicht ob Bakterien oder Viren vorhanden sind. Aber sehr hohe TDS-Werte (über 500 ppm bei normalem Leitungswasser) weisen auf Verunreinigung oder eine schlechte Quelle hin.</span></div>
-    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Orientierungswerte:</strong> Leitungswasser Deutschland: 200–500 ppm normal. Gefiltertes Wasser (<a href="#wasservorrat" onclick="navTo('wasservorrat');return false;">Sawyer</a>): 50–200 ppm. Destilliertes Wasser: 0–5 ppm. Über 1000 ppm: stark mineralisiert oder kontaminiert, nicht trinken ohne Aufbereitung.</span></div>
+    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Was TDS misst:</strong> Total Dissolved Solids: Alle gelösten Feststoffe im Wasser (Mineralien, Salze, Schwermetalle indirekt). Zeigt nicht ob Bakterien oder Viren vorhanden sind. Ein niedriger Wert heißt nicht, dass Wasser sicher ist. Nützlich ist nur der Vergleich, wenn der Wert derselben Quelle plötzlich stark steigt.</span></div>
+    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Orientierungswerte:</strong> Leitungswasser in Deutschland liegt meist bei 200 bis 500 ppm, destilliertes Wasser nahe 0. Hohlfaserfilter wie der Sawyer ändern den Wert nicht, gelöste Stoffe gehen hindurch. Aufbereiten steht in <a href="#wasservorrat" onclick="navTo('wasservorrat');return false;">Wasservorrat</a>.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Wassertest-Streifen als Ergänzung:</strong> 16-in-1 Trinkwasser-Teststreifen (Nitrat, Chlor, pH, Blei, Kupfer, Härte u.a.) gibt es für 10–15 EUR auf Amazon. Schnell, ohne Strom, liefert mehr Informationen als TDS-Meter allein. Gute Ergänzung zum Filter.</span></div>
   </div>
 
@@ -14464,11 +14462,11 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 <div class="table-wrap"><table>
 <thead><tr><th>Direkt (0-1h)</th><th>Kurz (1-6h)</th><th>Mittel (6-24h)</th><th>Lang (24h+)</th></tr></thead>
 <tbody>
-<tr><td>Licht weg</td><td>Handy-Akku sinkt</td><td>Kühlschrank: Inhalt verdirbt</td><td>Kreditkarte: Terminals aus</td></tr>
+<tr><td>Licht weg, Kartenzahlung aus</td><td>Handy-Akku sinkt</td><td>Kühlschrank: Inhalt verdirbt</td><td>Gefriertruhe taut auf</td></tr>
 <tr><td>WLAN weg</td><td>Aufzug steht</td><td>Heizungspumpe: kein Heizen (Gasheizung!)</td><td>Supermarkt: kein Nachschub, Kassen aus</td></tr>
-<tr><td>Router aus</td><td>Ampeln aus (Verkehrschaos)</td><td>Tankstellen: Pumpen aus, kein Tanken</td><td>Trinkwasser: Pumpwerke auf Notstrom</td></tr>
-<tr><td>Festnetz teils aus</td><td>Krankenhäuser: Notstrom an</td><td>Mobilfunk: Sender fallen nach 2-8h aus</td><td>Abwasser: Pumpstationen stoppen</td></tr>
-<tr><td>Elektroherd aus</td><td>Straßenbahn, U-Bahn stehen</td><td>Bankomaten: leer oder aus</td><td>Warenlogistik: Lieferkette bricht</td></tr>
+<tr><td>Router und Festnetz aus</td><td>Mobilfunk: Sender fallen nach 2 bis 8 Stunden aus</td><td>Verkehr stockt, liegengebliebene Fahrzeuge</td><td>Trinkwasser: Pumpwerke auf Notstrom</td></tr>
+<tr><td>Tankstellen: Pumpen aus, kein Tanken</td><td>Krankenhäuser: Notstrom an</td><td>Internet und Telefon weitgehend weg</td><td>Abwasser: Pumpstationen stoppen</td></tr>
+<tr><td>Elektroherd und Ampeln aus</td><td>Straßenbahn, U-Bahn stehen</td><td>Bankomaten: leer oder aus</td><td>Warenlogistik: Lieferkette bricht</td></tr>
 </tbody>
 </table></div>
 <h3>Wasser fällt aus. Was folgt.</h3>
@@ -14506,7 +14504,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 <tr><td>Wasser</td><td>z.B. Trinken, Kochen, Toilette, Hygiene</td><td>z.B. 50L Kanister, Micropur-Tabletten</td><td>z.B. Toilette nach 2 Tagen</td></tr>
 <tr><td>Gas</td><td>z.B. Herd, Warmwasser, Heizung</td><td>z.B. Campingkocher</td><td>z.B. Heizung ohne Alternative</td></tr>
 <tr><td>Internet</td><td>z.B. Navigation, News, Homeoffice, Banking</td><td>z.B. Offline-Karten, Radio</td><td>z.B. Banking</td></tr>
-<tr><td>Mobilfunk</td><td>z.B. Kommunikation mit Familie, Notruf</td><td>z.B. PMR-Funk, analoges Festnetz</td><td>z.B. Notruf wenn Netz weg</td></tr>
+<tr><td>Mobilfunk</td><td>z.B. Kommunikation mit Familie, Notruf</td><td>z.B. PMR-Funk, feste Treffpunkte</td><td>z.B. Notruf wenn Netz weg</td></tr>
 <tr><td>Bargeld/Karten</td><td>z.B. Einkaufen, Tanken, Notfallkauf</td><td>z.B. 200 EUR Bargeld pro Person zuhause</td><td>z.B. längerer Ausfall</td></tr>
 </tbody>
 </table></div>
@@ -14692,19 +14690,19 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="table-wrap"><table>
     <thead><tr><th style="width:160px">Nährstoff</th><th>Mangelkrankheit</th><th>Erste Symptome</th><th>Zeitraum bis Symptome</th><th>Feldquellen</th></tr></thead>
     <tbody>
-      <tr><td>Vitamin C (Ascorbinsäure)</td><td>Skorbut</td><td>Müdigkeit, Zahnfleischbluten, Wundheilungsstörung, Gelenkschmerzen. Unbehandelt tödlich.</td><td>4–6 Wochen ohne Vitamin C</td><td>Hagebutten (20x mehr Vit. C als Zitrone), Kiefernnadeln-Tee, Löwenzahn, Brennnessel, rohes Fleisch (Leber). Erhitzen zerstört Vitamin C teilweise.</td></tr>
+      <tr><td>Vitamin C (Ascorbinsäure)</td><td>Skorbut</td><td>Müdigkeit, Zahnfleischbluten, Wundheilungsstörung, Gelenkschmerzen. Unbehandelt tödlich.</td><td>4–6 Wochen ohne Vitamin C</td><td>Hagebutten (20x mehr Vit. C als Zitrone), Kiefernnadeln-Tee, Löwenzahn, Brennnessel. Erhitzen zerstört Vitamin C teilweise.</td></tr>
       <tr><td>Vitamin B3 (Niacin)</td><td>Pellagra</td><td>Dermatitis (Sonnenbrandähnlich an Sonnenseiten), Durchfall, Demenz. Die "4 D": Dermatitis, Diarrhoe, Demenz, Death.</td><td>Monate bei Maiskost ohne Niacin</td><td>Fleisch, Fisch, Hülsenfrüchte, Pilze. Mais enthält Niacin in gebundener Form (nicht bioverfügbar ohne Alkalibehandlung: Nixtamalisierung).</td></tr>
       <tr><td>Vitamin B1 (Thiamin)</td><td>Beriberi</td><td>Periphere Neuropathie (Kribbeln, Taubheit), Herzschwäche, Verwirrtheit. Bei geschliffenem Reis als Hauptnahrung.</td><td>Wochen bis Monate</td><td>Vollkorngetreide (ungefräst), Hülsenfrüchte, Nüsse, Schweinefleisch. Weißer Reis hat kaum Thiamin.</td></tr>
       <tr><td>Vitamin D</td><td>Rachitis (Kinder), Osteomalazie (Erwachsene), Immunschwäche</td><td>Knochenschmerzen, Muskelschwäche, häufige Infekte.</td><td>Monate (besonders im Winter / ohne Sonnenlicht)</td><td>Sonnenlicht (15–30 Min täglich auf Haut). Fetter Fisch, Leber, Eigelb. Im Winter kritisch bei Unterkunft ohne Sonnenzugang.</td></tr>
       <tr><td>Jod</td><td>Hypothyreose, Kropf</td><td>Erschöpfung, Kälteintoleranz, Gewichtszunahme, verlangsamtes Denken. Kropf (Schilddrüsenvergrößerung).</td><td>Monate bis Jahre</td><td>Jodiertes Salz (bevorraten). Meeresfrüchte, Fisch, Algen. In Binnenregionen Bodenjodmangel häufig.</td></tr>
-      <tr><td>Eisen</td><td>Eisenmangelanämie</td><td>Erschöpfung, Blässe, Kurzatmigkeit, Herzklopfen, verminderte Kognition.</td><td>Monate bei eisenreicher Diät. Beschleunigt durch Blutverlust.</td><td>Rotes Fleisch (Häm-Eisen am besten verfügbar), Leber, Hülsenfrüchte + Vitamin C (verbessert Aufnahme). Gusseisenpfanne erhöht Eisengehalt von Speisen messbar.</td></tr>
+      <tr><td>Eisen</td><td>Eisenmangelanämie</td><td>Erschöpfung, Blässe, Kurzatmigkeit, Herzklopfen, verminderte Kognition.</td><td>Monate bei eisenarmer Ernährung. Beschleunigt durch Blutverlust.</td><td>Rotes Fleisch (Häm-Eisen am besten verfügbar), Leber, Hülsenfrüchte + Vitamin C (verbessert Aufnahme). Gusseisenpfanne erhöht Eisengehalt von Speisen messbar.</td></tr>
       <tr><td>Omega-3-Fettsäuren</td><td>Kein klassischer Mangelname, aber: erhöhtes Herzrisiko, Entzündungsförderung, depressive Symptome</td><td>Schleichend. Kognitive Einbußen, schlechte Wundheilung.</td><td>Monate</td><td>Fetter Fisch (Sardinen, Makrele, Hering), Leinsamen, Walnüsse. Konservenfisch ist eine der besten Langzeit-Omega-3-Quellen.</td></tr>
     </tbody>
   </table></div>
 
   <div id="eb-historie" class="subsection">Historische Fallstudien. Mangelkrankheiten in Extremsituationen.</div>
   <div class="bullet-list">
-    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Skorbut auf Seefahrten (15.–18. Jh.):</strong> Auf langen Seereisen ohne frisches Obst und Gemüse starben teils 50–80% der Besatzung an Skorbut. Vasco da Gamas Expedition 1497 verlor 100 von 170 Mann. James Lind bewies 1747 experimentell die Wirksamkeit von Zitrusfrüchten. Die Royal Navy führte 1795 Limettensaft als Pflichtration ein und eliminierte Skorbut. Die Lehre daraus ist, dass ein einziger bekannter Nährstoffmangel eine Gruppe vernichten kann.</span></div>
+    <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Skorbut auf Seefahrten (15.–18. Jh.):</strong> Auf langen Seereisen ohne frisches Obst und Gemüse starben teils 50–80% der Besatzung an Skorbut. Vasco da Gamas Expedition 1497 verlor 100 von 170 Mann. James Lind bewies 1747 experimentell die Wirksamkeit von Zitrusfrüchten. Die Royal Navy führte 1795 Zitronensaft als Ration ein und drängte Skorbut weit zurück. Die Lehre daraus ist, dass ein einziger bekannter Nährstoffmangel eine Gruppe vernichten kann.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Pellagra im US-Süden (1900–1940):</strong> Millionen Arme in den Südstaaten erkrankten an Pellagra durch einseitige Maiskost. Der Epidemiologe Joseph Goldberger bewies 1915 durch Experimente (an Gefangenen und sich selbst) den ernährungsbedingten Ursprung gegen den damals vorherrschenden Irrtum einer Infektionskrankheit. Niacin als Ursache wurde 1937 identifiziert. Die Lehre daraus ist, dass monotone Einheitsnahrung spezifische Mangelkrankheiten erzeugt.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Beriberi in Asien (19.–20. Jh.):</strong> Mit der Verbreitung von geschliffenem weißem Reis als Grundnahrungsmittel explodierten Beriberi-Fälle in der japanischen Marine und in kolonisierten Bevölkerungen. Takaki Kanehiro reduzierte 1884 Beriberi in der japanischen Marine durch Einführung von Fleisch und Gerste. Thiamin als Ursache erst 1926 identifiziert. Die Lehre daraus ist, dass Modernisierung der Nahrung (Weißmehl, weißer Reis) traditionelle Mangelprävention zerstören kann.</span></div>
     <div class="bullet-item"><span class="bullet-arrow">▸</span><span><strong>Leningrad 1941–1944:</strong> Während der 872-tägigen Belagerung erhielten Zivilisten zeitweise nur 125g Brot pro Tag. Hunger, Skorbut und andere Mangelkrankheiten töteten schätzungsweise 800.000 Menschen. Wer Zugang zu Kiefernnadel-Tee hatte (Vitamin C) überlebte besser. Die Lehre daraus ist, dass in einer Belagerung die Mikronährstoffversorgung genauso über Leben und Tod entscheidet wie die Kalorien.</span></div>
@@ -14730,7 +14728,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td>Brennnessel (Urtica dioica)</td><td>März–Oktober</td><td>Eisen, Vitamin C, Vitamin K, Kalzium, Magnesium. Nährstoffreicher als Spinat.</td><td>Junge Blätter blanchieren (entfernt Brennhaare). Als Gemüse, Tee, Suppe. Trocknen für Winter.</td></tr>
       <tr><td>Löwenzahn (Taraxacum)</td><td>März–November</td><td>Vitamin A, C, K, Eisen, Kalzium. Wurzel inulinreich (Prebiotikum für Darmflora).</td><td>Blätter als Salat (jung = weniger bitter). Blüten essbar. Wurzel geröstet als Kaffeeersatz.</td></tr>
       <tr><td>Hagebutte (Rosa canina)</td><td>September–November, bis Februar</td><td>Vitamin C: 400–500mg pro 100g (Zitrone: 50mg). Höchste C-Konzentration heimischer Pflanzen.</td><td>Roh essen (Kernhäuschen mit Haaren herausnehmen). Als Tee. Trocknen. Marmelade. Kerne nicht mitessen.</td></tr>
-      <tr><td>Kiefernnadeln (Pinus sylvestris)</td><td>Ganzjährig</td><td>Vitamin C, auch im Winter wenn alles andere fehlt. Historisch von Skorbut-geplagten Völkern genutzt.</td><td>Junge grüne Nadeln in heißem Wasser ziehen lassen (nicht kochen, C wird zerstört). Täglich eine Tasse reicht zur Prävention.</td></tr>
+      <tr><td>Kiefernnadeln (Pinus sylvestris)</td><td>Ganzjährig</td><td>Vitamin C, auch im Winter wenn alles andere fehlt. Historisch von Skorbut-geplagten Völkern genutzt.</td><td>Nur sicher bestimmte Kiefern. Die Eibe ist stark giftig, ihre Nadeln sind flach und weich und sitzen einzeln, Kiefernnadeln sitzen zu zweit. Junge grüne Nadeln in heißem Wasser ziehen lassen (nicht kochen, C wird zerstört). Täglich eine Tasse reicht zur Prävention.</td></tr>
       <tr><td>Giersch (Aegopodium podagraria)</td><td>März–Juni</td><td>Vitamin C, Kalzium, Kalium, Magnesium. Im Garten als Unkraut bekannt.</td><td>Junge Blätter wie Petersilie verwenden. Gekocht wie Spinat. Geruch ähnlich Karotte.</td></tr>
       <tr><td>Schafgarbe (Achillea millefolium)</td><td>Mai–Oktober</td><td>Bitterstoffe für Verdauung, blutstillend (äußerlich), Vitamin K.</td><td>Tee. Frische Blätter auf Wunden. In Salat. Bitter, sparsam verwenden.</td></tr>
     </tbody>
@@ -14772,7 +14770,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="table-wrap"><table>
     <thead><tr><th style="width:180px">Lebensmittel</th><th>kcal pro 100g (roh)</th><th>Gewicht für 2.000 kcal</th><th>Fazit</th></tr></thead>
     <tbody>
-      <tr><td>Olivenöl / Sonnenblumenöl</td><td>884 kcal</td><td>226g</td><td>Höchste Energiedichte überhaupt. 1 Liter Öl = fast 900 kcal. Im BOB oder Lager unschlagbar.</td></tr>
+      <tr><td>Olivenöl / Sonnenblumenöl</td><td>884 kcal</td><td>226g</td><td>Höchste Energiedichte überhaupt. 1 Liter Öl hat rund 8.000 kcal. Im BOB oder Lager unschlagbar.</td></tr>
       <tr><td>Walnüsse / Mandeln</td><td>650–680 kcal</td><td>ca. 300g</td><td>Fett, Protein, Mikronährstoffe kombiniert. Kein Kochen nötig. Ideal als Notfallration.</td></tr>
       <tr><td>Speck / Dörrfleisch</td><td>500–600 kcal</td><td>ca. 350g</td><td>Traditionelle Feldration. Lange haltbar ohne Kühlung bei Trocknung. Salz als natürlicher Konservierungsstoff.</td></tr>
       <tr><td>Vollmilchpulver</td><td>500 kcal</td><td>400g</td><td>Fett, Protein, Kalzium, B12. Jahrelang haltbar, leicht, vielseitig einsetzbar.</td></tr>
@@ -14940,7 +14938,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 <tr><td class="prio-krit">2</td><td>Lebensmittelvorrat 7 Tage: Nudeln, Reis, Konserven, Nüsse</td><td>ca. 30-50 EUR</td><td>Versorgungsausfall 1 Woche</td><td>BBK-Mindestempfehlung. Jeder Supermarkt. Sofort umsetzbar.</td></tr>
 <tr><td class="prio-krit">3</td><td>Stirnlampe + Ersatzbatterien (z.B. Fenix HL16 oder Petzl Actik)</td><td>ca. 20-35 EUR</td><td>Stromausfall, Orientierung nachts</td><td>Hände frei im Dunkeln. Besser als Taschenlampe.</td></tr>
 <tr><td class="prio-krit">4</td><td>Bargeldreserve 200 EUR pro Person (kleine Scheine und Münzen)</td><td>200 EUR Rücklage pro Person</td><td>Kartenausfall, Bankenstörung</td><td>Schutz ohne Lagerkosten. Sofort verfügbar.</td></tr>
-<tr><td class="prio-krit">5</td><td>Verbandskasten aktuell halten + Druckverband + Tourniquet</td><td>0-30 EUR</td><td>Verletzungen, medizinische Basis</td><td>MHD prüfen. CAT-Tourniquet als Ergänzung: ca. 15 EUR.</td></tr>
+<tr><td class="prio-krit">5</td><td>Verbandskasten aktuell halten + Druckverband + Tourniquet</td><td>0-30 EUR</td><td>Verletzungen, medizinische Basis</td><td>MHD prüfen. CAT-Tourniquet als Ergänzung, nur vom Fachhändler für Rettungsdienst oder Taktik.</td></tr>
 <tr><td class="prio-hoch">6</td><td>Kurbel- oder Solarradio (z.B. Sangean MMR-99 oder günstigeres)</td><td>ca. 25-55 EUR</td><td>Informationsausfall bei Strom- und Netzausfall</td><td>Deutschlandfunk ohne Infrastruktur. Lebensnotwendige Info-Quelle.</td></tr>
 <tr><td class="prio-hoch">7</td><td>Powerbank 20.000 mAh (Anker, Ugreen, verlässliche Marken)</td><td>ca. 30-50 EUR</td><td>Handy-Akku leer bei Stromausfall</td><td>Kommunikation erhalten. Mehrere Ladevorgänge.</td></tr>
 <tr><td class="prio-hoch">8</td><td>Schmerzmittel (Ibuprofen 400mg + Paracetamol) + Fieberthermometer</td><td>ca. 15-25 EUR</td><td>Krankheit ohne Apothekenzugang</td><td>Basisversorgung. In jeder Apotheke verfügbar.</td></tr>
@@ -14958,11 +14956,11 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 <thead><tr><th>Monat</th><th>Was kaufen</th><th>Budget</th><th>Ergebnis</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>20x 1,5L Wasser (Supermarkt) + Nudeln/Reis/Konserven 7 Tage + Stirnlampe + Batterien</td><td>ca. 50 EUR</td><td>Grundversorgung 7 Tage Wasser & Nahrung, Licht</td></tr>
-<tr><td>2</td><td>Bargeldreserve 200 EUR pro Person zur Seite legen (keine Ausgabe, notfalls in Raten) + Campingkocher + 3 Gaskartuschen</td><td>200 EUR Rücklage pro Person + 35 EUR</td><td>Finanzielle Handlungsfähigkeit + Kochen ohne Strom</td></tr>
+<tr><td>2</td><td>Bargeldreserve 200 EUR pro Person zur Seite legen (keine Ausgabe, notfalls in Raten) + Campingkocher + 3 Gaskartuschen + CO-Melder</td><td>200 EUR Rücklage pro Person + ca. 65 EUR</td><td>Finanzielle Handlungsfähigkeit + Kochen ohne Strom (nur draußen), CO-Schutz</td></tr>
 <tr><td>3</td><td>Micropur-Tabletten + Kurbel-Radio + Powerbank 20.000 mAh</td><td>ca. 55-75 EUR</td><td>Wasser aufbereiten, Infos empfangen, Handy laden</td></tr>
 <tr><td>4</td><td>Nahrungsvorrat auf 14 Tage erweitern + Verbandskasten auffrischen + Tourniquet</td><td>ca. 55 EUR</td><td>2 Wochen Autonomie, medizinische Basis</td></tr>
 <tr><td>5</td><td>Warme Decke / Schlafsack (Sommerrabatt nutzen) + Schmerzmittel-Vorrat</td><td>ca. 50 EUR</td><td>Wärme ohne Heizung, medizinische Grundausstattung</td></tr>
-<tr><td>6</td><td>PMR-Funkgeräte (2 Stk.) + CO-Melder</td><td>ca. 80 EUR</td><td>Kommunikation ohne Netz, CO-Schutz</td></tr>
+<tr><td>6</td><td>PMR-Funkgeräte (2 Stk.)</td><td>ca. 50 EUR</td><td>Kommunikation ohne Netz</td></tr>
 </tbody>
 </table></div>
 
@@ -14974,7 +14972,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 <tr><td>Lebensmittel & Wasser</td><td>Supermarkt (Aldi, Lidl, Rewe): Haltbares, Wasserflaschen, Konserven</td><td>Günstigste Quelle für Grundvorräte. Nicht im Spezialshop. Keine Krisenmarken nötig.</td></tr>
 <tr><td>Campingausrüstung (Kocher, Schlafsack)</td><td>Decathlon für Einsteiger / gebraucht über eBay Kleinanzeigen</td><td>Decathlon: günstig, gute Qualität für Basisnutzung. Gebraucht lohnt sich, Schlafsäcke sind selten beschädigt, das spart 50-70%.</td></tr>
 <tr><td>Elektronik (Powerbank, Funkgerät, Radio)</td><td>Amazon Marketplace + Preisvergleich (idealo.de)</td><td>Marken: Anker (Powerbanks), Ugreen, Motorola (PMR). Generics für Radio oft ausreichend. Keine Billigst-Powerbanks, Brandgefahr.</td></tr>
-<tr><td>Medizin & Verbandszeug</td><td>Apotheke für verschreibungspflichtig / DM / Rossmann für Basis</td><td>Ibuprofen, Paracetamol, Pflaster, Druckverband. CAT-Tourniquet auf Amazon (ca. 15 EUR, Original, kein Fake). Zervikalstütze nur Apotheke.</td></tr>
+<tr><td>Medizin & Verbandszeug</td><td>Apotheke für verschreibungspflichtig / DM / Rossmann für Basis</td><td>Ibuprofen, Paracetamol, Pflaster, Druckverband. CAT-Tourniquet nur vom Fachhändler für Rettungsdienst oder Taktik. Auf Marktplätzen sind Fälschungen im Umlauf, die beim Anziehen brechen können. Zervikalstütze nur Apotheke.</td></tr>
 <tr><td>Outdoor & Taktisch</td><td>ASMC.de, tacwrk.com, camostore.de, globetrotter.de</td><td>Morakniv, Leatherman, Sawyer: Qualität lohnt sich. Sale-Aktionen beobachten. Black Friday für größere Posten.</td></tr>
 <tr><td>Gebrauchte Ausrüstung</td><td>eBay Kleinanzeigen, Vinted, Militaria-Märkte</td><td>Schlafsäcke, Rucksäcke, Campingkocher: kaum abgenutzt, große Ersparnis. Bei Elektronik vorsichtig sein, der Akku-Zustand ist unbekannt.</td></tr>
 </tbody>
@@ -15194,12 +15192,12 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
     <tbody>
       <tr>
         <td>Bewusstlosigkeit</td>
-        <td>Ansprechen → keine Reaktion → stabile Seitenlage → Atemwege frei → Atmung prüfen → wenn keine Atmung: HLW starten (30 Drückungen, 2 Beatmungen)</td>
+        <td>Ansprechen → keine Reaktion → Kopf überstrecken → höchstens 10 Sekunden Atmung prüfen → atmet normal: stabile Seitenlage → atmet nicht oder schnappt nur: Herzdruckmassage (wer es gelernt hat, 30 Mal drücken, 2 Beatmungen). Ablauf in <a href="#medizin-erstehilfe" onclick="navTo('medizin-erstehilfe');return false;" style="color:var(--amber);">Erste Hilfe</a>.</td>
         <td>Warten ob es "von selbst besser wird"</td>
       </tr>
       <tr>
         <td>Starke Blutung</td>
-        <td>Direkter Druck auf Wunde (beide Hände, Kraft). Wunde höher als Herz. Druckverband anlegen. An Gliedmaßen das Tourniquet 5–7cm über der Wunde anlegen und den Zeitpunkt notieren.</td>
+        <td>Direkter Druck auf Wunde (beide Hände, Kraft). Druckverband anlegen. An Gliedmaßen das Tourniquet 5–7cm über der Wunde anlegen und den Zeitpunkt notieren.</td>
         <td>Zu wenig Druck, zu früh nachlassen</td>
       </tr>
       <tr>
@@ -15209,7 +15207,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       </tr>
       <tr>
         <td>Verbrennung</td>
-        <td>Sofort kühlen: fließendes kühles Wasser (15–20 Min). Kein Eis, kein Öl, keine Hausmittel. Wunde locker abdecken. Bei großflächiger Verbrennung parallel das Schock-Protokoll.</td>
+        <td>Sofort kühlen: kühles Wasser, 10 bis 20 Minuten, nur bei kleinen Flächen. Kinder höchstens 10 Minuten handwarm, Säuglinge gar nicht. Kein Eis, kein Öl, keine Hausmittel. Wunde locker abdecken. Bei großflächiger Verbrennung parallel das Schock-Protokoll.</td>
         <td>Eis verwenden, Blasen aufstechen</td>
       </tr>
       <tr>
@@ -15258,13 +15256,9 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="warning-box">LEHRE: Die Toten starben nicht durch Gewalt, sondern an Dingen, die dieses Handbuch behandelt: Aggregat im Haus statt draußen, medizinische Heimgeräte ohne Ersatzstrom, offenes Licht. Ein ganz normaler Frühjahrsmittag reichte. Siehe <a href="#energie-strom" onclick="navTo('energie-strom',null);return false;" style="color:var(--amber);">Energie &amp; Strom</a>.</div>
   <h3>Fallstudien. Was wirklich passiert ist.</h3>
   <div class="subsection">Dokumentierte Krisen und was daraus zu lernen ist</div>
-<div class="chapter-nav-box">
-    <span class="chapter-nav-label">In diesem Kapitel</span>
-    <a href="#szenarien" class="chapter-nav-link" onclick="event.preventDefault();document.getElementById('kp-blackout').scrollIntoView({behavior:'smooth',block:'start'})">Blackout</a>
-            <a href="#szenarien" class="chapter-nav-link" onclick="event.preventDefault();document.getElementById('kp-erkenntnisse').scrollIntoView({behavior:'smooth',block:'start'})">Erkenntnisse</a>
-  </div>
 
-  <p class="body-text">Dieses Kapitel basiert ausschließlich auf dokumentierten Ereignissen und wissenschaftlichen Studien. Keine Szenarien, keine Spekulation. Die drei Fallbeispiele. Blackout (Expertenmodell Europa), Naturkatastrophe (New Orleans 2005) und Krieg/Infrastrukturausfall (Ukraine 2022–2025): zeigen was tatsächlich passiert ist und in welcher Reihenfolge.</p>
+
+  <p class="body-text">Die Fallbeispiele zeigen den Ablauf. Der Blackout für Europa ist ein Expertenmodell, New Orleans 2005 und die Ukraine 2022 bis 2025 sind tatsächlich geschehen.</p>
 
   <div class="warning-box">WICHTIGER HINWEIS: Alle Zeitangaben sind Richtwerte aus Studien und dokumentierten Ereignissen. Jede Krise verläuft anders. Diese Daten helfen aber bei der realistischen Einschätzung, und zeigen, dass professionelle Hilfe in vielen Fällen deutlich später kommt als erwartet.</div>
 
@@ -15313,7 +15307,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   <div class="table-wrap"><table>
     <thead><tr><th>Zeitpunkt / Phase</th><th>Was passiert</th><th>Quelle / Beleg</th></tr></thead>
     <tbody>
-      <tr><td>24. Februar 2022. Tag 0</td><td>Russischer Angriff beginnt. Kriegsrecht und Generalmobilmachung. Männer 16–60 Jahre dürfen das Land nicht verlassen. Erste Evakuierungen aus Grenzgebieten.</td><td>LpB Baden-Württemberg Chronik</td></tr>
+      <tr><td>24. Februar 2022. Tag 0</td><td>Russischer Angriff beginnt. Kriegsrecht und Generalmobilmachung. Männer von 18 bis 60 Jahren dürfen das Land nicht verlassen (seit August 2025 gilt das für 18- bis 22-Jährige nicht mehr). Erste Evakuierungen aus Grenzgebieten.</td><td>LpB Baden-Württemberg Chronik</td></tr>
       <tr><td>Erste Tage</td><td>Familien in Kellern. Eine Betroffene: "Eines Nachts nahm ich das Baby mit in den Korridor, stellte den Stuhl an [die Eingangstür] ... Wir schliefen im Korridor." Schüsse und Explosionen in unmittelbarer Nähe bereits in der ersten Nacht.</td><td><a href="https://www.rescue.org/de/artikel/ein-jahr-spaeter-das-leben-der-ukraine" target="_blank" rel="noopener" style="color:var(--amber)">Rescue.org, 09.03.2023</a></td></tr>
       <tr><td>Erster Winter 2022/23</td><td>Russland beginnt gezielt Energieinfrastruktur anzugreifen. Strom-, Wasser- und Heizungsausfälle. In manchen Gebieten fallen Innenraumtemperaturen auf 5°C. Behörden richten "Wärmestuben" ein.</td><td>UN Wien / UNHCR; t-online 2025</td></tr>
       <tr><td>Dauerzustand</td><td>Im gesamten Jahr 2025 nur vier Tage ohne Beschuss oder Angriffe auf die Ukraine. Luftalarm beginnt oft gegen 23 Uhr und dauert die ganze Nacht. Eine Betroffene: "Wenn man ins Bett geht, hat man Angst, wenn man aufwacht, betet man."</td><td>t-online / UNHCR 2025; Zitat aus <a href="https://www.rescue.org/de/artikel/ein-jahr-spaeter-das-leben-der-ukraine" target="_blank" rel="noopener" style="color:var(--amber)">Rescue.org, 09.03.2023</a></td></tr>
@@ -15444,13 +15438,14 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 </div>
 <div class="info-box">GRUNDSATZ: Belegbares vor Meinung, Aktuelles vor Bequemem, Konkretes vor Abstraktem. Wer eine Behauptung im Handbuch für falsch hält, meldet gerne mit Quelle. Rechtsangaben, technische Werte und Preise werden laufend abgeglichen. Nächste geplante Vollprüfung: Januar 2027.</div>
 <div class="info-box" style="margin-top:14px;">
-<strong style="color:var(--amber3);">Wie diese Inhalte entstehen:</strong> Das Handbuch wird KI-gestützt erstellt und laufend aktualisiert. Jede Angabe wird redaktionell geprüft und, wo möglich, an offiziellen Quellen belegt (Behörden, Fachinstitutionen, Herstellerangaben). Die Verantwortung für Auswahl und Richtigkeit liegt bei einem Menschen, nicht bei einem Algorithmus. Konzept &amp; Verantwortung: GREIF XPEDITION.
+<strong style="color:var(--amber3);">Wie diese Inhalte entstehen:</strong> Das Handbuch wird KI-gestützt erstellt und laufend aktualisiert. Sicherheitskritische Angaben werden nach und nach an offiziellen Quellen geprüft (Behörden, Fachinstitutionen, Herstellerangaben). Nicht jede Angabe ist schon geprüft, Fehler sind möglich. Die Verantwortung für Auswahl und Richtigkeit liegt bei einem Menschen, nicht bei einem Algorithmus. Konzept &amp; Verantwortung: GREIF XPEDITION.
 </div>
 
 <h3 id="q-changelog">Wichtige Änderungen (letzte Version)</h3>
 <div class="table-wrap no-search"><table>
 <thead><tr><th>Version</th><th>Was geändert</th></tr></thead>
 <tbody>
+<tr><td>V45.56 (Dezember 2026)</td><td>16 weitere gefährliche Stellen berichtigt, unter anderem Gastest mit Flamme vor Höhlen, FFP2-Masken bei Gasen, Türen bei Feuer, Bewusstlosigkeit und Dichtungen am Gaskocher. Falsche Angaben zu Berlin 2025, Kernkraftwerken, Schengen und Katastrophenrecht korrigiert, dazu viele Schreibfehler.</td></tr>
 <tr><td>V45.55 (Dezember 2026)</td><td>Fotos giftiger Pflanzen neben ihren essbaren Doppelgängern (Wildnis, Jagd), klein als Vorschau, Antippen öffnet groß. Merkmale bei Bärlauch, Maiglöckchen, Herbstzeitlose und Tollkirsche berichtigt.</td></tr>
 <tr><td>V45.54 (Dezember 2026)</td><td>Gefährliche Stellen berichtigt, unter anderem Lawine, Eisdicke, Bleiche mit Säure, Atemluft im abgedichteten Raum und Vergiftung beim Haustier. Kocher mit Flamme gehören überall nur noch ins Freie. Die Zurück-Taste führt nach einem Sprung an die verlassene Stelle, die Suche versteht ganze Sätze und Tippfehler, das Suchfeld bleibt in der Navigation oben. Vorratsplaner rechnet mit 2 Liter Trink- und Kochwasser und zeigt das Hygienewasser getrennt. Familienplan ohne doppelte Felder, am Handy vollständig sichtbar und beim Speichern des Stands dabei. Dazu viele Zahlen, Radiofrequenzen und Schreibfehler.</td></tr>
 <tr><td>V45.53 (Dezember 2026)</td><td>Checklisten als eine Sammelliste mit Filter für alles, Offenes und Erledigtes. Punkte aus mehreren Listen werden nur einmal abgehakt und zählen einmal, der Bereitschaftsgrad umfasst dadurch 168 Punkte. Die Adresse im Browser zeigt immer das aktuelle Kapitel. In der Navigation stehen Bereitschaftsgrad und Lesefortschritt ganz oben, „Neu im Handbuch“ ist zugeklappt.</td></tr>
@@ -15534,7 +15529,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
       <tr><td><strong>ASMC</strong><br><span style="font-size:11px;color:var(--text3);">Saarland / Niedersachsen / Schleswig-Holstein</span></td><td>Größer Militaria- und Outdoor-Shop. Rucksäcke, Schlafsäcke, Zelte, Bekleidung. Stationäre Geschäfte.</td><td>Kostenloser Versand ab 99 EUR. Kostenlose Retoure. Einer der größten deutschen Militaria-Händler.</td><td><a href="https://www.asmc.de" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none;">asmc.de ↗</a></td></tr>
       <tr><td><strong>Camostore</strong><br><span style="font-size:11px;color:var(--text3);">Deutschland, seit 2008</span></td><td>Outdoor, Tactical, Helikon-Tex Schwerpunkt. Bekleidung, Ausrüstung, Bushcraft-Gear.</td><td>Einer der besten deutschen Anlaufpunkte für Helikon-Tex. Versand aus Deutschland.</td><td><a href="https://www.camostore.de" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none;">camostore.de ↗</a></td></tr>
       <tr><td><strong>STG Shop (Survival-TacGear)</strong><br><span style="font-size:11px;color:var(--text3);">Österreich</span></td><td>Survival &amp; Tactical Gear. Biwak, Outdoor Kochen, Fluchtrucksack, Tasmanian Tiger.</td><td>Versandkostenfrei in DE+AT ab 149 EUR. 30 Tage Rückgabe. Guter Bushcraft-Bereich.</td><td><a href="https://stg-shop.com/de-de" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none;">stg-shop.com ↗</a></td></tr>
-      <tr><td><strong>Der Quartiermeister</strong><br><span style="font-size:11px;color:var(--text3);">Deutschland</span></td><td>Bundeswehr- und Outdoor-Ausrüstung. Messer, Werkzeug, Biwak, Bekleidung.</td><td>Kostenloser Versand ab 79 EUR. Kompaktes, gut kurationiertes Sortiment.</td><td><a href="https://www.der-quartiermeister.de" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none;">der-quartiermeister.de ↗</a></td></tr>
+      <tr><td><strong>Der Quartiermeister</strong><br><span style="font-size:11px;color:var(--text3);">Deutschland</span></td><td>Bundeswehr- und Outdoor-Ausrüstung. Messer, Werkzeug, Biwak, Bekleidung.</td><td>Kostenloser Versand ab 79 EUR. Kompaktes, gut ausgewähltes Sortiment.</td><td><a href="https://www.der-quartiermeister.de" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none;">der-quartiermeister.de ↗</a></td></tr>
       <tr><td><strong>OUTDOOR+BW</strong><br><span style="font-size:11px;color:var(--text3);">Weiden i.d.OPf., seit 1998</span></td><td>Tactical Gear und Bundeswehr-Ausrüstung. Stationäres Fachgeschäft.</td><td>Einer der ältesten Spezialisten. Persönliche Beratung im Laden. Gut für ungewöhnliche Bedarfe.</td><td><a href="https://www.meinbwshop.de" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none;">meinbwshop.de ↗</a></td></tr>
     </tbody>
   </table></div>
@@ -18029,8 +18024,19 @@ var NEW_CHAPTERS = [
 ];
 // Geänderte Kapitel (inhaltlich aktualisiert, nicht neu): Marker AKT in Seitenleiste und Kapitelkopf
 var UPDATED_CHAPTERS = [
-  { id: 'chest-pack', since: '2026-12-28', ver: 'V45.54' },
-  { id: 'tools-hacks', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'shops', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'feuer-bedingungen', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'tarp-aufbau', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'mental-staerke', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'hygiene-sanitaer', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'desinformation-krise', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'cyberangriff', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'budget-krisenvorsorge', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'bartering', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'koerperliche-fitness', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'langzeitlager', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'chest-pack', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'tools-hacks', since: '2026-12-29', ver: 'V45.56' },
   { id: 'fluessigkeiten-bob', since: '2026-12-28', ver: 'V45.54' },
   { id: 'nahrung-konzept', since: '2026-12-28', ver: 'V45.54' },
   { id: 'einkaufsliste', since: '2026-12-28', ver: 'V45.54' },
@@ -18038,44 +18044,44 @@ var UPDATED_CHAPTERS = [
   { id: 'haushalts-ressourcen', since: '2026-12-28', ver: 'V45.54' },
   { id: 'kommunikation-krise', since: '2026-12-28', ver: 'V45.54' },
   { id: 'energie-strom', since: '2026-12-28', ver: 'V45.54' },
-  { id: 'technik-field', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'technik-field', since: '2026-12-29', ver: 'V45.56' },
   { id: 'finanzen-dokumente', since: '2026-12-28', ver: 'V45.54' },
   { id: 'soziales-netzwerk', since: '2026-12-28', ver: 'V45.54' },
   { id: 'mobilitaet-krise', since: '2026-12-28', ver: 'V45.54' },
   { id: 'shelter-evakuierung', since: '2026-12-28', ver: 'V45.54' },
   { id: 'urban-wohnen', since: '2026-12-28', ver: 'V45.54' },
   { id: 'urban-mietwohnung', since: '2026-12-28', ver: 'V45.54' },
-  { id: 'wohnung-absichern', since: '2026-12-28', ver: 'V45.54' },
-  { id: 'sicherheit-lager', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'wohnung-absichern', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'sicherheit-lager', since: '2026-12-29', ver: 'V45.56' },
   { id: 'tiere-fruehwarnung', since: '2026-12-28', ver: 'V45.54' },
   { id: 'anbau-konservierung', since: '2026-12-28', ver: 'V45.54' },
   { id: 'heizung-waerme', since: '2026-12-28', ver: 'V45.54' },
   { id: 'saisonale-anpassung', since: '2026-12-28', ver: 'V45.54' },
   { id: 'naturgefahren', since: '2026-12-28', ver: 'V45.54' },
   { id: 'blackout-stufenplan', since: '2026-12-28', ver: 'V45.54' },
-  { id: 'blackout-matrix', since: '2026-12-28', ver: 'V45.54' },
-  { id: 'epidemiologie-krise', since: '2026-12-28', ver: 'V45.54' },
-  { id: 'familiennotfallplan', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'blackout-matrix', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'epidemiologie-krise', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'familiennotfallplan', since: '2026-12-29', ver: 'V45.56' },
   { id: 'alleinstehende-krise', since: '2026-12-28', ver: 'V45.54' },
   { id: 'gasausfall-szenario', since: '2026-12-28', ver: 'V45.54' },
   { id: 'solarsturm-szenario', since: '2026-12-28', ver: 'V45.54' },
-  { id: 'haustier-krise', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'haustier-krise', since: '2026-12-29', ver: 'V45.56' },
   { id: 'sanitaer-notfall', since: '2026-12-28', ver: 'V45.54' },
   { id: 'krisenkueche', since: '2026-12-28', ver: 'V45.54' },
   { id: 'schlaf-krise', since: '2026-12-28', ver: 'V45.54' },
   { id: 'offline-bibliothek', since: '2026-12-28', ver: 'V45.54' },
-  { id: 'reparieren-krise', since: '2026-12-28', ver: 'V45.54' },
-  { id: 'mietrecht-krise', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'reparieren-krise', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'mietrecht-krise', since: '2026-12-29', ver: 'V45.56' },
   { id: 'warnmeldungen', since: '2026-12-28', ver: 'V45.54' },
-  { id: 'gefahrenerkennung', since: '2026-12-28', ver: 'V45.54' },
-  { id: 'infrastruktur-karte', since: '2026-12-28', ver: 'V45.54' },
+  { id: 'gefahrenerkennung', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'infrastruktur-karte', since: '2026-12-29', ver: 'V45.56' },
   { id: 'staat-planung', since: '2026-12-28', ver: 'V45.54' },
   { id: 'typische-fehler', since: '2026-12-28', ver: 'V45.54' },
   { id: 'medizin-erstehilfe', since: '2026-12-22', ver: 'V45.40' },
   { id: 'medizin-ohne-arzt', since: '2026-12-22', ver: 'V45.40' },
-  { id: 'abc-schutz', since: '2026-12-22', ver: 'V45.40' },
+  { id: 'abc-schutz', since: '2026-12-29', ver: 'V45.56' },
   { id: 'wasservorrat', since: '2026-12-22', ver: 'V45.40' },
-  { id: 'navigation-krise', since: '2026-12-22', ver: 'V45.40' },
+  { id: 'navigation-krise', since: '2026-12-29', ver: 'V45.56' },
   { id: 'signalisierung', since: '2026-12-22', ver: 'V45.40' },
   { id: 'extremwetter-unterwegs', since: '2026-12-22', ver: 'V45.40' },
   { id: 'fahrzeug-krise', since: '2026-12-22', ver: 'V45.40' },
@@ -18084,18 +18090,18 @@ var UPDATED_CHAPTERS = [
   { id: 'druckluftwaffen-pcp', since: '2026-12-22', ver: 'V45.34' },
   { id: 'recht-krisenfall', since: '2026-12-22', ver: 'V45.34' },
   { id: 'jagd-nahrung', since: '2026-12-28', ver: 'V45.55' },
-  { id: 'wildnis-bushcraft', since: '2026-12-28', ver: 'V45.55' },
+  { id: 'wildnis-bushcraft', since: '2026-12-29', ver: 'V45.56' },
   { id: 'medikamente-vorrat', since: '2026-12-22', ver: 'V45.34' },
   { id: 'pandemie-biobedrohung', since: '2026-12-22', ver: 'V45.34' },
   { id: 'dach-besonderheiten', since: '2026-12-22', ver: 'V45.34' },
-  { id: 'selbstverteidigung', since: '2026-12-22', ver: 'V45.34' },
-  { id: 'ernaehrungs-biochemie', since: '2026-12-20', ver: 'V45.28' },
+  { id: 'selbstverteidigung', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'ernaehrungs-biochemie', since: '2026-12-29', ver: 'V45.56' },
   { id: 'krieg-unruhen', since: '2026-12-19', ver: 'V45.22' },
-  { id: 'szenarien', since: '2026-12-22', ver: 'V45.32' },
-  { id: 'unruhen-ausschreitungen', since: '2026-12-18', ver: 'V45.21' },
+  { id: 'szenarien', since: '2026-12-29', ver: 'V45.56' },
+  { id: 'unruhen-ausschreitungen', since: '2026-12-29', ver: 'V45.56' },
   { id: 'versicherungen-krise', since: '2026-12-18', ver: 'V45.21' },
   { id: 'arbeit-krise', since: '2026-12-18', ver: 'V45.21' },
-  { id: 'digitale-vorbereitung', since: '2026-11-24', ver: 'V45.15' },
+  { id: 'digitale-vorbereitung', since: '2026-12-29', ver: 'V45.56' },
   { id: 'hitzewelle',         since: '2026-11-24', ver: 'V45.15' },
   { id: 'kleidung-ausruestung', since: '2026-11-24', ver: 'V45.14' },
   { id: 'brand-notfall',      since: '2026-11-24', ver: 'V45.14' },

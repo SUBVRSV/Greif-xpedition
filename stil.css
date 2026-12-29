@@ -2910,6 +2910,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   :root body.light-mode #sidebar .nav-link.active{background:#e2d6bb}
   :root body .nav-link.read::before{color:var(--text3);left:8px}
   :root body .nav-link.is-new:not(.read)::after,:root body .nav-link.is-upd:not(.is-new)::after{content:'neu';background:none;border:0;color:var(--text3);font:500 12.5px var(--sans);letter-spacing:0}
+  :root body .nav-link.is-new:not(.read),:root body #sidebar .nav-link.is-new:not(.read){padding-right:46px}
   :root body .nav-link.is-upd:not(.is-new)::after{content:none}
   :root body #sidebar .nav-link.is-upd:not(.is-new){padding-right:10px}
   :root body #nav-start-link{border:0;font-weight:500}
