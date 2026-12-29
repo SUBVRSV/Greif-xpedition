@@ -1,7 +1,7 @@
 // GREIF XPEDITION Krisenhandbuch - Service Worker
-const CACHE = 'greif-V45.54';
+const CACHE = 'greif-V45.55';
 // Zum Handbuch gehörende Dateien mit Prüfsumme. Die Zeile schreibt schlank.py, nicht von Hand ändern.
-const DATEIEN = ["stil.css?v=8021c27832", "handbuch.js?v=b3337e6aa5", "handbuch2.js?v=fd21bf4ca6", "logo.webp?v=c876766db1", "icon.png?v=5f32ea5a1f", "manifest.json?v=851d827044"];
+const DATEIEN = ["stil.css?v=b5ae1cb5ca", "handbuch.js?v=b3337e6aa5", "handbuch2.js?v=8687ad58b9", "logo.webp?v=c876766db1", "icon.png?v=5f32ea5a1f", "manifest.json?v=851d827044"];
 
 // Funktioniert auf der eigenen Domain und in einem Unterordner
 const BASE = self.location.pathname.replace(/sw\.js$/, '');
@@ -57,6 +57,18 @@ self.addEventListener('fetch', e => {
       const netz = fetch(req).then(async res => { await merken(cache, req, res); return res; });
       if (alt) { e.waitUntil(netz.catch(() => {})); return alt; }
       return netz.catch(() => cache.match(BASE));
+    }));
+    return;
+  }
+
+  // Pflanzenfotos: eigener Speicher, der neue Versionen übersteht. Geänderte Fotos brauchen einen neuen Dateinamen.
+  if (/^fotos\/.+\.webp$/.test(pfad)) {
+    e.respondWith(caches.open('pflanzenfotos-1').then(async cache => {
+      const alt = await cache.match(req);
+      if (alt) return alt;
+      const res = await fetch(req);
+      await merken(cache, req, res);
+      return res;
     }));
     return;
   }

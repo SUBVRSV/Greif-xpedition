@@ -282,8 +282,8 @@ var UPDATED_CHAPTERS = [
   { id: 'freie-waffen', since: '2026-12-22', ver: 'V45.34' },
   { id: 'druckluftwaffen-pcp', since: '2026-12-22', ver: 'V45.34' },
   { id: 'recht-krisenfall', since: '2026-12-22', ver: 'V45.34' },
-  { id: 'jagd-nahrung', since: '2026-12-26', ver: 'V45.48' },
-  { id: 'wildnis-bushcraft', since: '2026-12-22', ver: 'V45.34' },
+  { id: 'jagd-nahrung', since: '2026-12-28', ver: 'V45.55' },
+  { id: 'wildnis-bushcraft', since: '2026-12-28', ver: 'V45.55' },
   { id: 'medikamente-vorrat', since: '2026-12-22', ver: 'V45.34' },
   { id: 'pandemie-biobedrohung', since: '2026-12-22', ver: 'V45.34' },
   { id: 'dach-besonderheiten', since: '2026-12-22', ver: 'V45.34' },
@@ -636,3 +636,49 @@ if (typeof _markSectionRead === 'function') {
     _uiRefreshTimer = setTimeout(function () { _uiRefreshTimer = null; _refreshNewGroupBadges(); _startRefresh(); }, 600);
   };
 }
+
+// Pflanzenfotos: kleine Vorschau, Antippen öffnet groß. Ohne Skript öffnet der Link das Bild selbst.
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.pf a[data-nw]')), d, img, txt, i = 0, reihe = [];
+  if (!links.length || !window.HTMLDialogElement) return;
+  function zeig(n) {
+    i = (n + reihe.length) % reihe.length;
+    var a = reihe[i], k = a.querySelector('img'), p = a.closest('.pf-p'), nw = document.getElementById(a.dataset.nw);
+    img.src = a.getAttribute('href'); img.alt = k.alt;
+    var b = document.createElement('b'); b.textContent = p.querySelector('.pf-n').textContent.trim();
+    if (p.classList.contains('pf-gift')) b.className = 'gift';
+    var q = document.createElement('small'); if (nw) q.innerHTML = nw.innerHTML;
+    txt.replaceChildren(b, document.createElement('br'), k.alt.slice(k.alt.indexOf('. ') + 2), q);
+  }
+  function bau() {
+    d = document.createElement('dialog'); d.id = 'pf-gross'; d.setAttribute('aria-label', 'Foto groß');
+    d.innerHTML = '<img alt=""><div class="pf-t" aria-live="polite"></div><div class="pf-k"><button type="button" aria-label="Voriges Foto">◀</button><button type="button">Schließen</button><button type="button" aria-label="Nächstes Foto">▶</button></div>';
+    document.body.appendChild(d); img = d.querySelector('img'); txt = d.querySelector('.pf-t');
+    var k = d.querySelectorAll('button');
+    k[0].onclick = function () { zeig(i - 1); }; k[1].onclick = function () { d.close(); }; k[2].onclick = function () { zeig(i + 1); };
+    img.onclick = function () { d.close(); };
+    d.addEventListener('keydown', function (e) {
+      e.stopPropagation();
+      if (e.key === 'ArrowLeft') zeig(i - 1); else if (e.key === 'ArrowRight') zeig(i + 1);
+    });
+    d.addEventListener('close', function () { img.removeAttribute('src'); });
+  }
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); if (!d) bau();
+      reihe = [].slice.call(a.closest('.pf-g').querySelectorAll('a[data-nw]'));
+      zeig(reihe.indexOf(a)); d.showModal(); d.querySelectorAll('button')[1].focus();
+    });
+  });
+  // Fotos fürs Offline-Lesen in Ruhe nachladen, nicht im Datensparmodus. Eigener Speicher, bleibt bei neuen Versionen erhalten.
+  window.addEventListener('load', function () {
+    setTimeout(async function () {
+      try {
+        if (!navigator.serviceWorker || !navigator.serviceWorker.controller || (navigator.connection && navigator.connection.saveData)) return;
+        var c = await caches.open('pflanzenfotos-1');
+        for (var a of links) for (var u of [a.querySelector('img').getAttribute('src'), a.getAttribute('href')]) if (!(await c.match(u))) await c.add(u);
+      } catch (e) {}
+    }, 5000);
+  });
+})();
