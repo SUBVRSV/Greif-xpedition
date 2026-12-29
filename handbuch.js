@@ -668,6 +668,7 @@ function _hitShow(i) {
   _hitPos = (i + _hits.length) % _hits.length;
   var m = _hits[_hitPos]; m.classList.add('on');
   for (var d = m.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+  _kapitelAuf(m);
   var off = Math.round(window.innerHeight * 0.3);
   window.scrollTo({ top: m.getBoundingClientRect().top + window.scrollY - off, behavior: 'instant' });
   _navFixTarget(m, off);
@@ -679,7 +680,10 @@ function searchGo(id, q) {
   if (!q) return;
   var sec = document.getElementById(id); if (!sec) return;
   _applySearchHighlight(sec, q);
-  _hits = Array.prototype.slice.call(sec.querySelectorAll('mark.search-hl'));
+  // Tabellenköpfe sind am Handy ausgeblendet, dorthin kann kein Treffer springen
+  _hits = Array.prototype.filter.call(sec.querySelectorAll('mark.search-hl'), function (m) {
+    var kopf = m.closest('thead'); return !kopf || getComputedStyle(kopf).display !== 'none';
+  });
   if (!_hits.length) return;
   document.getElementById('hit-bar').hidden = false; document.body.classList.add('hits-open');
   // Bei mehreren Wörtern an der Stelle anfangen, an der die meisten davon beisammen stehen
@@ -734,6 +738,19 @@ function _clearSearchHighlights() {
 
 // V45.18: Nachkorrektur nach einem Sprung, falls sich Kapitelhöhen beim Rendern geändert haben.
 // V45.29: Nur der letzte Sprung zählt. Wer selbst scrollt oder woanders hinspringt, wird nicht zurückgezogen.
+// V45.58: Ein noch nicht gezeichnetes Kapitel hat nur eine geschätzte Höhe. Eine Stelle tief darin läge
+// rechnerisch in einem späteren Kapitel. Darum das Zielkapitel vor dem Messen ganz aufbauen.
+function _kapitelAuf(el) {
+  var sec = el && el.closest && el.closest('section.chapter');
+  if (sec) sec.style.contentVisibility = 'visible';
+  // Zugeklappte Abschnitte öffnen, sonst gibt es kein Ziel zum Hinspringen
+  var acc = sec && el.closest('.acc-body:not(.open)');
+  if (acc) {
+    acc.classList.add('open');
+    var pfeil = acc.previousElementSibling && acc.previousElementSibling.querySelector('.acc-arrow');
+    if (pfeil) pfeil.style.transform = 'rotate(90deg)';
+  }
+}
 var _navFixRun = 0;
 function _navFixCancel() { _navFixRun++; }
 ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, _navFixCancel, { passive: true }); });
@@ -770,6 +787,7 @@ function navTo(id, link, ohneEintrag) {
   } catch(e) {}
   const el = document.getElementById(id);
   if (el) {
+    _kapitelAuf(el);
     const offset = (window.innerWidth <= 1024 ? 60 : 32);
     const top = el.getBoundingClientRect().top + window.scrollY - offset;
     // V45.18: Bei weiten Sprüngen direkt springen. Kapitel dazwischen werden erst beim Anzeigen
@@ -810,6 +828,7 @@ function _stelleZeigen(st) {
   if (!sec) return false;
   if (_hits.length) _hitsZu();
   _adrFrei = true;
+  _kapitelAuf(sec);
   const hin = () => window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY + st.ab, behavior: 'instant' });
   hin(); requestAnimationFrame(hin);
   _navFixTarget(sec, -st.ab);
@@ -861,6 +880,7 @@ function navigateToHash() {
   if (!hash) return;
   const el = document.getElementById(hash);
   if (!el) return;
+  _kapitelAuf(el);
   const offset = (window.innerWidth <= 1024 ? 60 : 32);
   const top = el.getBoundingClientRect().top + window.scrollY - offset;
   window.scrollTo({ top: top, behavior: 'instant' });
@@ -1575,6 +1595,7 @@ function openTool(sid) {
   }
   // Scroll to the BUTTON (header) so user sees the title
   var scrollTarget = btn || body;
+  _kapitelAuf(scrollTarget);
   setTimeout(function() {
     scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, 100);

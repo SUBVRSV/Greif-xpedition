@@ -578,8 +578,11 @@ function _mbarSetTitle(id) {
   var _siv=Element.prototype.scrollIntoView;
   Element.prototype.scrollIntoView=function(o){
     try{openLand(this);}catch(e){}
+    // V45.58: Sprung zu einem Abschnitt zeigt seine Überschrift, auch wenn er zugeklappt war
+    if(this.matches('.acc-body')&&this.previousElementSibling){ if(typeof _kapitelAuf==='function') _kapitelAuf(this); return this.previousElementSibling.scrollIntoView(o); }
     // V45.18: Weite Sprünge sofort und mit Nachkorrektur (Kapitel werden erst beim Anzeigen vermessen)
     try{
+      if(typeof _kapitelAuf==='function'&&!this.closest('#sidebar')) _kapitelAuf(this);
       var r=this.getBoundingClientRect(), far=Math.abs(r.top)>window.innerHeight*3;
       var inFixed=this.closest&&this.closest('#sidebar, .nav-search-results, #mbar');
       if(far && !inFixed){
@@ -599,6 +602,7 @@ function _mbarSetTitle(id) {
     var el=document.getElementById(id); if(!el) return;
     e.preventDefault();
     if(typeof _sprungMerken==='function') _sprungMerken(id);
+    if(typeof _kapitelAuf==='function') _kapitelAuf(el);
     var off=(window.innerWidth<=1024?60:32), top=el.getBoundingClientRect().top+window.scrollY-off;
     var far=Math.abs(top-window.scrollY)>window.innerHeight*3;
     try{openLand(el);}catch(x){}
