@@ -2939,8 +2939,7 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   :root body #main p[style*="font-size:11px"],:root body #main p[style*="font-size:12px"],:root body #main .info-box[style*="font-size:11px"]{font-size:14px!important}
   :root body #main span[style*="font-size:11px"],:root body #main span[style*="font-size:12px"]{font-size:13.5px!important}
   :root body #main td[style*="font-size:12px"]{font-size:14.5px!important}
-  :root body #main [style*="color:var(--red)"]{color:#b3261a!important}
-  :root body:not(.light-mode) #main [style*="color:var(--red)"]{color:#ff9a8a!important}
+  :root body #main [style*="color:var(--red)"],:root body #main td[style*="color:#c0402a"],:root body:not(.light-mode) #main strong[style*="color:#e84030"]{color:var(--rot-text)!important}
   :root body .prio-krit,:root body .prio-hoch,:root body.light-mode .prio-krit,:root body.light-mode .prio-hoch{background:none}
   :root body .eh-sofort,:root body .nf-tile{border:0;border-radius:10px;background:var(--bg3)}
   :root body .eh-sofort{padding:20px 6px 10px;box-shadow:inset 0 0 0 2px #b3261a}
@@ -2962,7 +2961,6 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
   :root body .start-card.themen-card .t::after,:root body .themen-card .t::after{content:none}
   :where(#main section,.ts-seite) a{color:var(--amber)}
   :root body.light-mode #main strong[style*="color:#"]{color:var(--text)!important}
-  :root body #main td[style*="color:#c0402a"]{color:#b3261a!important}:root body:not(.light-mode) #main td[style*="color:#c0402a"]{color:#ff9a8a!important}
   :root body.light-mode .skip-link{color:#fff}
   :root body #cover .cover-update-notice,:root body.light-mode #cover .cover-update-notice{background:none;border:0;padding:0;color:var(--text2);font-size:14px}
   :root body.light-mode #cover .cover-update-notice strong{color:var(--text)}:root body .update-dot{display:none}
@@ -3159,10 +3157,10 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 .pf-g{display:flex;flex-wrap:wrap;gap:12px 24px;padding:12px;border:1px solid var(--border);border-radius:10px}
 .pf-n{font-size:15px;font-weight:600;margin-bottom:6px;color:var(--text)}
 .pf-n span{font-weight:400;font-size:14px;color:var(--text2)}
-.pf-gift .pf-n,.pf-gift .pf-n span{color:var(--red)}
+.pf-gift .pf-n,.pf-gift .pf-n span{color:var(--rot-text)}
 .pf-r{display:flex;flex-wrap:wrap;gap:8px}
 .pf-r a{display:block;border:1px solid var(--border);border-radius:8px;overflow:hidden;line-height:0;cursor:zoom-in}
-.pf-gift .pf-r a{border-color:var(--red)}
+.pf-gift .pf-r a{border-color:var(--rot-text)}
 .pf-r a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .pf-r img{width:88px;height:88px;object-fit:cover;display:block}
 .pf-nw ul{margin:8px 0;padding-left:20px;font-size:14px}
@@ -3180,3 +3178,12 @@ mark.search-hl { background: rgba(180,120,10,0.35); color: inherit; border-radiu
 @media(max-width:600px){.pf-g{gap:10px 20px;padding:10px}.pf-r img{width:72px;height:72px}}
 @media print{#pf-gross{display:none!important}.pf-r img{display:block!important;width:110px;height:110px}.pf-g{break-inside:avoid}}
 .pf-h{flex:0 0 100%;margin:0;font-size:15px;line-height:1.45;color:var(--text)}
+
+/* Rote Schrift: in Hell und Dunkel gut lesbar. Für Text immer --rot-text nehmen, --red ist nur für Flächen */
+:root{--rot-text:#a3190f}
+@media screen{
+  body:not(.light-mode){--rot-text:#ff9a8a}
+  :root body .prio-krit,:root body.light-mode .prio-krit,:root body #main td.prio-krit{color:var(--rot-text)}
+  :root body .wfm-prio-1{color:var(--rot-text)}
+  :root body:not(.light-mode) #main :is(.vp-calc-btn,button[style*="background:var(--amber)"]){color:#1d1b17!important}
+}
